@@ -1,0 +1,15 @@
+# seed 1-7 ortalaması ve örneklem std (ddof=1)
+# uretici: figures/scripts/f2_seed_dagilim.py  kaynak: evidence/evidence.json
+# ev: VAL-ORT-norm, VAL-STD-norm, TST-ORT-norm, TST-STD-norm, VAL-ORT-tent_cont, VAL-STD-tent_cont
+# ev: TST-ORT-tent_cont, TST-STD-tent_cont, VAL-ORT-A01a_rastgele, VAL-STD-A01a_rastgele, TST-ORT-A01a_rastgele, TST-STD-A01a_rastgele
+# ev: VAL-ORT-A01b_maxp, VAL-STD-A01b_maxp, TST-ORT-A01b_maxp, TST-STD-A01b_maxp, VAL-ORT-H05, VAL-STD-H05
+# ev: TST-ORT-H05, TST-STD-H05, VAL-ORT-konum_yalniz, VAL-STD-konum_yalniz, TST-ORT-konum_yalniz, TST-STD-konum_yalniz
+# ev: VAL-ORT-tent_reset, VAL-STD-tent_reset, TST-ORT-tent_reset, TST-STD-tent_reset
+row yontem val_ort val_std test_ort test_std
+7 norm 20.6505 0.0558 20.3914 0.0176
+6 tent_cont 20.3648 0.9474 19.7062 0.7334
+5 A01a_rastgele 20.4824 0.8432 19.8799 0.6444
+4 A01b_maxp 19.2643 0.6093 18.7913 0.4416
+3 H05 19.3333 0.6250 18.8586 0.4810
+2 konum_yalniz 19.5529 0.1463 19.2940 0.0938
+1 tent_reset 18.7819 0.0625 18.5243 0.0714

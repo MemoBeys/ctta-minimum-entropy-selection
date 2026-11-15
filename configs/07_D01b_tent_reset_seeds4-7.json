@@ -1,0 +1,169 @@
+{
+ "id": "07_D01b_tent_reset_seeds4-7",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--bozulma-sirasi ters] [--bn-log] --out RUN_DIR/metrics.json",
+ "protocol": "CIFAR-10-C severity 5, 15 corruptions, official order gaussian_noise -> jpeg_compression unless --bozulma-sirasi ters; batch 200; official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (seg 8); cudnn.benchmark=True (official). seed 0 = official fixed order; seed s>=1 = within-corruption permutation np.random.default_rng([s, official_corruption_index]).",
+ "experiment": "D01b: Tent-reset (official protocol, boundary-aware reference) on seeds 4-7 so that every reference has 7 seeds.",
+ "seeds": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "preregistration": [
+  "preregistration/cards_original/D01-H05-dogrulama.md"
+ ],
+ "expectations_original": [
+  "preregistration/queues_original/d01b-tent-reset.beklenti.json"
+ ],
+ "queues_original": [
+  "preregistration/queues_original/d01b-tent-reset.jsonl"
+ ],
+ "queue_rows": [
+  {
+   "queue": "d01b-tent-reset",
+   "variant": "tent",
+   "seed": 4,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01b: tent reset resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "4"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-195417_tent_s4",
+     "variant": "tent",
+     "seed": 4,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "4"
+     ],
+     "recorded_wallclock_s": 789.7,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01b-tent-reset",
+   "variant": "tent",
+   "seed": 5,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01b: tent reset resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "5"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-200727_tent_s5",
+     "variant": "tent",
+     "seed": 5,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "5"
+     ],
+     "recorded_wallclock_s": 790.8,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01b-tent-reset",
+   "variant": "tent",
+   "seed": 6,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01b: tent reset resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "6"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-202039_tent_s6",
+     "variant": "tent",
+     "seed": 6,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "6"
+     ],
+     "recorded_wallclock_s": 790.3,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01b-tent-reset",
+   "variant": "tent",
+   "seed": 7,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01b: tent reset resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "7"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-203351_tent_s7",
+     "variant": "tent",
+     "seed": 7,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "7"
+     ],
+     "recorded_wallclock_s": 784.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  }
+ ]
+}

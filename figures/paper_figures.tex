@@ -1,0 +1,241 @@
+%% paper_figures.tex -- renders the data figures of the paper from the regenerated files in ../outputs/.
+%% Build (from the repository root, after `python analysis/paper_artifacts.py`):
+%%     tectonic figures/paper_figures.tex        (or pdflatex/lualatex in figures/)
+%% Data are read from ../outputs/figure_data/ (relative to this file); change \figdata to use another directory,
+%% e.g. ../paper_reference/figure_data to draw the manuscript's own data files.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{pifont}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta}
+\definecolor{iyiRenk}{RGB}{0,84,159}
+\definecolor{kotuRenk}{RGB}{178,24,43}
+\definecolor{tentRenk}{RGB}{213,94,0}
+\definecolor{f3ters}{RGB}{0,140,130}
+\newcommand{\figdata}{../outputs/figure_data}
+\newcommand{\suppfig}[1]{Supplementary Fig.~S#1}
+\pagestyle{empty}
+\begin{document}
+%% Fig. 1 (main) -- \label{fig:hero}. Bottom panel only: the chart written by analysis/paper_artifacts.py (byte-identical
+%% to the manuscript's figures/f0_grafik_A.tex). The top image strip needs the CIFAR-10-C images; see README.
+\section*{Fig. 1 (main), bottom panel}
+\begin{tikzpicture}
+\input{../outputs/figure_tex/f0_grafik_A_render.tex}
+\end{tikzpicture}
+
+\noindent\begin{minipage}{16cm}\footnotesize Continual CIFAR-10-C stream and main result. \emph{Top:} test images from seed 4, one per corruption group and category, drawn uniformly at random with a fixed draw seed (20261115) under a selection rule written before drawing; representative examples, not statistics. Categories: (i) Tent-continual wrong, BN-norm right; (ii) BN-norm wrong, Tent-continual right; (iii) exactly one strategy right and H05 picks the other (drawn from the corruption of each group on which H05 loses most: shot, glass, brightness, contrast). Under each image: corruption, true label, and the prediction and entropy of BN-norm ($\circ$) and Tent-continual ($\triangle$); the strategy H05 reports is marked \textcolor{iyiRenk}{\ding{51}} (correct) or \textcolor{kotuRenk}{\ding{55}} (wrong). On the test split, averaged over seven seeds, the two strategies disagree on 15.1\% of the images, and categories (i), (ii), and (iii) make up 1.96\%, 4.93\%, and 4.51\%. \emph{Bottom:} seven-seed test error (Table~1); dots are seeds, thin lines join the same seed, bars show the mean and 95\% CI. Gray dashed lines are informed references that use boundary or label information, not competitors.\end{minipage}
+\clearpage
+
+%% Fig. 2 (main) -- \label{fig:bozulma} in the manuscript; TikZ code copied verbatim except the data path
+\section*{Fig. 2 (main)}
+\begin{minipage}{8.4cm}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.5cm,
+  xmin=-0.5, xmax=14.5, ymin=-8.5, ymax=4.6,
+  xtick={0,...,14},
+  xticklabels from table={\figdata/f1_bozulma_hata.dat}{boz},
+  x tick label style={rotate=50, anchor=north east, font=\scriptsize, inner sep=1pt},
+  y tick label style={font=\scriptsize},
+  ylabel style={font=\footnotesize}, xlabel style={font=\footnotesize},
+  xlabel={Corruption, in official stream order},
+  ylabel={Test: $\Delta$ error vs.\ BN-norm [pp]},
+  ymajorgrids, grid style={gray!20}, ytick={-8,-6,...,4},
+  every axis plot/.append style={line width=1.2pt, mark size=1.3pt},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none, font=\scriptsize,
+    /tikz/every even column/.append style={column sep=0.12cm}},
+]
+  \pgfplotsinvokeforeach{2.5,6.5,10.5}{\draw[gray!70, dashed, line width=0.6pt] (axis cs:#1,-8.5) -- (axis cs:#1,4.6);}
+  \node[font=\scriptsize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:1,4.4) {noise};
+  \node[font=\scriptsize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:4.5,4.4) {blur};
+  \node[font=\scriptsize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:8.5,4.4) {weather};
+  \node[font=\scriptsize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:12.5,4.4) {digital};
+  \addplot[black, line width=1.4pt, mark=none] coordinates {(-0.5,0) (14.5,0)};
+  \addlegendentry{BN-norm}
+  \addplot[tentRenk, dashed, mark=triangle*, mark options={solid}] table[x=k, y=test_d_tc] {\figdata/f1_bozulma_hata.dat};
+  \addlegendentry{Tent-continual}
+  \addplot[iyiRenk, mark=square*] table[x=k, y=test_d_h05] {\figdata/f1_bozulma_hata.dat};
+  \addlegendentry{H05}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\noindent\begin{minipage}{8.4cm}\footnotesize Per-corruption test error difference, method $-$ BN-norm, in the continual stream (seeds 1--7 mean, $n=7$). Below zero is better than BN-norm; dashed lines separate corruption groups. The validation panel is \suppfig{2}.\end{minipage}
+\clearpage
+
+%% Fig. 3 (main) -- \label{fig:kt01} in the manuscript; TikZ code copied verbatim except the data path
+\section*{Fig. 3 (main)}
+\begin{minipage}{8.4cm}
+\centering
+\begin{tikzpicture}
+\pgfplotsset{f3eksen/.style={
+  width=\linewidth, height=5.0cm,
+  xmin=-0.5, xmax=14.5, ymin=-9.5, ymax=8, xtick={0,...,14},
+  x tick label style={rotate=50, font=\scriptsize, inner sep=1pt},
+  y tick label style={font=\scriptsize}, xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize}}}
+\begin{axis}[f3eksen, axis x line*=top, axis y line=none,
+  xticklabels from table={\figdata/f3_kt01_konum.dat}{ters_boz},
+  x tick label style={anchor=south west},
+  xlabel={Stream position $k$ (reversed order)}]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\begin{axis}[f3eksen, axis x line*=bottom,
+  xticklabels from table={\figdata/f3_kt01_konum.dat}{boz},
+  x tick label style={anchor=north east},
+  xlabel={Stream position $k$ (official order)},
+  ylabel={Tent-continual $-$ BN-norm [pp]},
+  ymajorgrids, grid style={gray!20},
+  legend style={at={(0.98,0.02)}, anchor=south east, font=\scriptsize, fill=white, draw=gray!50},
+  legend cell align=left]
+  \draw[black!60, dashed, line width=0.7pt] (axis cs:-0.5,0) -- (axis cs:14.5,0);
+  \addplot[gray!55, line width=0.6pt, empty line=jump] table[x=k, y=d] {\figdata/f3_kt01_bag.dat};
+  \addlegendentry{same corruption}
+  \addplot[only marks, black, mark=*, mark size=1.6pt, error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.7pt}] table[x=k_resmi, y=d_resmi, y error=sd_resmi] {\figdata/f3_kt01_konum.dat};
+  \addlegendentry{official order}
+  \addplot[only marks, f3ters, mark=square, mark size=1.7pt, mark options={line width=1.0pt}, error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.7pt}] table[x=k_ters, y=d_ters, y error=sd_ters] {\figdata/f3_kt01_konum.dat};
+  \addlegendentry{reversed order}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\noindent\begin{minipage}{8.4cm}\footnotesize Per-corruption validation error difference between Tent-continual and BN-norm (seeds 1--3, $n=3$; mean~$\pm$~std) by stream position. Bottom axis: official order; top axis: reversed order; gray lines connect the two positions of each corruption.\end{minipage}
+\clearpage
+
+%% Fig. S1 (supplement) -- \label{fig:seed} in the manuscript; TikZ code copied verbatim except the data path
+\section*{Fig. S1 (supplement)}
+\begin{minipage}{16cm}
+\centering
+\begin{tikzpicture}
+\pgfplotsset{
+  f2tohum/.style={only marks, mark=*, mark size=1.3pt, fill opacity=0.55, draw opacity=0.8},
+  f2ozet/.style={mark=diamond*, mark size=2.6pt, line width=1.6pt,
+    error bars/.cd, x dir=both, x explicit, error bar style={line width=1.6pt}, error mark=|,
+    error mark options={line width=1.6pt, mark size=3pt}},
+}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
+  width=0.325\linewidth, height=6.4cm, scale only axis,
+  ymin=0.4, ymax=7.6, ytick={1,...,7},
+  yticklabels={Tent-reset [boundary oracle], Position-only [position + order],  H05 min-entropy, A01b max-prob, A01a random (rate-matched), Tent-continual, BN-norm (reference)},
+  y tick label style={font=\footnotesize},
+  x tick label style={font=\footnotesize, /pgf/number format/fixed, /pgf/number format/precision=1},
+  xlabel style={font=\small}, title style={font=\small},
+  xlabel={Mean error [\%]},
+  xmajorgrids, grid style={gray!20},
+]
+\nextgroupplot[title={Validation}, xmin=18.0, xmax=22.6]
+  \draw[gray!70, dashed, line width=0.6pt] (axis cs:18.0,2.5) -- (axis cs:22.6,2.5);
+  \foreach \r/\c in {7/black, 6/tentRenk, 5/gray!75!black, 4/gray!75!black, 3/iyiRenk, 2/gray!60, 1/gray!60} {
+    \edef\tmp{\noexpand\addplot[color=\c, f2tohum] table[x=val, y expr={\noexpand\thisrow{row}+0.05*(\noexpand\thisrow{seed}-4)},
+      restrict expr to domain={\noexpand\thisrow{row}}{\r:\r}] {\noexpand\figdata/f2_seed_noktalar.dat};}\tmp
+    \edef\tmp{\noexpand\addplot[color=\c, f2ozet] table[x=val_ort, y expr={\noexpand\thisrow{row}-0.3}, x error=val_std,
+      restrict expr to domain={\noexpand\thisrow{row}}{\r:\r}] {\noexpand\figdata/f2_seed_ozet.dat};}\tmp
+  }
+\nextgroupplot[title={Test}, xmin=17.9, xmax=21.6]
+  \draw[gray!70, dashed, line width=0.6pt] (axis cs:17.9,2.5) -- (axis cs:21.6,2.5);
+  \foreach \r/\c in {7/black, 6/tentRenk, 5/gray!75!black, 4/gray!75!black, 3/iyiRenk, 2/gray!60, 1/gray!60} {
+    \edef\tmp{\noexpand\addplot[color=\c, f2tohum] table[x=test, y expr={\noexpand\thisrow{row}+0.05*(\noexpand\thisrow{seed}-4)},
+      restrict expr to domain={\noexpand\thisrow{row}}{\r:\r}] {\noexpand\figdata/f2_seed_noktalar.dat};}\tmp
+    \edef\tmp{\noexpand\addplot[color=\c, f2ozet] table[x=test_ort, y expr={\noexpand\thisrow{row}-0.3}, x error=test_std,
+      restrict expr to domain={\noexpand\thisrow{row}}{\r:\r}] {\noexpand\figdata/f2_seed_ozet.dat};}\tmp
+  }
+\end{groupplot}
+\end{tikzpicture}
+\end{minipage}
+
+\noindent\begin{minipage}{16cm}\footnotesize Per-method seed distribution: dots are mean errors of seeds 1--7 ($n=7$; vertical offset only for readability), diamonds and bars mean~$\pm$~std. Left validation, right test; the two rows below the dashed line use oracle information.\end{minipage}
+\clearpage
+
+%% Fig. S2 (supplement) -- \label{fig:bozulma} in the manuscript; TikZ code copied verbatim except the data path
+\section*{Fig. S2 (supplement)}
+\begin{minipage}{16cm}
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=0.3cm, x descriptions at=edge bottom},
+  width=\linewidth, height=4.9cm,
+  xmin=-0.5, xmax=14.5, ymin=-9, ymax=5.2,
+  xtick={0,...,14},
+  xticklabels from table={\figdata/f1_bozulma_hata.dat}{boz},
+  x tick label style={rotate=40, anchor=north east, font=\footnotesize, inner sep=1pt},
+  y tick label style={font=\footnotesize},
+  ylabel style={font=\small},
+  xlabel style={font=\small},
+  xlabel={Corruption, in official stream order},
+  ymajorgrids, grid style={gray!20}, ytick={-8,-6,...,4},
+  every axis plot/.append style={line width=1.4pt, mark size=1.4pt},
+]
+\nextgroupplot[ylabel={Validation: $\Delta$ error [pp]},
+  legend style={at={(0.5,1.04)}, anchor=south, legend columns=3, draw=none, font=\small,
+    /tikz/every even column/.append style={column sep=0.5cm}}]
+  \pgfplotsinvokeforeach{2.5,6.5,10.5}{\draw[gray!70, dashed, line width=0.6pt] (axis cs:#1,-9) -- (axis cs:#1,5.2);}
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:1,5.0) {noise};
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:4.5,5.0) {blur};
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:8.5,5.0) {weather};
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:12.5,5.0) {digital};
+  \addplot[black, line width=1.6pt, mark=none] coordinates {(-0.5,0) (14.5,0)};
+  \addlegendentry{BN-norm (reference, $\Delta=0$)}
+  \addplot[tentRenk, dashed, mark=triangle*, mark options={solid}] table[x=k, y=val_d_tc] {\figdata/f1_bozulma_hata.dat};
+  \addlegendentry{Tent-continual}
+  \addplot[iyiRenk, mark=square*] table[x=k, y=val_d_h05] {\figdata/f1_bozulma_hata.dat};
+  \addlegendentry{H05 (min-entropy)}
+\nextgroupplot[ylabel={Test: $\Delta$ error [pp]}]
+  \pgfplotsinvokeforeach{2.5,6.5,10.5}{\draw[gray!70, dashed, line width=0.6pt] (axis cs:#1,-9) -- (axis cs:#1,5.2);}
+  \addplot[black, line width=1.6pt, mark=none] coordinates {(-0.5,0) (14.5,0)};
+  \addplot[tentRenk, dashed, mark=triangle*, mark options={solid}] table[x=k, y=test_d_tc] {\figdata/f1_bozulma_hata.dat};
+  \addplot[iyiRenk, mark=square*] table[x=k, y=test_d_h05] {\figdata/f1_bozulma_hata.dat};
+\end{groupplot}
+\end{tikzpicture}
+\end{minipage}
+
+\noindent\begin{minipage}{16cm}\footnotesize Per-corruption error difference, method $-$ BN-norm, in the continual stream (seeds 1--7 mean, $n=7$, pp); top: validation, bottom: test. Below zero is better than BN-norm. x-axis: official stream order; dashed lines separate corruption groups.\end{minipage}
+\clearpage
+
+%% Fig. S3 (supplement) -- \label{fig:secim} in the manuscript; TikZ code copied verbatim except the data path
+\section*{Fig. S3 (supplement)}
+\begin{minipage}{16cm}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=5.4cm,
+  xmin=-0.5, xmax=14.5, ymin=70, ymax=96.5, xtick={0,...,14},
+  xticklabels from table={\figdata/f4_secim_orani.dat}{boz},
+  x tick label style={rotate=40, anchor=north east, font=\footnotesize, inner sep=1pt},
+  y tick label style={font=\footnotesize}, xlabel style={font=\small}, ylabel style={font=\small},
+  xlabel={Corruption, in official stream order},
+  ylabel={Tent-continual chosen by H05 [\%]},
+  ymajorgrids, grid style={gray!20},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none, font=\footnotesize,
+    /tikz/every even column/.append style={column sep=0.4cm}},
+]
+  \pgfplotsinvokeforeach{2.5,6.5,10.5}{\draw[gray!70, dashed, line width=0.6pt] (axis cs:#1,70) -- (axis cs:#1,96.5);}
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:1,96) {noise};
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:4.5,96) {blur};
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:8.5,96) {weather};
+  \node[font=\footnotesize, text=gray!40!black, fill=white, inner sep=1pt, anchor=north] at (axis cs:12.5,96) {digital};
+  \addplot[only marks, tentRenk, mark=triangle*, mark size=2.4pt, error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.9pt}]
+    table[x=k, y=secim, y error minus=eksi, y error plus=arti, restrict expr to domain={\thisrow{tc_iyi}}{1:1}]
+    {\figdata/f4_secim_orani.dat};
+  \addlegendentry{Tent-continual better than BN-norm}
+  \addplot[only marks, black, mark=o, mark size=2.1pt, mark options={line width=1.0pt}, error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.9pt}]
+    table[x=k, y=secim, y error minus=eksi, y error plus=arti, restrict expr to domain={\thisrow{tc_iyi}}{0:0}]
+    {\figdata/f4_secim_orani.dat};
+  \addlegendentry{BN-norm better}
+  \addplot[gray!70!black, dashed, line width=1.0pt] table[x=k, y=genel] {\figdata/f4_secim_orani.dat};
+  \addlegendentry{overall mean}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\noindent\begin{minipage}{16cm}\footnotesize Fraction of samples for which H05 selects the Tent-continual prediction, per corruption (validation, mean over seeds 1--3, $n=3$; bars: seed min--max). Filled triangles: Tent-continual is better than BN-norm on that corruption. Dashed line: overall mean.\end{minipage}
+\clearpage
+\end{document}

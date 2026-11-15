@@ -1,0 +1,26 @@
+{
+ "_aciklama": "ÖN-KAYIT (2026-10-05, şef, kuyruk başlatılmadan ÖNCE; H03 kartı onaylı). H03 yalnız gözlemsel --bn-log ekler; yöntem davranışı değişmez → norm'un hatası K3'teki EŞ koşumlarla aynı olmalı (özdeşlik dumanı: 2/20.000 tahmin farkı = cuDNN belirlenimsizliği). Aralıklar K3 değerlerinin ±0.05'i; dışına çıkmak loglamanın davranışı değiştirdiği ya da akışın farklı olduğu anlamına gelir → DUR.",
+ "metrik": "rep_mean_err",
+ "yon": "min",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — norm --bn-log, seed 1, ilk:2 (K3 eşi 20261004-132424_duman_norm_reset_ilk2_s1 = 27.170; bnlog özdeşlik dumanı 27.175)",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "min_kosum", "n": 1},
+    {"tur": "aralik", "varyant": "H03_norm_bnlog_duman", "alt": 27.12, "ust": 27.23, "kaynak": "K3 duman 20261004-132424 (27.170) ±0.05"},
+    {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5}
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — norm --bn-log, seed 1–3, 15×10k. K3 eşleri: s1 20.450, s2 20.444, s3 20.485",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "min_kosum", "n": 3},
+    {"tur": "aralik", "varyant": "H03_norm_bnlog", "alt": 20.39, "ust": 20.54, "kaynak": "K3 norm s1–s3 (20.444–20.485) ±0.05; sonuclar/k3-provenance.json"},
+    {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5},
+    {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 900}
+   ]
+  }
+ }
+}

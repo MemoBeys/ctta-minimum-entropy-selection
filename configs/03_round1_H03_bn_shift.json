@@ -1,0 +1,362 @@
+{
+ "id": "03_round1_H03_bn_shift",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--bozulma-sirasi ters] [--bn-log] --out RUN_DIR/metrics.json",
+ "protocol": "CIFAR-10-C severity 5, 15 corruptions, official order gaussian_noise -> jpeg_compression unless --bozulma-sirasi ters; batch 200; official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (seg 8); cudnn.benchmark=True (official). seed 0 = official fixed order; seed s>=1 = within-corruption permutation np.random.default_rng([s, official_corruption_index]).",
+ "experiment": "Round 1, card H03: BN-norm runs with BN-input-shift logging (--bn-log; observational, the method is unchanged) on seeds 1-3, followed by the offline analysis.",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "preregistration": [
+  "preregistration/cards_original/H03.md"
+ ],
+ "expectations_original": [
+  "preregistration/queues_original/tur1-H03.beklenti.json",
+  "preregistration/queues_original/tur1-H03-devam.beklenti.json",
+  "preregistration/queues_original/tur1-H03-devam2.beklenti.json"
+ ],
+ "queues_original": [
+  "preregistration/queues_original/tur1-H03.jsonl",
+  "preregistration/queues_original/tur1-H03-devam.jsonl",
+  "preregistration/queues_original/tur1-H03-devam2.jsonl"
+ ],
+ "note": "tur1-H03-devam and -devam2 re-queued the rows after a system shutdown and two battery-throttled runs (3 invalid run directories).",
+ "offline_analysis": {
+  "command": "python varyantlar/H03_bnkayma/analiz.py [--hizalama-yok]  (inside a workspace; see scripts/rerun_original_analyses.py)",
+  "inputs": "runs 20261005-22*_H03_norm_bnlog_s{1,2,3} + K3 BN-norm/Tent-continual s1-3 + sonuclar/H01-*",
+  "outputs": [
+   "sonuclar/H03-sinyal.csv",
+   "sonuclar/H03-ozet.json",
+   "sonuclar/H03-olaylar.csv"
+  ]
+ },
+ "queue_rows": [
+  {
+   "queue": "tur1-H03",
+   "variant": "H03_norm_bnlog_duman",
+   "seed": 1,
+   "stage": 1,
+   "time_limit_min": 5.0,
+   "label_original": "H03 duman: norm --bn-log ilk:2",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:2",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-190702_H03_norm_bnlog_duman_s1",
+     "variant": "H03_norm_bnlog_duman",
+     "seed": 1,
+     "stage": 1,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1",
+      "--bozulmalar",
+      "ilk:2",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": 138.6,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur1-H03",
+   "variant": "H03_norm_bnlog",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-190923_H03_norm_bnlog_s1",
+     "variant": "H03_norm_bnlog",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": null,
+     "rc": null,
+     "valid": false,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur1-H03",
+   "variant": "H03_norm_bnlog",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "2",
+    "--bn-log"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "tur1-H03",
+   "variant": "H03_norm_bnlog",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3",
+    "--bn-log"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "tur1-H03-devam",
+   "variant": "H03_norm_bnlog",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-192623_H03_norm_bnlog_s1",
+     "variant": "H03_norm_bnlog",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": 900.0,
+     "rc": 98,
+     "valid": false,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur1-H03-devam",
+   "variant": "H03_norm_bnlog",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "2",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-194126_H03_norm_bnlog_s2",
+     "variant": "H03_norm_bnlog",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "2",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": null,
+     "rc": null,
+     "valid": false,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur1-H03-devam",
+   "variant": "H03_norm_bnlog",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3",
+    "--bn-log"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "tur1-H03-devam2",
+   "variant": "H03_norm_bnlog",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-221902_H03_norm_bnlog_s1",
+     "variant": "H03_norm_bnlog",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": 337.9,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur1-H03-devam2",
+   "variant": "H03_norm_bnlog",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "2",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-222441_H03_norm_bnlog_s2",
+     "variant": "H03_norm_bnlog",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "2",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": 335.8,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur1-H03-devam2",
+   "variant": "H03_norm_bnlog",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "H03: norm --bn-log tam akış (gözlemsel)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3",
+    "--bn-log"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-223018_H03_norm_bnlog_s3",
+     "variant": "H03_norm_bnlog",
+     "seed": 3,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "3",
+      "--bn-log"
+     ],
+     "recorded_wallclock_s": 340.9,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+    }
+   ]
+  }
+ ]
+}

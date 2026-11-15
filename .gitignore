@@ -1,0 +1,19 @@
+# data, recorded outputs and generated files are not versioned
+/outputs/
+/recorded/
+/workspace/runs/
+/workspace/sonuclar/
+/workspace/data/CIFAR-10-C/
+/workspace/data/CIFAR-10-C.tar
+/workspace/data/cifar10/
+/workspace/rakip/tent/
+/workspace/rakip/models/
+*.npy
+*.pt
+*.pth
+*.tar
+*.tar.gz
+__pycache__/
+*.pyc
+.venv*/
+/figures/*.pdf

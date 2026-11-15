@@ -1,0 +1,2204 @@
+{
+ "_about": "Numbers typed by hand from the submitted manuscript (main_en.tex) and supplement (supplementary.tex). 'printed' is the string as it appears in the paper; the verifier accepts a computed value when the printed value is a correct rounding of it at the printed precision (|computed - printed| <= half a unit in the last printed digit, plus 1e-9 for exact ties). Ids follow the keys of outputs/paper_numbers.json. Signs follow the key definition (first term minus second term); the 'where' field says where the number is printed. Numbers that are pre-registered thresholds, literature values, or the daily budget counter are not computed and not listed.",
+ "figure_data_reference_dir": "paper_reference/figure_data",
+ "figure_tex_reference_dir": "paper_reference/figure_tex",
+ "numbers": [
+  {
+   "id": "T1.SRC.val.mean",
+   "printed": "44.31",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.SRC.val.std",
+   "printed": "0.00",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.SRC.test.mean",
+   "printed": "43.32",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.SRC.test.std",
+   "printed": "0.00",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.N.val.mean",
+   "printed": "20.65",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.N.val.std",
+   "printed": "0.06",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.N.test.mean",
+   "printed": "20.39",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.N.test.std",
+   "printed": "0.02",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.T.val.mean",
+   "printed": "20.36",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.T.val.std",
+   "printed": "0.95",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.T.test.mean",
+   "printed": "19.71",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.T.test.std",
+   "printed": "0.73",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.H05.val.mean",
+   "printed": "19.33",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.H05.val.std",
+   "printed": "0.63",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.H05.test.mean",
+   "printed": "18.86",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.H05.test.std",
+   "printed": "0.48",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.TR.val.mean",
+   "printed": "18.78",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.TR.val.std",
+   "printed": "0.06",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.TR.test.mean",
+   "printed": "18.52",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.TR.test.std",
+   "printed": "0.07",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.KON.val.mean",
+   "printed": "19.55",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.KON.val.std",
+   "printed": "0.15",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.KON.test.mean",
+   "printed": "19.29",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.KON.test.std",
+   "printed": "0.09",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.OO.val.mean",
+   "printed": "14.47",
+   "where": "Table 1 (main), Val"
+  },
+  {
+   "id": "T1.OO.val.std",
+   "printed": "0.28",
+   "where": "Table 1 (main), Val std"
+  },
+  {
+   "id": "T1.OO.test.mean",
+   "printed": "14.35",
+   "where": "Table 1 (main), Test"
+  },
+  {
+   "id": "T1.OO.test.std",
+   "printed": "0.15",
+   "where": "Table 1 (main), Test std"
+  },
+  {
+   "id": "T1.CO.val.mean",
+   "printed": "19.17",
+   "where": "Table 1 (main), corruption-level oracle"
+  },
+  {
+   "id": "T1.CO.val.std",
+   "printed": "0.31",
+   "where": "Table 1 (main)"
+  },
+  {
+   "id": "T1.foot.TC-BN.test.p_t",
+   "printed": "0.045",
+   "where": "Table 1 footnote / Sec. 5.1"
+  },
+  {
+   "id": "T1.foot.TC-BN.test.k_neg",
+   "printed": "6",
+   "where": "Table 1 footnote"
+  },
+  {
+   "id": "T2.val.H05-BN.delta",
+   "printed": "-1.32",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, delta"
+  },
+  {
+   "id": "T2.val.H05-BN.sd",
+   "printed": "0.62",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, sd"
+  },
+  {
+   "id": "T2.val.H05-BN.lo",
+   "printed": "-1.89",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, lo"
+  },
+  {
+   "id": "T2.val.H05-BN.hi",
+   "printed": "-0.74",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, hi"
+  },
+  {
+   "id": "T2.val.H05-BN.k_neg",
+   "printed": "7",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, k_neg"
+  },
+  {
+   "id": "T2.val.H05-BN.d_z",
+   "printed": "-2.13",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, d_z"
+  },
+  {
+   "id": "T2.val.H05-BN.p_t",
+   "printed": "0.0013",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, p_t"
+  },
+  {
+   "id": "T2.val.H05-BN.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, p_W"
+  },
+  {
+   "id": "T2.val.H05-BN.p_holm",
+   "printed": "0.0040",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN, p_holm"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).delta",
+   "printed": "-1.53",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), delta"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).sd",
+   "printed": "0.57",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), sd"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).lo",
+   "printed": "-2.43",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), lo"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).hi",
+   "printed": "-0.62",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), hi"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).k_neg",
+   "printed": "4",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), k_neg"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).p_t",
+   "printed": "0.013",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), p_t"
+  },
+  {
+   "id": "T2.val.H05-BN(s4-7).p_W",
+   "printed": "0.125",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-BN(s4-7), p_W"
+  },
+  {
+   "id": "T2.val.H05-TC.delta",
+   "printed": "-1.03",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, delta"
+  },
+  {
+   "id": "T2.val.H05-TC.sd",
+   "printed": "0.33",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, sd"
+  },
+  {
+   "id": "T2.val.H05-TC.lo",
+   "printed": "-1.34",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, lo"
+  },
+  {
+   "id": "T2.val.H05-TC.hi",
+   "printed": "-0.73",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, hi"
+  },
+  {
+   "id": "T2.val.H05-TC.k_neg",
+   "printed": "7",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, k_neg"
+  },
+  {
+   "id": "T2.val.H05-TC.d_z",
+   "printed": "-3.11",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, d_z"
+  },
+  {
+   "id": "T2.val.H05-TC.p_t",
+   "printed": "1.7e-4",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, p_t"
+  },
+  {
+   "id": "T2.val.H05-TC.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, p_W"
+  },
+  {
+   "id": "T2.val.H05-TC.p_holm",
+   "printed": "6.9e-4",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-TC, p_holm"
+  },
+  {
+   "id": "T2.val.H05-KON.delta",
+   "printed": "-0.22",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, delta"
+  },
+  {
+   "id": "T2.val.H05-KON.sd",
+   "printed": "0.51",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, sd"
+  },
+  {
+   "id": "T2.val.H05-KON.lo",
+   "printed": "-0.69",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, lo"
+  },
+  {
+   "id": "T2.val.H05-KON.hi",
+   "printed": "0.25",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, hi"
+  },
+  {
+   "id": "T2.val.H05-KON.k_neg",
+   "printed": "5",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, k_neg"
+  },
+  {
+   "id": "T2.val.H05-KON.d_z",
+   "printed": "-0.43",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, d_z"
+  },
+  {
+   "id": "T2.val.H05-KON.p_t",
+   "printed": "0.30",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, p_t"
+  },
+  {
+   "id": "T2.val.H05-KON.p_W",
+   "printed": "0.38",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, p_W"
+  },
+  {
+   "id": "T2.val.H05-KON.p_holm",
+   "printed": "0.30",
+   "where": "Table 2 (main) / Table S5 (supp), val, H05-KON, p_holm"
+  },
+  {
+   "id": "T2.val.A01a-H05.delta",
+   "printed": "1.15",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, delta"
+  },
+  {
+   "id": "T2.val.A01a-H05.sd",
+   "printed": "0.23",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, sd"
+  },
+  {
+   "id": "T2.val.A01a-H05.lo",
+   "printed": "0.93",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, lo"
+  },
+  {
+   "id": "T2.val.A01a-H05.hi",
+   "printed": "1.36",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, hi"
+  },
+  {
+   "id": "T2.val.A01a-H05.k_neg",
+   "printed": "0",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, k_neg"
+  },
+  {
+   "id": "T2.val.A01a-H05.d_z",
+   "printed": "4.92",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, d_z"
+  },
+  {
+   "id": "T2.val.A01a-H05.p_t",
+   "printed": "1.3e-5",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, p_t"
+  },
+  {
+   "id": "T2.val.A01a-H05.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, p_W"
+  },
+  {
+   "id": "T2.val.A01a-H05.p_holm",
+   "printed": "6.3e-5",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01a-H05, p_holm"
+  },
+  {
+   "id": "T2.val.A01b-H05.delta",
+   "printed": "-0.07",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, delta"
+  },
+  {
+   "id": "T2.val.A01b-H05.sd",
+   "printed": "0.04",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, sd"
+  },
+  {
+   "id": "T2.val.A01b-H05.lo",
+   "printed": "-0.10",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, lo"
+  },
+  {
+   "id": "T2.val.A01b-H05.hi",
+   "printed": "-0.03",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, hi"
+  },
+  {
+   "id": "T2.val.A01b-H05.k_neg",
+   "printed": "6",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, k_neg"
+  },
+  {
+   "id": "T2.val.A01b-H05.d_z",
+   "printed": "-1.80",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, d_z"
+  },
+  {
+   "id": "T2.val.A01b-H05.p_t",
+   "printed": "0.0031",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, p_t"
+  },
+  {
+   "id": "T2.val.A01b-H05.p_W",
+   "printed": "0.031",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, p_W"
+  },
+  {
+   "id": "T2.val.A01b-H05.p_holm",
+   "printed": "0.0062",
+   "where": "Table 2 (main) / Table S5 (supp), val, A01b-H05, p_holm"
+  },
+  {
+   "id": "T2.test.H05-BN.delta",
+   "printed": "-1.53",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, delta"
+  },
+  {
+   "id": "T2.test.H05-BN.sd",
+   "printed": "0.47",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, sd"
+  },
+  {
+   "id": "T2.test.H05-BN.lo",
+   "printed": "-1.96",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, lo"
+  },
+  {
+   "id": "T2.test.H05-BN.hi",
+   "printed": "-1.10",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, hi"
+  },
+  {
+   "id": "T2.test.H05-BN.k_neg",
+   "printed": "7",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, k_neg"
+  },
+  {
+   "id": "T2.test.H05-BN.d_z",
+   "printed": "-3.28",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, d_z"
+  },
+  {
+   "id": "T2.test.H05-BN.p_t",
+   "printed": "1.3e-4",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, p_t"
+  },
+  {
+   "id": "T2.test.H05-BN.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, p_W"
+  },
+  {
+   "id": "T2.test.H05-BN.p_holm",
+   "printed": "5.1e-4",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN, p_holm"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).delta",
+   "printed": "-1.68",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), delta"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).sd",
+   "printed": "0.40",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), sd"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).lo",
+   "printed": "-2.32",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), lo"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).hi",
+   "printed": "-1.05",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), hi"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).k_neg",
+   "printed": "4",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), k_neg"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).p_t",
+   "printed": "0.0035",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), p_t"
+  },
+  {
+   "id": "T2.test.H05-BN(s4-7).p_W",
+   "printed": "0.125",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-BN(s4-7), p_W"
+  },
+  {
+   "id": "T2.test.H05-TC.delta",
+   "printed": "-0.85",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, delta"
+  },
+  {
+   "id": "T2.test.H05-TC.sd",
+   "printed": "0.28",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, sd"
+  },
+  {
+   "id": "T2.test.H05-TC.lo",
+   "printed": "-1.11",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, lo"
+  },
+  {
+   "id": "T2.test.H05-TC.hi",
+   "printed": "-0.59",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, hi"
+  },
+  {
+   "id": "T2.test.H05-TC.k_neg",
+   "printed": "7",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, k_neg"
+  },
+  {
+   "id": "T2.test.H05-TC.d_z",
+   "printed": "-3.03",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, d_z"
+  },
+  {
+   "id": "T2.test.H05-TC.p_t",
+   "printed": "2.0e-4",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, p_t"
+  },
+  {
+   "id": "T2.test.H05-TC.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, p_W"
+  },
+  {
+   "id": "T2.test.H05-TC.p_holm",
+   "printed": "6.0e-4",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-TC, p_holm"
+  },
+  {
+   "id": "T2.test.H05-KON.delta",
+   "printed": "-0.44",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, delta"
+  },
+  {
+   "id": "T2.test.H05-KON.sd",
+   "printed": "0.40",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, sd"
+  },
+  {
+   "id": "T2.test.H05-KON.lo",
+   "printed": "-0.81",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, lo"
+  },
+  {
+   "id": "T2.test.H05-KON.hi",
+   "printed": "-0.06",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, hi"
+  },
+  {
+   "id": "T2.test.H05-KON.k_neg",
+   "printed": "6",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, k_neg"
+  },
+  {
+   "id": "T2.test.H05-KON.d_z",
+   "printed": "-1.08",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, d_z"
+  },
+  {
+   "id": "T2.test.H05-KON.p_t",
+   "printed": "0.029",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, p_t"
+  },
+  {
+   "id": "T2.test.H05-KON.p_W",
+   "printed": "0.047",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, p_W"
+  },
+  {
+   "id": "T2.test.H05-KON.p_holm",
+   "printed": "0.029",
+   "where": "Table 2 (main) / Table S5 (supp), test, H05-KON, p_holm"
+  },
+  {
+   "id": "T2.test.A01a-H05.delta",
+   "printed": "1.02",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, delta"
+  },
+  {
+   "id": "T2.test.A01a-H05.sd",
+   "printed": "0.20",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, sd"
+  },
+  {
+   "id": "T2.test.A01a-H05.lo",
+   "printed": "0.84",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, lo"
+  },
+  {
+   "id": "T2.test.A01a-H05.hi",
+   "printed": "1.21",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, hi"
+  },
+  {
+   "id": "T2.test.A01a-H05.k_neg",
+   "printed": "0",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, k_neg"
+  },
+  {
+   "id": "T2.test.A01a-H05.d_z",
+   "printed": "5.10",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, d_z"
+  },
+  {
+   "id": "T2.test.A01a-H05.p_t",
+   "printed": "1.0e-5",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, p_t"
+  },
+  {
+   "id": "T2.test.A01a-H05.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, p_W"
+  },
+  {
+   "id": "T2.test.A01a-H05.p_holm",
+   "printed": "5.2e-5",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01a-H05, p_holm"
+  },
+  {
+   "id": "T2.test.A01b-H05.delta",
+   "printed": "-0.07",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, delta"
+  },
+  {
+   "id": "T2.test.A01b-H05.sd",
+   "printed": "0.04",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, sd"
+  },
+  {
+   "id": "T2.test.A01b-H05.lo",
+   "printed": "-0.11",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, lo"
+  },
+  {
+   "id": "T2.test.A01b-H05.hi",
+   "printed": "-0.03",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, hi"
+  },
+  {
+   "id": "T2.test.A01b-H05.k_neg",
+   "printed": "7",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, k_neg"
+  },
+  {
+   "id": "T2.test.A01b-H05.d_z",
+   "printed": "-1.53",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, d_z"
+  },
+  {
+   "id": "T2.test.A01b-H05.p_t",
+   "printed": "0.0068",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, p_t"
+  },
+  {
+   "id": "T2.test.A01b-H05.p_W",
+   "printed": "0.016",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, p_W"
+  },
+  {
+   "id": "T2.test.A01b-H05.p_holm",
+   "printed": "0.014",
+   "where": "Table 2 (main) / Table S5 (supp), test, A01b-H05, p_holm"
+  },
+  {
+   "id": "T2.val.A01b-H05.n_tie",
+   "printed": "1",
+   "where": "Table S5 footnote (one exact tie, dropped from Wilcoxon)"
+  },
+  {
+   "id": "T2.test.H05-BN.p_perm",
+   "printed": "0.016",
+   "where": "Abstract; Table 2 footnote (exact permutation p)"
+  },
+  {
+   "id": "T2.test.H05-TC.p_perm",
+   "printed": "0.016",
+   "where": "Table 2 footnote; Supp S10"
+  },
+  {
+   "id": "TXT.holm_both_splits.test.H05-KON",
+   "printed": "0.059",
+   "where": "Sec. 4.3, Sec. 5.2, Table 2 footnote"
+  },
+  {
+   "id": "TXT.shapiro.test.H05-TC.p",
+   "printed": "0.018",
+   "where": "Supp S10 (Shapiro-Wilk)"
+  },
+  {
+   "id": "TXT.rel_gain_vs_BN.test.pct",
+   "printed": "7.5",
+   "where": "Sec. 5.1 (7.5% relative)"
+  },
+  {
+   "id": "TXT.rel_gain_vs_TC.test.pct",
+   "printed": "4.3",
+   "where": "Sec. 5.1 (4.3% relative)"
+  },
+  {
+   "id": "TXT.TC-BN.val.delta",
+   "printed": "-0.29",
+   "where": "Sec. 5.1 / Supp S6"
+  },
+  {
+   "id": "TXT.TC-BN.val.lo",
+   "printed": "-1.15",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.val.hi",
+   "printed": "0.58",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.val.d_z",
+   "printed": "-0.30",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.val.p_t",
+   "printed": "0.45",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.val.k_neg",
+   "printed": "5",
+   "where": "Sec. 5.1 (5/7)"
+  },
+  {
+   "id": "TXT.TC-BN.test.delta",
+   "printed": "-0.69",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.test.lo",
+   "printed": "-1.35",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.test.hi",
+   "printed": "-0.02",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.test.d_z",
+   "printed": "-0.95",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.TC-BN.test.p_t",
+   "printed": "0.045",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.TC-BN.test.k_neg",
+   "printed": "6",
+   "where": "Sec. 5.1 (6/7)"
+  },
+  {
+   "id": "TXT.H05-TR.val.delta",
+   "printed": "0.55",
+   "where": "Sec. 5.1 / Supp S8 (Tent-reset better than H05)"
+  },
+  {
+   "id": "TXT.H05-TR.val.lo",
+   "printed": "0.01",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.val.hi",
+   "printed": "1.09",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.val.p_t",
+   "printed": "0.047",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.test.delta",
+   "printed": "0.33",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.test.lo",
+   "printed": "-0.09",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.test.hi",
+   "printed": "0.76",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.test.p_t",
+   "printed": "0.10",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.H05-TR.test.TR_better_seeds",
+   "printed": "6",
+   "where": "Sec. 5.1 (six of seven seeds)"
+  },
+  {
+   "id": "TXT.H05_minus_sample_oracle.test",
+   "printed": "4.51",
+   "where": "Sec. 5.1"
+  },
+  {
+   "id": "TXT.ece.h",
+   "printed": "17.95",
+   "where": "Sec. 5.1 / Supp S6 (ECE H05)"
+  },
+  {
+   "id": "TXT.ece.t",
+   "printed": "17.69",
+   "where": "Sec. 5.1 (ECE Tent-continual)"
+  },
+  {
+   "id": "TXT.ece.n",
+   "printed": "13.87",
+   "where": "Sec. 5.1 (ECE BN-norm)"
+  },
+  {
+   "id": "TXT.boot_sxc.test.H05-KON.lo",
+   "printed": "-1.29",
+   "where": "Sec. 5.2 / Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.H05-KON.hi",
+   "printed": "0.30",
+   "where": "Sec. 5.2 / Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.H05-BN.lo",
+   "printed": "-2.70",
+   "where": "Sec. 5.2 / Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.H05-BN.hi",
+   "printed": "-0.46",
+   "where": "Sec. 5.2 / Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.H05-TC.lo",
+   "printed": "-1.36",
+   "where": "Sec. 5.2 / Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.H05-TC.hi",
+   "printed": "-0.29",
+   "where": "Sec. 5.2 / Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.TC-BN.lo",
+   "printed": "-2.36",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_sxc.test.TC-BN.hi",
+   "printed": "0.84",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.H05-BN.lo",
+   "printed": "-1.83",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.H05-BN.hi",
+   "printed": "-1.19",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.H05-TC.lo",
+   "printed": "-1.06",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.H05-TC.hi",
+   "printed": "-0.69",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.H05-KON.lo",
+   "printed": "-0.70",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.H05-KON.hi",
+   "printed": "-0.15",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.TC-BN.lo",
+   "printed": "-1.12",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.boot_s.test.TC-BN.hi",
+   "printed": "-0.15",
+   "where": "Table S7"
+  },
+  {
+   "id": "TXT.contrib.test.k0_2",
+   "printed": "-0.91",
+   "where": "Sec. 5.2 / Supp S7"
+  },
+  {
+   "id": "TXT.contrib.test.k3_14",
+   "printed": "-0.62",
+   "where": "Sec. 5.2"
+  },
+  {
+   "id": "TXT.contrib.val.k0_2",
+   "printed": "-0.90",
+   "where": "Sec. 5.2"
+  },
+  {
+   "id": "TXT.contrib.val.k3_14",
+   "printed": "-0.41",
+   "where": "Sec. 5.2"
+  },
+  {
+   "id": "TXT.contrib.val.k3_14.seed3",
+   "printed": "0.51",
+   "where": "Sec. 5.2 (+0.51 on val for seed 3)"
+  },
+  {
+   "id": "TXT.contrib.val.k3_14_neg_seeds",
+   "printed": "5",
+   "where": "Supp S7 (negative in 5 of 7 seeds on val)"
+  },
+  {
+   "id": "TXT.contrib.test.k3_14_neg_seeds",
+   "printed": "6",
+   "where": "Supp S7 (6 on test)"
+  },
+  {
+   "id": "TXT.fig1.TC-BN.noise_min",
+   "printed": "3.31",
+   "where": "Sec. 5.3 / Supp S6 (3.31-7.01 pp)"
+  },
+  {
+   "id": "TXT.fig1.TC-BN.noise_max",
+   "printed": "7.01",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.impulse_noise",
+   "printed": "-6.24",
+   "where": "Sec. 5.3 (impulse: H05 improves by 6.24)"
+  },
+  {
+   "id": "TXT.fig1.test.TC-BN.impulse_noise",
+   "printed": "-7.01",
+   "where": "Sec. 5.3 (impulse: Tent-continual improves by 7.01)"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.glass_blur",
+   "printed": "-3.97",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.frost",
+   "printed": "-1.34",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.jpeg_compression",
+   "printed": "-3.11",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.TC-BN.motion_blur",
+   "printed": "1.60",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.motion_blur",
+   "printed": "-0.05",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.fog",
+   "printed": "0.43",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.brightness",
+   "printed": "1.21",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.H05-BN.contrast",
+   "printed": "0.80",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.TC-BN.fog",
+   "printed": "2.06",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.TC-BN.brightness",
+   "printed": "2.73",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.fig1.test.TC-BN.contrast",
+   "printed": "2.75",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.sec.gauss",
+   "printed": "73.9",
+   "where": "Sec. 5.3 / Supp S6 (selection rate gaussian)"
+  },
+  {
+   "id": "TXT.sec.bright",
+   "printed": "91.5",
+   "where": "Sec. 5.3 (brightness)"
+  },
+  {
+   "id": "TXT.sp.rho",
+   "printed": "0.75",
+   "where": "Sec. 5.3 (Spearman rho)"
+  },
+  {
+   "id": "TXT.sel_later_higher.count",
+   "printed": "13",
+   "where": "Sec. 5.3 (13 of 14)"
+  },
+  {
+   "id": "TXT.sel_later_higher.n",
+   "printed": "14",
+   "where": "Sec. 5.3"
+  },
+  {
+   "id": "TXT.sel_later_higher.sign_p",
+   "printed": "0.002",
+   "where": "Sec. 5.3 (sign test p)"
+  },
+  {
+   "id": "TXT.anl.pay",
+   "printed": "16.1",
+   "where": "Sec. 3.2, 5.3, Limitations (disagreement %)"
+  },
+  {
+   "id": "TXT.sec.snow_pix_min",
+   "printed": "87.6",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.sec.snow_pix_max",
+   "printed": "91.5",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.anl.jpeg.h",
+   "printed": "43.5",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.anl.jpeg.n",
+   "printed": "36.2",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.anl.contrast.h",
+   "printed": "39.8",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.anl.contrast.n",
+   "printed": "53.5",
+   "where": "Supp S6"
+  },
+  {
+   "id": "TXT.kt.gauss.official",
+   "printed": "-2.52",
+   "where": "Sec. 5.4 / Supp S7"
+  },
+  {
+   "id": "TXT.kt.gauss.reversed",
+   "printed": "1.45",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "TXT.kt.pixel.official",
+   "printed": "1.92",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "TXT.kt.pixel.reversed",
+   "printed": "-3.35",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "TXT.kt.position_only_rev_minus_BN.val",
+   "printed": "-0.58",
+   "where": "Supp S7 (beats BN-norm by 0.58 pp on val)"
+  },
+  {
+   "id": "TXT.kt.oracle_share_rev.val",
+   "printed": "0.33",
+   "where": "Supp S7 (oracle beats position-only by 0.33 pp)"
+  },
+  {
+   "id": "TXT.reset_rule.val.mean",
+   "printed": "19.25",
+   "where": "Sec. 5.5 / Supp S8"
+  },
+  {
+   "id": "TXT.reset_rule.val.std",
+   "printed": "0.04",
+   "where": "Sec. 5.5"
+  },
+  {
+   "id": "TXT.reset_rule_minus_TR.val",
+   "printed": "0.47",
+   "where": "Sec. 5.5"
+  },
+  {
+   "id": "TXT.reset_rule_beats_TR.seeds",
+   "printed": "0",
+   "where": "Sec. 5.5 (does not surpass it in any seed)"
+  },
+  {
+   "id": "TXT.reset.TR_beats_BN.corruptions_s1_3",
+   "printed": "15",
+   "where": "Sec. 4.2 (15 of the 15 corruptions)"
+  },
+  {
+   "id": "TXT.reset.corruption_level_headroom_val_s1_3",
+   "printed": "0.00",
+   "where": "Sec. 4.2 (0.00 pp headroom on val)"
+  },
+  {
+   "id": "TXT.f16.flip_delta_mean_abs",
+   "printed": "0.04",
+   "where": "Sec. 3.2 / Supp S1 (0.04 pp on average)"
+  },
+  {
+   "id": "TXT.f16.upper_bound_mean",
+   "printed": "0.10",
+   "where": "Sec. 3.2 / Supp S1 (at most 0.10 pp)"
+  },
+  {
+   "id": "TXT.anl.gt1pp_corruptions",
+   "printed": [
+    "frost",
+    "gaussian_noise",
+    "glass_blur",
+    "impulse_noise",
+    "jpeg_compression",
+    "shot_noise",
+    "snow"
+   ],
+   "where": "Supp S6 (H05 more often correct than BN-norm by >1 pp: noise group, glass blur, snow, frost, jpeg)"
+  },
+  {
+   "id": "TXT.anl.lt-1pp_corruptions",
+   "printed": [
+    "brightness",
+    "contrast",
+    "fog",
+    "zoom_blur"
+   ],
+   "where": "Supp S6 (less often: zoom blur, fog, brightness, contrast)"
+  },
+  {
+   "id": "S3.BN-norm.val.official.mean",
+   "printed": "20.68",
+   "where": "Table S3, BN-norm"
+  },
+  {
+   "id": "S3.BN-norm.val.official.std",
+   "printed": "0.03",
+   "where": "Table S3, BN-norm std"
+  },
+  {
+   "id": "S3.BN-norm.val.reversed.mean",
+   "printed": "20.68",
+   "where": "Table S3, BN-norm"
+  },
+  {
+   "id": "S3.BN-norm.val.reversed.std",
+   "printed": "0.03",
+   "where": "Table S3, BN-norm std"
+  },
+  {
+   "id": "S3.BN-norm.test.official.mean",
+   "printed": "20.40",
+   "where": "Table S3, BN-norm"
+  },
+  {
+   "id": "S3.BN-norm.test.official.std",
+   "printed": "0.02",
+   "where": "Table S3, BN-norm std"
+  },
+  {
+   "id": "S3.BN-norm.test.reversed.mean",
+   "printed": "20.40",
+   "where": "Table S3, BN-norm"
+  },
+  {
+   "id": "S3.BN-norm.test.reversed.std",
+   "printed": "0.02",
+   "where": "Table S3, BN-norm std"
+  },
+  {
+   "id": "S3.Tent-continual.val.official.mean",
+   "printed": "20.86",
+   "where": "Table S3, Tent-continual"
+  },
+  {
+   "id": "S3.Tent-continual.val.official.std",
+   "printed": "1.15",
+   "where": "Table S3, Tent-continual std"
+  },
+  {
+   "id": "S3.Tent-continual.val.reversed.mean",
+   "printed": "20.60",
+   "where": "Table S3, Tent-continual"
+  },
+  {
+   "id": "S3.Tent-continual.val.reversed.std",
+   "printed": "0.67",
+   "where": "Table S3, Tent-continual std"
+  },
+  {
+   "id": "S3.Tent-continual.test.official.mean",
+   "printed": "20.05",
+   "where": "Table S3, Tent-continual"
+  },
+  {
+   "id": "S3.Tent-continual.test.official.std",
+   "printed": "0.97",
+   "where": "Table S3, Tent-continual std"
+  },
+  {
+   "id": "S3.Tent-continual.test.reversed.mean",
+   "printed": "19.86",
+   "where": "Table S3, Tent-continual"
+  },
+  {
+   "id": "S3.Tent-continual.test.reversed.std",
+   "printed": "0.59",
+   "where": "Table S3, Tent-continual std"
+  },
+  {
+   "id": "S3.H05.val.official.mean",
+   "printed": "19.65",
+   "where": "Table S3, H05"
+  },
+  {
+   "id": "S3.H05.val.official.std",
+   "printed": "0.71",
+   "where": "Table S3, H05 std"
+  },
+  {
+   "id": "S3.H05.val.reversed.mean",
+   "printed": "19.43",
+   "where": "Table S3, H05"
+  },
+  {
+   "id": "S3.H05.val.reversed.std",
+   "printed": "0.61",
+   "where": "Table S3, H05 std"
+  },
+  {
+   "id": "S3.H05.test.official.mean",
+   "printed": "19.07",
+   "where": "Table S3, H05"
+  },
+  {
+   "id": "S3.H05.test.official.std",
+   "printed": "0.58",
+   "where": "Table S3, H05 std"
+  },
+  {
+   "id": "S3.H05.test.reversed.mean",
+   "printed": "19.00",
+   "where": "Table S3, H05"
+  },
+  {
+   "id": "S3.H05.test.reversed.std",
+   "printed": "0.43",
+   "where": "Table S3, H05 std"
+  },
+  {
+   "id": "S3.Position-only.val.official.mean",
+   "printed": "19.67",
+   "where": "Table S3, Position-only"
+  },
+  {
+   "id": "S3.Position-only.val.official.std",
+   "printed": "0.16",
+   "where": "Table S3, Position-only std"
+  },
+  {
+   "id": "S3.Position-only.val.reversed.mean",
+   "printed": "20.10",
+   "where": "Table S3, Position-only"
+  },
+  {
+   "id": "S3.Position-only.val.reversed.std",
+   "printed": "0.07",
+   "where": "Table S3, Position-only std"
+  },
+  {
+   "id": "S3.Position-only.test.official.mean",
+   "printed": "19.34",
+   "where": "Table S3, Position-only"
+  },
+  {
+   "id": "S3.Position-only.test.official.std",
+   "printed": "0.14",
+   "where": "Table S3, Position-only std"
+  },
+  {
+   "id": "S3.Position-only.test.reversed.mean",
+   "printed": "19.83",
+   "where": "Table S3, Position-only"
+  },
+  {
+   "id": "S3.Position-only.test.reversed.std",
+   "printed": "0.01",
+   "where": "Table S3, Position-only std"
+  },
+  {
+   "id": "S3.CO.val.official.mean",
+   "printed": "19.42",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.CO.val.official.std",
+   "printed": "0.34",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.CO.val.reversed.mean",
+   "printed": "19.77",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.CO.val.reversed.std",
+   "printed": "0.14",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.H05-BN.val.official",
+   "printed": "-1.04",
+   "where": "Table S3 / Sec. 5.4, H05-BN"
+  },
+  {
+   "id": "S3.H05-BN.val.official.k_neg",
+   "printed": "3",
+   "where": "Table S3, H05-BN seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-BN.val.reversed",
+   "printed": "-1.25",
+   "where": "Table S3 / Sec. 5.4, H05-BN"
+  },
+  {
+   "id": "S3.H05-BN.val.reversed.k_neg",
+   "printed": "3",
+   "where": "Table S3, H05-BN seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-BN.test.official",
+   "printed": "-1.34",
+   "where": "Table S3 / Sec. 5.4, H05-BN"
+  },
+  {
+   "id": "S3.H05-BN.test.official.k_neg",
+   "printed": "3",
+   "where": "Table S3, H05-BN seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-BN.test.reversed",
+   "printed": "-1.40",
+   "where": "Table S3 / Sec. 5.4, H05-BN"
+  },
+  {
+   "id": "S3.H05-BN.test.reversed.k_neg",
+   "printed": "3",
+   "where": "Table S3, H05-BN seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-KON.val.official",
+   "printed": "-0.03",
+   "where": "Table S3 / Sec. 5.4, H05-KON"
+  },
+  {
+   "id": "S3.H05-KON.val.official.k_neg",
+   "printed": "2",
+   "where": "Table S3, H05-KON seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-KON.val.reversed",
+   "printed": "-0.67",
+   "where": "Table S3 / Sec. 5.4, H05-KON"
+  },
+  {
+   "id": "S3.H05-KON.val.reversed.k_neg",
+   "printed": "3",
+   "where": "Table S3, H05-KON seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-KON.test.official",
+   "printed": "-0.27",
+   "where": "Table S3 / Sec. 5.4, H05-KON"
+  },
+  {
+   "id": "S3.H05-KON.test.official.k_neg",
+   "printed": "2",
+   "where": "Table S3, H05-KON seeds with Delta<0"
+  },
+  {
+   "id": "S3.H05-KON.test.reversed",
+   "printed": "-0.83",
+   "where": "Table S3 / Sec. 5.4, H05-KON"
+  },
+  {
+   "id": "S3.H05-KON.test.reversed.k_neg",
+   "printed": "3",
+   "where": "Table S3, H05-KON seeds with Delta<0"
+  },
+  {
+   "id": "S3.reg.gamma",
+   "printed": "0.37",
+   "where": "Sec. 5.4 / Table S3"
+  },
+  {
+   "id": "S3.reg.gamma.lo",
+   "printed": "0.25",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.reg.gamma.hi",
+   "printed": "0.49",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.reg.beta",
+   "printed": "1.83",
+   "where": "Sec. 5.4 / Table S3"
+  },
+  {
+   "id": "S3.reg.beta.lo",
+   "printed": "1.37",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.reg.beta.hi",
+   "printed": "2.27",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.reg.alpha",
+   "printed": "0.93",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.reg.R2",
+   "printed": "0.80",
+   "where": "Sec. 5.4 / Table S3"
+  },
+  {
+   "id": "S3.reg.gamma.sxc.lo",
+   "printed": "0.22",
+   "where": "Supp S10"
+  },
+  {
+   "id": "S3.reg.gamma.sxc.hi",
+   "printed": "0.52",
+   "where": "Supp S10"
+  },
+  {
+   "id": "S3.reg.beta.sxc.lo",
+   "printed": "1.20",
+   "where": "Supp S10"
+  },
+  {
+   "id": "S3.reg.beta.sxc.hi",
+   "printed": "2.34",
+   "where": "Supp S10"
+  },
+  {
+   "id": "S3.reg.gamma_FE",
+   "printed": "0.369",
+   "where": "Sec. 5.4 (fixed effects)"
+  },
+  {
+   "id": "S3.reg.late_worse.count",
+   "printed": "12",
+   "where": "Sec. 5.4 (12 of 14)"
+  },
+  {
+   "id": "S3.reg.late_worse.n",
+   "printed": "14",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "S3.reg.late_worse.sign_p",
+   "printed": "0.013",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "S3.reg.rho_seedstd_pos",
+   "printed": "0.86",
+   "where": "Sec. 5.4 / Table S6"
+  },
+  {
+   "id": "S3.reg.std_k1_3",
+   "printed": "0.32",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "S3.reg.std_k12_14",
+   "printed": "2.56",
+   "where": "Sec. 5.4"
+  },
+  {
+   "id": "S3.kendallW.official",
+   "printed": "0.82",
+   "where": "Table S3"
+  },
+  {
+   "id": "S3.kendallW.reversed",
+   "printed": "0.30",
+   "where": "Table S3 / Table S6"
+  },
+  {
+   "id": "S3.TC_beats_BN.official",
+   "printed": "5",
+   "where": "Table S3 (5/15)"
+  },
+  {
+   "id": "S3.TC_beats_BN.reversed",
+   "printed": "6",
+   "where": "Table S3 / Table S6 (6/15)"
+  },
+  {
+   "id": "S4.auroc.S1",
+   "printed": "0.94",
+   "where": "Sec. 5.5 / Table S4"
+  },
+  {
+   "id": "S4.auroc.S1.reversed",
+   "printed": "0.83",
+   "where": "Table S4 / Table S6"
+  },
+  {
+   "id": "S4.auroc.S5",
+   "printed": "0.57",
+   "where": "Sec. 5.5 / Table S4"
+  },
+  {
+   "id": "S4.auroc.B0",
+   "printed": "0.28",
+   "where": "Sec. 5.5 / Table S4"
+  },
+  {
+   "id": "S4.auroc.B0.ci15.lo",
+   "printed": "0.08",
+   "where": "Table S4"
+  },
+  {
+   "id": "S4.auroc.B0.ci15.hi",
+   "printed": "0.55",
+   "where": "Table S4"
+  },
+  {
+   "id": "S4.auroc.B0.ci45.lo",
+   "printed": "0.14",
+   "where": "Table S4 footnote"
+  },
+  {
+   "id": "S4.auroc.B0.ci45.hi",
+   "printed": "0.44",
+   "where": "Table S4 footnote"
+  },
+  {
+   "id": "S4.auroc.Bdeep.k3_14",
+   "printed": "0.57",
+   "where": "Sec. 5.5 / Table S4"
+  },
+  {
+   "id": "S4.boundary.TP",
+   "printed": "12",
+   "where": "Sec. 5.5 / Table S4 (12/42 boundaries; between groups 5/9; FP 0)"
+  },
+  {
+   "id": "S4.boundary.N_sinir",
+   "printed": "42",
+   "where": "Sec. 5.5 / Table S4 (12/42 boundaries; between groups 5/9; FP 0)"
+  },
+  {
+   "id": "S4.boundary.TP_arasi",
+   "printed": "5",
+   "where": "Sec. 5.5 / Table S4 (12/42 boundaries; between groups 5/9; FP 0)"
+  },
+  {
+   "id": "S4.boundary.N_arasi",
+   "printed": "9",
+   "where": "Sec. 5.5 / Table S4 (12/42 boundaries; between groups 5/9; FP 0)"
+  },
+  {
+   "id": "S4.boundary.FP",
+   "printed": "0",
+   "where": "Sec. 5.5 / Table S4 (12/42 boundaries; between groups 5/9; FP 0)"
+  },
+  {
+   "id": "S4.rho_Bson_S1.batch",
+   "printed": "0.87",
+   "where": "Supp S9"
+  },
+  {
+   "id": "S4.rho_Bson_S1.corruption_means",
+   "printed": "0.93",
+   "where": "Supp S9 (0.93 over corruption means)"
+  },
+  {
+   "id": "S2.Source.mean",
+   "printed": "43.52",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.Source.std",
+   "printed": "0.00",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.Source.seeds[0]",
+   "printed": "43.52",
+   "where": "Table S2, s1"
+  },
+  {
+   "id": "S2.Source.seeds[1]",
+   "printed": "43.52",
+   "where": "Table S2, s2"
+  },
+  {
+   "id": "S2.Source.seeds[2]",
+   "printed": "43.52",
+   "where": "Table S2, s3"
+  },
+  {
+   "id": "S2.BN-norm.mean",
+   "printed": "20.46",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.BN-norm.std",
+   "printed": "0.02",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.BN-norm.seeds[0]",
+   "printed": "20.45",
+   "where": "Table S2, s1"
+  },
+  {
+   "id": "S2.BN-norm.seeds[1]",
+   "printed": "20.44",
+   "where": "Table S2, s2"
+  },
+  {
+   "id": "S2.BN-norm.seeds[2]",
+   "printed": "20.48",
+   "where": "Table S2, s3"
+  },
+  {
+   "id": "S2.BN-norm.s0",
+   "printed": "20.44",
+   "where": "Table S2, official s0"
+  },
+  {
+   "id": "S2.Tent-reset.mean",
+   "printed": "18.60",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.Tent-reset.std",
+   "printed": "0.07",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.Tent-reset.seeds[0]",
+   "printed": "18.52",
+   "where": "Table S2, s1"
+  },
+  {
+   "id": "S2.Tent-reset.seeds[1]",
+   "printed": "18.65",
+   "where": "Table S2, s2"
+  },
+  {
+   "id": "S2.Tent-reset.seeds[2]",
+   "printed": "18.63",
+   "where": "Table S2, s3"
+  },
+  {
+   "id": "S2.Tent-reset.s0",
+   "printed": "18.59",
+   "where": "Table S2, official s0"
+  },
+  {
+   "id": "S2.Tent-continual.mean",
+   "printed": "20.21",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.Tent-continual.std",
+   "printed": "1.00",
+   "where": "Table S2"
+  },
+  {
+   "id": "S2.Tent-continual.seeds[0]",
+   "printed": "19.48",
+   "where": "Table S2, s1"
+  },
+  {
+   "id": "S2.Tent-continual.seeds[1]",
+   "printed": "19.80",
+   "where": "Table S2, s2"
+  },
+  {
+   "id": "S2.Tent-continual.seeds[2]",
+   "printed": "21.36",
+   "where": "Table S2, s3"
+  },
+  {
+   "id": "S2.Tent-continual.s0",
+   "printed": "20.46",
+   "where": "Table S2, official s0"
+  },
+  {
+   "id": "S1.K1-K3 smoke.runs",
+   "printed": "14",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K1-K3 smoke.full",
+   "printed": "0",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K1-K3 smoke.gpu_h",
+   "printed": "0.33",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K1-K3 smoke.invalid",
+   "printed": "0",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K3 replication.runs",
+   "printed": "15",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K3 replication.full",
+   "printed": "15",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K3 replication.gpu_h",
+   "printed": "2.56",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.K3 replication.invalid",
+   "printed": "1",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 1.runs",
+   "printed": "7",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 1.full",
+   "printed": "3",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 1.gpu_h",
+   "printed": "0.38",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 1.invalid",
+   "printed": "3",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 2.runs",
+   "printed": "4",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 2.full",
+   "printed": "3",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 2.gpu_h",
+   "printed": "0.70",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.Round 2.invalid",
+   "printed": "0",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.D01 + A01.runs",
+   "printed": "12",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.D01 + A01.full",
+   "printed": "12",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.D01 + A01.gpu_h",
+   "printed": "2.11",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.D01 + A01.invalid",
+   "printed": "0",
+   "where": "Table S1"
+  },
+  {
+   "id": "S1.total.runs",
+   "printed": "52",
+   "where": "Table S1 / Sec. 4.4 (52 runs, 6.08 GPU-hours)"
+  },
+  {
+   "id": "S1.total.full",
+   "printed": "33",
+   "where": "Table S1 / Sec. 4.4 (52 runs, 6.08 GPU-hours)"
+  },
+  {
+   "id": "S1.total.gpu_h",
+   "printed": "6.08",
+   "where": "Table S1 / Sec. 4.4 (52 runs, 6.08 GPU-hours)"
+  },
+  {
+   "id": "S1.total.invalid",
+   "printed": "4",
+   "where": "Table S1 / Sec. 4.4 (52 runs, 6.08 GPU-hours)"
+  },
+  {
+   "id": "HW.BN.stream_sec_mean_s1_3",
+   "printed": "352.5",
+   "where": "Supp S4"
+  },
+  {
+   "id": "HW.TC.stream_sec_mean_s1_3",
+   "printed": "829.4",
+   "where": "Supp S4"
+  },
+  {
+   "id": "HW.BN.peak_mem_gb_mean_s1_3",
+   "printed": "2.72",
+   "where": "Supp S4"
+  },
+  {
+   "id": "HW.TC.peak_mem_gb_mean_s1_3",
+   "printed": "3.26",
+   "where": "Supp S4"
+  },
+  {
+   "id": "S6.H05.delta_s1_3",
+   "printed": "-1.04",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.neg_seeds_s1_3",
+   "printed": "3",
+   "where": "Table S6 (3/3)"
+  },
+  {
+   "id": "S6.H05.K_mean",
+   "printed": "-0.18",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.delta_s1_7",
+   "printed": "-1.32",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.delta_s4_7",
+   "printed": "-1.53",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.K_by_seed[0]",
+   "printed": "-0.71",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.K_by_seed[1]",
+   "printed": "-0.35",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.K_by_seed[2]",
+   "printed": "0.51",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.minus_position_s1_3",
+   "printed": "-0.03",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.H05.minus_position_s1_3.neg",
+   "printed": "2",
+   "where": "Table S6 (2/3)"
+  },
+  {
+   "id": "S6.KT01.TC_rev.val",
+   "printed": "20.60",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.integrity_agreement[0]",
+   "printed": "0.9982",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.integrity_agreement[1]",
+   "printed": "0.9989",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.integrity_agreement[2]",
+   "printed": "0.9995",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.integrity_jpeg_val_diff[0]",
+   "printed": "-0.05",
+   "where": "Supp S11 text"
+  },
+  {
+   "id": "S6.KT01.integrity_jpeg_val_diff[1]",
+   "printed": "0.05",
+   "where": "Supp S11 text"
+  },
+  {
+   "id": "S6.KT01.integrity_jpeg_val_diff[2]",
+   "printed": "0.00",
+   "where": "Supp S11 text"
+  },
+  {
+   "id": "S6.KT01.twice_run_jpeg_agreement",
+   "printed": "0.9985",
+   "where": "Supp S11 text (blocks run twice overlap)"
+  },
+  {
+   "id": "S6.KT01.position_only_rev_dn",
+   "printed": "-0.58",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.oracle_rev_dn",
+   "printed": "-0.91",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.H05_rev_delta",
+   "printed": "-1.25",
+   "where": "Table S6"
+  },
+  {
+   "id": "S6.KT01.H05_rev_neg",
+   "printed": "3",
+   "where": "Table S6 (3/3)"
+  },
+  {
+   "id": "S6.D01.min_H05_minus_within_seed_oracle",
+   "printed": "-0.18",
+   "where": "Table S6 (smallest difference)"
+  },
+  {
+   "id": "S6.A01a.pos_seeds",
+   "printed": "7",
+   "where": "Table S6 (7/7)"
+  },
+  {
+   "id": "S7.H05-BN.delta",
+   "printed": "-1.53",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-BN.mcnemar_max_p",
+   "printed": "4.1e-16",
+   "where": "Table S7 / Limitations (largest McNemar p)"
+  },
+  {
+   "id": "S7.H05-BN.OR_MH",
+   "printed": "1.45",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-BN.k_neg_of_15",
+   "printed": "12",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-BN.wilcoxon_p_corr",
+   "printed": "0.015",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-TC.delta",
+   "printed": "-0.85",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-TC.mcnemar_max_p",
+   "printed": "4.1e-30",
+   "where": "Table S7 / Limitations (largest McNemar p)"
+  },
+  {
+   "id": "S7.H05-TC.OR_MH",
+   "printed": "1.76",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-TC.k_neg_of_15",
+   "printed": "12",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-TC.wilcoxon_p_corr",
+   "printed": "0.0043",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-KON.delta",
+   "printed": "-0.44",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-KON.OR_MH",
+   "printed": "1.12",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-KON.k_neg_of_15",
+   "printed": "9",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-KON.wilcoxon_p_corr",
+   "printed": "0.49",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.TC-BN.delta",
+   "printed": "-0.69",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.TC-BN.mcnemar_max_p",
+   "printed": "5.9e-6",
+   "where": "Table S7 / Limitations (largest McNemar p)"
+  },
+  {
+   "id": "S7.TC-BN.OR_MH",
+   "printed": "1.13",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.TC-BN.k_neg_of_15",
+   "printed": "6",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.TC-BN.wilcoxon_p_corr",
+   "printed": "0.80",
+   "where": "Table S7"
+  },
+  {
+   "id": "S7.H05-BN.n_seeds_p_lt_0.01",
+   "printed": "7",
+   "where": "Table S7 (7/7 seeds)"
+  },
+  {
+   "id": "S7.H05-TC.n_seeds_p_lt_0.01",
+   "printed": "7",
+   "where": "Table S7 (7/7 seeds)"
+  },
+  {
+   "id": "S7.TC-BN.n_seeds_p_lt_0.01",
+   "printed": "7",
+   "where": "Table S7 (7/7 seeds)"
+  },
+  {
+   "id": "S7.H05-KON.n_seeds_p_lt_0.01",
+   "printed": "6",
+   "where": "Table S7 (6/7 seeds p<0.01)"
+  },
+  {
+   "id": "S7.H05-KON.mcnemar_p_by_seed[2]",
+   "printed": "0.0085",
+   "where": "Table S7 (seed 3, opposite direction)"
+  },
+  {
+   "id": "S7.H05-KON.mcnemar_p_by_seed[3]",
+   "printed": "0.45",
+   "where": "Table S7 (seed 4)"
+  },
+  {
+   "id": "S7.H05-KON.opposite_seeds",
+   "printed": [
+    3
+   ],
+   "where": "Table S7 (seed 3 in the opposite direction)"
+  },
+  {
+   "id": "S7.TC-BN.opposite_seeds",
+   "printed": [
+    3
+   ],
+   "where": "Table S7 (seed 3 in the opposite direction)"
+  },
+  {
+   "id": "S7.H05-BN.opposite_seeds",
+   "printed": [],
+   "where": "Table S7 (7/7 seeds)"
+  },
+  {
+   "id": "S7.H05-TC.opposite_seeds",
+   "printed": [],
+   "where": "Table S7 (7/7 seeds)"
+  },
+  {
+   "id": "FIG1.caption.test.dis_pct",
+   "printed": "15.1",
+   "where": "Fig. 1 caption (two strategies disagree on 15.1% of test images)"
+  },
+  {
+   "id": "FIG1.caption.test.i_pct",
+   "printed": "1.96",
+   "where": "Fig. 1 caption (category i)"
+  },
+  {
+   "id": "FIG1.caption.test.ii_pct",
+   "printed": "4.93",
+   "where": "Fig. 1 caption (category ii)"
+  },
+  {
+   "id": "FIG1.caption.test.iii_pct",
+   "printed": "4.51",
+   "where": "Fig. 1 caption (category iii)"
+  },
+  {
+   "id": "FIG1.caption.iii_corruptions_seed4",
+   "printed": [
+    "brightness",
+    "contrast",
+    "glass_blur",
+    "shot_noise"
+   ],
+   "where": "Fig. 1 caption ((iii) drawn from shot, glass, brightness, contrast)"
+  }
+ ]
+}

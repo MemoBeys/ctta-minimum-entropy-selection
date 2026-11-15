@@ -1,0 +1,27 @@
+% üretici: figures/scripts/f0_hero.py; sayılar analiz/stats_audit_out.json (Tablo 1)
+\begin{axis}[width=11.8cm, height=2.9cm, scale only axis, xmin=13.8, xmax=21.6, ymin=0.4, ymax=4.45,
+  ytick={1,2,3,4}, yticklabels={\textbf{\textcolor{iyiRenk}{H05 (min-entropy)}}, Tent-continual, BN-norm, Source},
+  xlabel={Test error [\%]\quad (dots: 7 seeds, thin lines: same seed; bars: mean and 95\% CI)},
+  xtick={14,15,...,21}, xmajorgrids, grid style={gray!18}, tick label style={font=\footnotesize},
+  label style={font=\footnotesize}, clip=false, axis line style={gray!60}]
+\draw[gray!60, dashed, line width=0.7pt] (axis cs:14.347619047619046,0.4) -- (axis cs:14.347619047619046,4.45);
+\node[font=\fontsize{6.3}{7.2}\selectfont, text=gray!55!black, align=center, anchor=south] at (axis cs:14.347619047619046,4.45) {sample-level oracle (uses labels): 14.35\\informed reference, not a competitor};
+\draw[gray!60, dashed, line width=0.7pt] (axis cs:18.524285714285718,0.4) -- (axis cs:18.524285714285718,4.45);
+\node[font=\fontsize{6.3}{7.2}\selectfont, text=gray!55!black, align=center, anchor=south] at (axis cs:18.524285714285718,4.45) {Tent-reset (knows corruption boundaries): 18.52\\informed reference, not a competitor};
+\draw[-latex, gray!65!black, line width=0.7pt] (axis cs:20.55,4) -- (axis cs:21.55,4);
+\node[font=\fontsize{6.3}{7.2}\selectfont, anchor=east, fill=white, inner sep=1pt] at (axis cs:20.5,4) {no adaptation: 43.32\,\% (off scale)};
+\draw[gray!45, line width=0.35pt] (axis cs:20.3942,2.850) -- (axis cs:19.3683,1.850) -- (axis cs:18.6158,0.850);
+\draw[gray!45, line width=0.35pt] (axis cs:20.3908,2.900) -- (axis cs:19.6142,1.900) -- (axis cs:18.8675,0.900);
+\draw[gray!45, line width=0.35pt] (axis cs:20.4258,2.950) -- (axis cs:21.1617,1.950) -- (axis cs:19.7192,0.950);
+\draw[gray!45, line width=0.35pt] (axis cs:20.3842,3.000) -- (axis cs:19.9442,2.000) -- (axis cs:19.2008,1.000);
+\draw[gray!45, line width=0.35pt] (axis cs:20.3958,3.050) -- (axis cs:19.585,2.050) -- (axis cs:18.7042,1.050);
+\draw[gray!45, line width=0.35pt] (axis cs:20.3708,3.100) -- (axis cs:18.7725,2.100) -- (axis cs:18.2108,1.100);
+\draw[gray!45, line width=0.35pt] (axis cs:20.3783,3.150) -- (axis cs:19.4975,2.150) -- (axis cs:18.6917,1.150);
+\addplot[only marks, gray!65!black, mark=o, mark size=1.6pt] table[y expr={3+0.05*(\thisrow{seed}-4)}, x=err, restrict expr to domain={\thisrow{col}}{2:2}] {\figyol/data/f0_hero_seed.dat};
+\addplot[gray!65!black, mark=|, mark size=3.2pt, line width=1.2pt, error bars/.cd, x dir=both, x explicit, error mark=|, error bar style={line width=1.2pt}] table[y expr={3-0.32}, x=ort, x error=ga, restrict expr to domain={\thisrow{col}}{2:2}] {\figyol/data/f0_hero_ozet.dat};
+\addplot[only marks, gray!65!black, mark=triangle, mark size=1.9pt] table[y expr={2+0.05*(\thisrow{seed}-4)}, x=err, restrict expr to domain={\thisrow{col}}{3:3}] {\figyol/data/f0_hero_seed.dat};
+\addplot[gray!65!black, mark=|, mark size=3.2pt, line width=1.2pt, error bars/.cd, x dir=both, x explicit, error mark=|, error bar style={line width=1.2pt}] table[y expr={2-0.32}, x=ort, x error=ga, restrict expr to domain={\thisrow{col}}{3:3}] {\figyol/data/f0_hero_ozet.dat};
+\addplot[only marks, iyiRenk, mark=diamond*, mark size=2.2pt] table[y expr={1+0.05*(\thisrow{seed}-4)}, x=err, restrict expr to domain={\thisrow{col}}{4:4}] {\figyol/data/f0_hero_seed.dat};
+\addplot[iyiRenk, mark=|, mark size=3.2pt, line width=1.2pt, error bars/.cd, x dir=both, x explicit, error mark=|, error bar style={line width=1.2pt}] table[y expr={1-0.32}, x=ort, x error=ga, restrict expr to domain={\thisrow{col}}{4:4}] {\figyol/data/f0_hero_ozet.dat};
+\node[font=\fontsize{6.3}{7.2}\selectfont, text=iyiRenk, align=left, anchor=west] at (axis cs:14.55,1.0) {$-$1.53 pp vs BN-norm\\$-$0.85 pp vs Tent-continual\\lower than both in 7/7 seeds};
+\end{axis}

@@ -1,0 +1,20 @@
+{
+ "id": "09_K5_test_opening_offline",
+ "type": "offline (CPU)",
+ "runner": "python scripts/rerun_original_analyses.py (all original offline analyses) or the command below inside a workspace",
+ "experiment": "K5: the single opening of the test split (8,000 images per corruption) after all decisions were frozen; same script and rules as D01, applied to the recorded test predictions.",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "command": "python varyantlar/D01_dogrulama/analiz.py test --kilit-ac",
+ "outputs": [
+  "sonuclar/K5-test.json"
+ ],
+ "test_lock_log": "preregistration/test-lock.log (2026-10-07T20:47:18+03:00; script sha256 2ba22429…; output sha256 fb77022e…)"
+}

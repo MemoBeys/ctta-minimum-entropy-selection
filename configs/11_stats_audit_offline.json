@@ -1,0 +1,16 @@
+{
+ "id": "11_stats_audit_offline",
+ "type": "offline (CPU)",
+ "runner": "python scripts/rerun_original_analyses.py (all original offline analyses) or the command below inside a workspace",
+ "experiment": "Independent re-computation of every reported statistic from the recorded per-sample predictions (post hoc, November 2026): Tables 1-2, S3, S5, S7 and text numbers; then all tables and figure data; then comparison with the paper.",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "command": "python analysis/stats_audit.py && python analysis/paper_artifacts.py && python scripts/verify_paper_numbers.py"
+}

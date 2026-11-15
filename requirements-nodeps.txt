@@ -1,0 +1,6 @@
+# Installed with --no-deps (see requirements.txt).
+robustbench @ git+https://github.com/RobustBench/robustbench.git@37bdaf46628bf66658e40bf88a46fe9bd48b8e98
+autoattack @ git+https://github.com/fra31/auto-attack.git@6482e4d6fbeeb51ae9585c41b16d50d14576aadc
+timm==0.6.13
+torchdiffeq==0.2.5
+geotorch==0.3.0

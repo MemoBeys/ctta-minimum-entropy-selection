@@ -1,0 +1,95 @@
+{
+ "rule": "the absolute path of the experiment workspace was replaced by the literal string <WS_D>; nothing else changed",
+ "files": {
+  "d01-h05-dogrulama.beklenti.json": {
+   "original_sha256": "8fc3af7881c68ffc592e9af8097c3585d99801b8c4099bc2a2d5393ba80cefe5",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-07T18:39:54"
+  },
+  "d01-h05-dogrulama.jsonl": {
+   "original_sha256": "c0608ef42ae6a5b0e2a2f68e60dea7339f9ddfdf60b88806e432979a4d8bf290",
+   "path_substitutions": 16,
+   "original_mtime": "2026-10-07T18:39:55"
+  },
+  "d01b-tent-reset.beklenti.json": {
+   "original_sha256": "0d0597a52bfb14714dca2f8118ba4c4e178d2243500ee498991d1b6a94dc20c5",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-07T18:51:12"
+  },
+  "d01b-tent-reset.jsonl": {
+   "original_sha256": "e8f77b93d58bff7b056ccdf4ba7de8455a6fe47bc17bf7a906c420132d746482",
+   "path_substitutions": 8,
+   "original_mtime": "2026-10-07T18:51:12"
+  },
+  "k3-baseline-devam.beklenti.json": {
+   "original_sha256": "fc417439e080fede938f5a0b93c1f142e5d7c5d0276492f65d7ee70f6176db5b",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-04T13:19:08"
+  },
+  "k3-baseline-devam.jsonl": {
+   "original_sha256": "45b2d959054ad4391f1e1969049b737aca0d5a175afbdfa266aa07e1d82a7fe6",
+   "path_substitutions": 14,
+   "original_mtime": "2026-10-04T16:10:35"
+  },
+  "k3-baseline.beklenti.json": {
+   "original_sha256": "fc417439e080fede938f5a0b93c1f142e5d7c5d0276492f65d7ee70f6176db5b",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-04T13:19:08"
+  },
+  "k3-baseline.jsonl": {
+   "original_sha256": "f9266a67878cea6d92340131f2f4d6bee8196c7954d8db67cd5c4416f16d1f20",
+   "path_substitutions": 44,
+   "original_mtime": "2026-10-04T13:27:03"
+  },
+  "k3-teshis.beklenti.json": {
+   "original_sha256": "a9a07b07514cef280819d422d435eb4da7a9745f167faf1ef87b2c96ddb993b2",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-04T14:31:38"
+  },
+  "k3-teshis.jsonl": {
+   "original_sha256": "2bf47a983da677d937419010c49c336916bd1b557bc6e3e414bd997c11d54319",
+   "path_substitutions": 2,
+   "original_mtime": "2026-10-04T14:31:38"
+  },
+  "tur1-H03-devam.beklenti.json": {
+   "original_sha256": "52119c8d43f2d5ff9faa51147918885d2e1bf211dafd49bf1d06cd6e736d16e4",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-05T19:01:50"
+  },
+  "tur1-H03-devam.jsonl": {
+   "original_sha256": "4db9667112e9cbf17ec3d7f3d640c96a98fc96f3b37de76011d4679b01ecad65",
+   "path_substitutions": 6,
+   "original_mtime": "2026-10-05T19:26:13"
+  },
+  "tur1-H03-devam2.beklenti.json": {
+   "original_sha256": "52119c8d43f2d5ff9faa51147918885d2e1bf211dafd49bf1d06cd6e736d16e4",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-05T19:01:50"
+  },
+  "tur1-H03-devam2.jsonl": {
+   "original_sha256": "4db9667112e9cbf17ec3d7f3d640c96a98fc96f3b37de76011d4679b01ecad65",
+   "path_substitutions": 6,
+   "original_mtime": "2026-10-05T19:26:13"
+  },
+  "tur1-H03.beklenti.json": {
+   "original_sha256": "52119c8d43f2d5ff9faa51147918885d2e1bf211dafd49bf1d06cd6e736d16e4",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-05T19:01:50"
+  },
+  "tur1-H03.jsonl": {
+   "original_sha256": "01f5a143f67ddfe3b9ec3f990e42051c64003af9d24ebe3e7377cc65440703ff",
+   "path_substitutions": 8,
+   "original_mtime": "2026-10-05T19:01:50"
+  },
+  "tur2-KT01.beklenti.json": {
+   "original_sha256": "73ac2ff344630f3245b76820f4676cc33b64307acef2e8d0df081db9cf773c2d",
+   "path_substitutions": 0,
+   "original_mtime": "2026-10-05T23:15:12"
+  },
+  "tur2-KT01.jsonl": {
+   "original_sha256": "b9a610e66b44bd7933f76b996fd555c83788d7118df4e32588da6217522de0f5",
+   "path_substitutions": 8,
+   "original_mtime": "2026-10-05T23:15:12"
+  }
+ }
+}

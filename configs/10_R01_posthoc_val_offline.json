@@ -1,0 +1,19 @@
+{
+ "id": "10_R01_posthoc_val_offline",
+ "type": "offline (CPU)",
+ "runner": "python scripts/rerun_original_analyses.py (all original offline analyses) or the command below inside a workspace",
+ "experiment": "R01: non-pre-registered analyses added after the test split had been opened (val only): the H05 rule under the reset protocol (BN-norm vs Tent-reset) and the within-seed corruption-level oracle.",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "command": "python varyantlar/R01_hakem/analiz.py",
+ "outputs": [
+  "sonuclar/R01-hakem-val.json"
+ ]
+}

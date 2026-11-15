@@ -1,0 +1,1029 @@
+{
+ "id": "01_baseline_replication",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--bozulma-sirasi ters] [--bn-log] --out RUN_DIR/metrics.json",
+ "protocol": "CIFAR-10-C severity 5, 15 corruptions, official order gaussian_noise -> jpeg_compression unless --bozulma-sirasi ters; batch 200; official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (seg 8); cudnn.benchmark=True (official). seed 0 = official fixed order; seed s>=1 = within-corruption permutation np.random.default_rng([s, official_corruption_index]).",
+ "experiment": "K3 baseline replication of the official Tent code: Source, BN-norm, Tent-reset (official protocol) and Tent-continual on seeds 1-3, plus official fixed order (seed 0). Stage 1 = smoke, 2 = pre-flight (first 3 corruptions), 3 = full.",
+ "seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "expectations_original": [
+  "preregistration/queues_original/k3-baseline.beklenti.json",
+  "preregistration/queues_original/k3-baseline-devam.beklenti.json",
+  "preregistration/queues_original/k3-teshis.beklenti.json"
+ ],
+ "queues_original": [
+  "preregistration/queues_original/k3-baseline.jsonl",
+  "preregistration/queues_original/k3-baseline-devam.jsonl",
+  "preregistration/queues_original/k3-teshis.jsonl"
+ ],
+ "note": "k3-baseline-devam re-queued the rows left after a system lock-up interrupted 20261004-145906_tent_cont_s2 (invalid); k3-teshis added the official-order Tent-continual diagnostic run.",
+ "queue_rows": [
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_duman",
+   "seed": 0,
+   "stage": 1,
+   "time_limit_min": 5.0,
+   "label_original": "Tent@e9e926a duman: reset, gaussian_noise, ilk 1000",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "gaussian_noise",
+    "--n-ornek",
+    "1000"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-133045_tent_duman_s0",
+     "variant": "tent_duman",
+     "seed": 0,
+     "stage": 1,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "0",
+      "--bozulmalar",
+      "gaussian_noise",
+      "--n-ornek",
+      "1000"
+     ],
+     "recorded_wallclock_s": 13.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "source_onucus",
+   "seed": 0,
+   "stage": 2,
+   "time_limit_min": 8.0,
+   "label_original": "Tent@e9e926a source ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "source",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-133059_source_onucus_s0",
+     "variant": "source_onucus",
+     "seed": 0,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "source",
+      "--protokol",
+      "reset",
+      "--seed",
+      "0",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 66.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "norm_onucus",
+   "seed": 0,
+   "stage": 2,
+   "time_limit_min": 8.0,
+   "label_original": "Tent@e9e926a norm ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-133207_norm_onucus_s0",
+     "variant": "norm_onucus",
+     "seed": 0,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "0",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 71.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_onucus",
+   "seed": 0,
+   "stage": 2,
+   "time_limit_min": 12.0,
+   "label_original": "Tent@e9e926a tent reset ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-133320_tent_onucus_s0",
+     "variant": "tent_onucus",
+     "seed": 0,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "0",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 175.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_cont_onucus",
+   "seed": 0,
+   "stage": 2,
+   "time_limit_min": 12.0,
+   "label_original": "Tent@e9e926a tent continual ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-133617_tent_cont_onucus_s0",
+     "variant": "tent_cont_onucus",
+     "seed": 0,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "0",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 180.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "norm_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 8.0,
+   "label_original": "Tent@e9e926a norm ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-133919_norm_onucus_s1",
+     "variant": "norm_onucus",
+     "seed": 1,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 76.9,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 12.0,
+   "label_original": "Tent@e9e926a tent reset ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-134037_tent_onucus_s1",
+     "variant": "tent_onucus",
+     "seed": 1,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 182.7,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_cont_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 12.0,
+   "label_original": "Tent@e9e926a tent continual ön-uçuş ilk:3",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-134341_tent_cont_onucus_s1",
+     "variant": "tent_cont_onucus",
+     "seed": 1,
+     "stage": 2,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "1",
+      "--bozulmalar",
+      "ilk:3"
+     ],
+     "recorded_wallclock_s": 181.9,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "source",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a source resmî protokol (15×10k, şiddet 5)",
+   "args": [
+    "--yontem",
+    "source",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-134644_source_s1",
+     "variant": "source",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "source",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1"
+     ],
+     "recorded_wallclock_s": 355.7,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "norm",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a norm resmî protokol (reset/bozulma, bs200)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-135241_norm_s1",
+     "variant": "norm",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1"
+     ],
+     "recorded_wallclock_s": 377.7,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent resmî protokol (reset/bozulma, Adam 1e-3, bs200)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-135900_tent_s1",
+     "variant": "tent",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "1"
+     ],
+     "recorded_wallclock_s": 937.8,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_cont",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent continual (reset yok, resmî sıra)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "1"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-141440_tent_cont_s1",
+     "variant": "tent_cont",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "1"
+     ],
+     "recorded_wallclock_s": 941.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "source",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a source resmî protokol (15×10k, şiddet 5)",
+   "args": [
+    "--yontem",
+    "source",
+    "--protokol",
+    "reset",
+    "--seed",
+    "2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-143023_source_s2",
+     "variant": "source",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "source",
+      "--protokol",
+      "reset",
+      "--seed",
+      "2"
+     ],
+     "recorded_wallclock_s": 383.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "norm",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a norm resmî protokol (reset/bozulma, bs200)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-143648_norm_s2",
+     "variant": "norm",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "2"
+     ],
+     "recorded_wallclock_s": 383.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent resmî protokol (reset/bozulma, Adam 1e-3, bs200)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-144313_tent_s2",
+     "variant": "tent",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "2"
+     ],
+     "recorded_wallclock_s": 951.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_cont",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent continual (reset yok, resmî sıra)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-145906_tent_cont_s2",
+     "variant": "tent_cont",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "2"
+     ],
+     "recorded_wallclock_s": null,
+     "rc": null,
+     "valid": false,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "source",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a source resmî protokol (15×10k, şiddet 5)",
+   "args": [
+    "--yontem",
+    "source",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "norm",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a norm resmî protokol (reset/bozulma, bs200)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent resmî protokol (reset/bozulma, Adam 1e-3, bs200)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_cont",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent continual (reset yok, resmî sıra)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "3"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "tent_resmi",
+   "seed": 0,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent resmî protokol, resmî sabit sıra (shuffle=False)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "k3-baseline",
+   "variant": "norm_resmi",
+   "seed": 0,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a norm resmî protokol, resmî sabit sıra (shuffle=False)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0"
+   ],
+   "recorded": []
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "tent_cont",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent continual (reset yok, resmî sıra)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-161047_tent_cont_s2",
+     "variant": "tent_cont",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "2"
+     ],
+     "recorded_wallclock_s": 790.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "source",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a source resmî protokol (15×10k, şiddet 5)",
+   "args": [
+    "--yontem",
+    "source",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-162401_source_s3",
+     "variant": "source",
+     "seed": 3,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "source",
+      "--protokol",
+      "reset",
+      "--seed",
+      "3"
+     ],
+     "recorded_wallclock_s": 319.8,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "norm",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a norm resmî protokol (reset/bozulma, bs200)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-162923_norm_s3",
+     "variant": "norm",
+     "seed": 3,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "3"
+     ],
+     "recorded_wallclock_s": 324.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "tent",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent resmî protokol (reset/bozulma, Adam 1e-3, bs200)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-163448_tent_s3",
+     "variant": "tent",
+     "seed": 3,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "3"
+     ],
+     "recorded_wallclock_s": 789.9,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "tent_cont",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent continual (reset yok, resmî sıra)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "3"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-164759_tent_cont_s3",
+     "variant": "tent_cont",
+     "seed": 3,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "3"
+     ],
+     "recorded_wallclock_s": 784.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "tent_resmi",
+   "seed": 0,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Tent@e9e926a tent resmî protokol, resmî sabit sıra (shuffle=False)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-170105_tent_resmi_s0",
+     "variant": "tent_resmi",
+     "seed": 0,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--seed",
+      "0"
+     ],
+     "recorded_wallclock_s": 783.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-baseline-devam",
+   "variant": "norm_resmi",
+   "seed": 0,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "Tent@e9e926a norm resmî protokol, resmî sabit sıra (shuffle=False)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-171409_norm_resmi_s0",
+     "variant": "norm_resmi",
+     "seed": 0,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "0"
+     ],
+     "recorded_wallclock_s": 322.8,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  },
+  {
+   "queue": "k3-teshis",
+   "variant": "tent_cont_resmi",
+   "seed": 0,
+   "stage": 3,
+   "time_limit_min": 35.0,
+   "label_original": "Teşhis: Tent continual resmî sıra (seed 0) — CoTTA 20.7 ile birebir akış",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "0"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261004-171934_tent_cont_resmi_s0",
+     "variant": "tent_cont_resmi",
+     "seed": 0,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "0"
+     ],
+     "recorded_wallclock_s": 787.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+    }
+   ]
+  }
+ ]
+}

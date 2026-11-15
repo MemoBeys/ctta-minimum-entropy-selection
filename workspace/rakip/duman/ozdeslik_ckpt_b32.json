@@ -1,0 +1,37 @@
+{
+ "cihaz": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "batch": 32,
+ "adim": 5,
+ "veri": "CIFAR-10-C gaussian_noise şiddet 5, resmî sıra, ilk batch*adim görüntü",
+ "ileri_esdegerlik_max_fark": 0.0,
+ "deterministik": {
+  "cikti_max_fark_adim": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bn_param_max_fark": 0.0,
+  "tahmin_ayni_oran": 1.0,
+  "tepe_gb_ckptsiz": 0.88,
+  "tepe_gb_ckpt8": 0.565,
+  "sure_sn": 2.6,
+  "bn_param_degisim_max": 0.005005896091461182
+ },
+ "kosum_ayari_benchmark": {
+  "cikti_max_fark_adim": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bn_param_max_fark": 0.0,
+  "tahmin_ayni_oran": 1.0,
+  "tepe_gb_ckptsiz": 2.842,
+  "tepe_gb_ckpt8": 1.555,
+  "sure_sn": 3.3,
+  "bn_param_degisim_max": 0.005006216466426849
+ }
+}

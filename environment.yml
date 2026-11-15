@@ -1,0 +1,12 @@
+# Conda environment for the GPU runs. After `conda env create -f environment.yml` run:
+#   conda activate ctta-h05 && pip install --no-deps -r requirements-nodeps.txt
+# For the CPU-only quick reproduction, requirements-cpu.txt is sufficient.
+name: ctta-h05
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pip
+  - git
+  - pip:
+      - -r requirements.txt

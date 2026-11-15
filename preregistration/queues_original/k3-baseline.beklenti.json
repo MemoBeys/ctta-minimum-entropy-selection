@@ -1,0 +1,52 @@
+{
+  "_aciklama": "ÖN-KAYIT (rakip-kurucu, 2026-10-04): bu dosya k3-baseline kuyruğu ve rakip-kurucunun foreground duman koşumundan ÖNCE yazıldı, koşum sonrası DEĞİŞTİRİLMEZ. Metrik rep_mean_err = koşulan bozulmaların tam 10.000 görüntülük şiddet-5 akışı üzerindeki hata yüzdelerinin ortalaması (%, düşük iyi). Tüm aralıklar notlar/literatur-cipa.md §2-§3'ten, kaynaklı. Varyant adlandırması: aşama 1 'tent_duman'; aşama 2 '<v>_onucus' (kısaltılmış koşumlar replikasyon_kapisi.py'nin varyant ortalamasına KARIŞMASIN diye ayrı ad; kapı betiği aşama süzmez); aşama 3 'source','norm','tent' (reset/bozulma, resmî) ve 'tent_cont' (continual, reset yok) seed {1,2,3} = bozulma içi seed'li veri permütasyonu; 'tent_resmi','norm_resmi' = seed 0 = resmî sabit sıra (shuffle=False), ayrı kontrol satırı.",
+  "_farkli_seedler_notu": "beklenti_kontrol.py'deki farkli_seedler_farkli kuralı varyant süzgeci desteklemiyor. Source eval modunda örnek başına deterministik ve batch bileşiminden bağımsızdır → permütasyon seed'leri arasında BİT-BİT ÖZDEŞ sonuç BEKLENİR (R5 ihlali değil, matematiksel özdeşlik: BN running stats kullanılır, örnekler arası etkileşim yok). Bu yüzden: aşama 2'de source_onucus TEK seed (kural n<2'de atlanır), norm/tent/tent_cont 2 seed (kural bunlara uygulanır); aşama 3'te kural YOK (source 3 özdeş seed yanlış İHLAL üretirdi). norm/tent/tent_cont için seed bağlılığı aşama 2'de sınanır, aşama 3'te replikasyon tablosundaki std>0 ile görülür; source için std=0 beklenen değerdir.",
+  "metrik": "rep_mean_err",
+  "yon": "min",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — tent (reset), yalnız gaussian_noise, akışın ilk 1.000 görüntüsü, seed 0. Kod yolu (FP32 + gradient checkpointing, metrik köprüsü, val/test ayrımı, preds, progress) çalışıyor mu.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 72.3, "kaynak": "üst sınır = kaynak model gaussian_noise-5 hatası 72.3 (CoTTA Tablo 2, arXiv:2203.13591; Cordier vd. 72.33); Tent kaynaktan kötü olamaz (beklenti-ihlali G4 mantığı). Alt sınır metrik tanımı."},
+        {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5, "kaynak": "env/KURULUM.md K1: FP32+ckpt seg8 batch 200 tepe 2.115 GB; kart kullanılabilir 3.68 GB"},
+        {"tur": "min_kosum", "n": 1}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — 4 kol, kısaltılmış ama tam kod yolu: ilk 3 bozulma resmî sırada (gaussian_noise, shot_noise, impulse_noise), her biri TAM 10.000 görüntü, şiddet 5. tent_cont için 3 ardışık bozulma = continual durum taşınması sınanır (ilk 3 bozulma tam koşumun önekiyle aynıdır, bu yüzden CoTTA'nın bozulma başına continual değerleri doğrudan geçerlidir). Seed: source_onucus {0}; norm/tent/tent_cont_onucus {0 (resmî sıra), 1 (permütasyon)}.",
+      "_tolerans_gerekcesi": "Çıpa = CoTTA Tablo 2 (arXiv:2203.13591) bozulma başına değerlerinin ilk 3 bozulma ortalaması (source/BN için Cordier vd. arXiv:2209.05779 Tablo 1 çapraz kontrol). Tolerans = literatur-cipa.md §3'teki 15-bozulma toleransı × sqrt(15/3)=2.236: permütasyon gürültüsü bozulmalar arasında yaklaşık bağımsız olduğundan k bozulmalı ortalamanın std'si 1/sqrt(k) ile ölçeklenir; 3-bozulma ortalaması 15-bozulmanınkinden ~2.24 kat gürültülüdür. Bu gevşetme kısaltılmış koşumun istatistiğinden gelir, sonucu geçirmek için değil. source 0.1→0.22, norm 0.2→0.45, tent/tent_cont 0.3→0.67.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "varyant": "source_onucus", "alt": 70.08, "ust": 70.54, "kaynak": "CoTTA T2 Source gauss/shot/impulse 72.3/65.7/72.9 → 70.30; Cordier T1 72.33/65.71/72.92 → 70.32; ±0.22 (=0.1×√5)"},
+        {"tur": "aralik", "varyant": "norm_onucus", "alt": 29.71, "ust": 30.62, "kaynak": "CoTTA T2 BN Stats Adapt 28.1/26.1/36.3 → 30.17; Cordier T1 BN 28.08/26.12/36.27 → 30.16; ±0.45 (=0.2×√5)"},
+        {"tur": "aralik", "varyant": "tent_onucus", "alt": 26.43, "ust": 27.77, "kaynak": "CoTTA T2 TENT-online* (reset/bozulma) 24.8/23.5/33.0 → 27.10; ±0.67 (=0.3×√5)"},
+        {"tur": "aralik", "varyant": "tent_cont_onucus", "alt": 24.0, "ust": 25.34, "kaynak": "CoTTA T2 TENT-continual 24.8/20.6/28.6 → 24.67; ±0.67 (=0.3×√5); tek kaynak"},
+        {"tur": "yon_vs", "varyant": "norm_onucus", "referans": "source_onucus", "beklenen": "+", "en_az": 20.0, "kaynak": "CoTTA T2: 3-bozulma ortalaması BN 30.17 vs Source 70.30 (fark 40.1)"},
+        {"tur": "yon_vs", "varyant": "tent_onucus", "referans": "norm_onucus", "beklenen": "+", "en_az": 1.0, "kaynak": "CoTTA T2: Tent-reset 27.10 vs BN 30.17 (fark 3.07); Tent 15/15 bozulmada BN'den iyi"},
+        {"tur": "yon_vs", "varyant": "tent_cont_onucus", "referans": "tent_onucus", "beklenen": "+", "en_az": 0.5, "kaynak": "CoTTA T2: gürültü üçlüsünde continual 24.67 vs reset 27.10 (fark 2.43; shot 20.6 vs 23.5, impulse 28.6 vs 33.0). Fark yoksa continual yolu durumu taşımıyor (reset sızıyor) demektir."},
+        {"tur": "sure_orani", "referans": "source_onucus", "en_cok": 6.0, "kaynak": "beklenen tent/source ≈ 2.4: K1 Tent adımı (FP32+ckpt seg8, batch 200) 1.054 s; source ileri geçiş 10.000 görüntü 22.1 s (≈0.44 s/batch, rakip-kurucu ölçümü 2026-10-04). 6.0 ≈ 2.5× beklenen: CPU'ya düşüş, yanlış yolda checkpointing gibi anomaliler yakalanır."},
+        {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5, "kaynak": "env/KURULUM.md K1: 2.115 GB; kart 3.68 GB kullanılabilir"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1200}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — 15 bozulma × 10.000 görüntü, şiddet 5. source/norm/tent/tent_cont × seed {1,2,3} (permütasyon) + tent_resmi/norm_resmi seed 0 (resmî sabit sıra). Bu aşama kuyruğun son aşaması olduğu için kuyruk kapıyı otomatik koşmaz; kurallar elle beklenti_kontrol.py --asama 3 ve replikasyon_kapisi.py ile sınanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "varyant": "source", "alt": 43.4, "ust": 43.63, "kaynak": "Tent README@e9e926a 43.5; CoTTA T2 43.5; Cordier T1 43.53; Majumdar&Saha 43.51; tol 0.1 (literatur-cipa §3c)"},
+        {"tur": "aralik", "varyant": "norm", "alt": 20.2, "ust": 20.64, "kaynak": "Tent README 20.4; CoTTA T2 20.4; Cordier T1 20.44; Majumdar&Saha 20.44; tol 0.2 (§3b)"},
+        {"tur": "aralik", "varyant": "tent", "alt": 18.28, "ust": 18.9, "kaynak": "Tent README 18.6; CoTTA T2 TENT-online* 18.6; Majumdar&Saha 18.58; tol 0.3 (§3a)"},
+        {"tur": "aralik", "varyant": "tent_cont", "alt": 20.4, "ust": 21.0, "kaynak": "CoTTA T2 TENT-continual 20.7 (tek kaynak); tol 0.3 = Tent-reset toleransıyla aynı gerekçe (aynı kod/benchmark, CoTTA 5-seed std 0.1 → 2×std 0.2 + yuvarlama/permütasyon payı). Tek kaynak olduğu için daraltılmadı, genişletilmedi."},
+        {"tur": "aralik", "varyant": "tent_resmi", "alt": 18.28, "ust": 18.9, "kaynak": "seed 0 = resmî sabit sıra; çıpa ve tol tent ile aynı (§3a)"},
+        {"tur": "aralik", "varyant": "norm_resmi", "alt": 20.2, "ust": 20.64, "kaynak": "seed 0 = resmî sabit sıra; çıpa ve tol norm ile aynı (§3b)"},
+        {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5, "kaynak": "env/KURULUM.md K1"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 3600},
+        {"tur": "min_kosum", "n": 14}
+      ]
+    }
+  }
+}

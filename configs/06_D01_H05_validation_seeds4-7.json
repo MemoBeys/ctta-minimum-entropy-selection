@@ -1,0 +1,320 @@
+{
+ "id": "06_D01_H05_validation_seeds4-7",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--bozulma-sirasi ters] [--bn-log] --out RUN_DIR/metrics.json",
+ "protocol": "CIFAR-10-C severity 5, 15 corruptions, official order gaussian_noise -> jpeg_compression unless --bozulma-sirasi ters; batch 200; official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (seg 8); cudnn.benchmark=True (official). seed 0 = official fixed order; seed s>=1 = within-corruption permutation np.random.default_rng([s, official_corruption_index]).",
+ "experiment": "D01: independent validation of the frozen H05 rule on fresh seeds 4-7 (BN-norm and Tent-continual runs; H05 applied offline).",
+ "seeds": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "preregistration": [
+  "preregistration/cards_original/D01-H05-dogrulama.md"
+ ],
+ "expectations_original": [
+  "preregistration/queues_original/d01-h05-dogrulama.beklenti.json"
+ ],
+ "queues_original": [
+  "preregistration/queues_original/d01-h05-dogrulama.jsonl"
+ ],
+ "decision_rule": "VALIDATED if mean(H05 - BN-norm, val, seeds 4-7) <= -0.30 pp and 4/4 seeds < 0; NOT VALIDATED if mean > -0.15 or >= 2/4 seeds > 0; otherwise PARTIAL.",
+ "offline_analysis": {
+  "command": "python varyantlar/D01_dogrulama/analiz.py val",
+  "outputs": [
+   "sonuclar/D01-val.json"
+  ]
+ },
+ "queue_rows": [
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "norm",
+   "seed": 4,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "D01: norm resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "4"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-183958_norm_s4",
+     "variant": "norm",
+     "seed": 4,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "4"
+     ],
+     "recorded_wallclock_s": 323.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "tent_cont",
+   "seed": 4,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01: tent continual resmî sıra (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "4"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-184525_tent_cont_s4",
+     "variant": "tent_cont",
+     "seed": 4,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "4"
+     ],
+     "recorded_wallclock_s": 785.9,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "norm",
+   "seed": 5,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "D01: norm resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "5"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-185832_norm_s5",
+     "variant": "norm",
+     "seed": 5,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "5"
+     ],
+     "recorded_wallclock_s": 328.0,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "tent_cont",
+   "seed": 5,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01: tent continual resmî sıra (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "5"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-190401_tent_cont_s5",
+     "variant": "tent_cont",
+     "seed": 5,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "5"
+     ],
+     "recorded_wallclock_s": 783.0,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "norm",
+   "seed": 6,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "D01: norm resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "6"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-191705_norm_s6",
+     "variant": "norm",
+     "seed": 6,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "6"
+     ],
+     "recorded_wallclock_s": 323.3,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "tent_cont",
+   "seed": 6,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01: tent continual resmî sıra (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "6"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-192230_tent_cont_s6",
+     "variant": "tent_cont",
+     "seed": 6,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "6"
+     ],
+     "recorded_wallclock_s": 782.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "norm",
+   "seed": 7,
+   "stage": 3,
+   "time_limit_min": 15.0,
+   "label_original": "D01: norm resmî protokol (ek seed)",
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "7"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-193534_norm_s7",
+     "variant": "norm",
+     "seed": 7,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "norm",
+      "--protokol",
+      "reset",
+      "--seed",
+      "7"
+     ],
+     "recorded_wallclock_s": 324.6,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "d01-h05-dogrulama",
+   "variant": "tent_cont",
+   "seed": 7,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "D01: tent continual resmî sıra (ek seed)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "7"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261007-194100_tent_cont_s7",
+     "variant": "tent_cont",
+     "seed": 7,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "7"
+     ],
+     "recorded_wallclock_s": 790.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  }
+ ]
+}

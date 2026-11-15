@@ -1,0 +1,81 @@
+{
+ "gaussian_noise": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "shot_noise": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "impulse_noise": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "defocus_blur": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "glass_blur": {
+  "sev5_nn_top1_is_same_index": 9963
+ },
+ "motion_blur": {
+  "sev5_nn_top1_is_same_index": 9990
+ },
+ "zoom_blur": {
+  "sev5_nn_top1_is_same_index": 9965
+ },
+ "snow": {
+  "sev5_nn_top1_is_same_index": 9983
+ },
+ "frost": {
+  "sev5_nn_top1_is_same_index": 9975
+ },
+ "fog": {
+  "sev5_nn_top1_is_same_index": 5040
+ },
+ "brightness": {
+  "sev5_nn_top1_is_same_index": 9992
+ },
+ "contrast": {
+  "sev5_nn_top1_is_same_index": 5223
+ },
+ "elastic_transform": {
+  "sev5_nn_top1_is_same_index": 9988
+ },
+ "pixelate": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "jpeg_compression": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "speckle_noise": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "gaussian_blur": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "spatter": {
+  "sev5_nn_top1_is_same_index": 10000
+ },
+ "saturate": {
+  "sev5_nn_top1_is_same_index": 9465
+ },
+ "saturate_exact_equal_clean_by_severity": {
+  "1": {
+   "n_exact_equal_clean": 106,
+   "same_index": 106
+  },
+  "2": {
+   "n_exact_equal_clean": 106,
+   "same_index": 106
+  },
+  "3": {
+   "n_exact_equal_clean": 106,
+   "same_index": 106
+  },
+  "4": {
+   "n_exact_equal_clean": 0,
+   "same_index": 0
+  },
+  "5": {
+   "n_exact_equal_clean": 0,
+   "same_index": 0
+  }
+ }
+}

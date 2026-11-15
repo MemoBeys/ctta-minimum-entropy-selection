@@ -1,0 +1,21 @@
+{
+ "id": "08_A01_ablations_offline",
+ "type": "offline (CPU)",
+ "runner": "python scripts/rerun_original_analyses.py (all original offline analyses) or the command below inside a workspace",
+ "experiment": "A01: ablations/controls of H05 on seeds 1-7 (val; test at the single K5 opening): A01a rate-matched random selection (one Bernoulli draw per sample, rng default_rng([seed, k, 2026]), rate = H05's Tent rate per (seed, corruption) over all 10,000 images), A01b max-softmax-probability selection, position-only control (Tent-continual for the first 3 corruptions), corruption-level oracle, sample-level oracle.",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "preregistration": [
+  "preregistration/cards_original/A01-H05-ablasyon.md"
+ ],
+ "decision_rule": "A01a: 'entropy ranking necessary' if mean(A01a - H05) >= 0.30 pp and >= 6/7 seeds positive; A01b is reported only.",
+ "command": "python varyantlar/D01_dogrulama/analiz.py val   (computes H05, A01a, A01b, position-only and oracles in one pass)",
+ "selector_reference_implementation": "analysis/common.py (h05_select, a01a_select, a01b_select, position_only_select)"
+}

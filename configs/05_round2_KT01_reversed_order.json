@@ -1,0 +1,197 @@
+{
+ "id": "05_round2_KT01_reversed_order",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--bozulma-sirasi ters] [--bn-log] --out RUN_DIR/metrics.json",
+ "protocol": "CIFAR-10-C severity 5, 15 corruptions, official order gaussian_noise -> jpeg_compression unless --bozulma-sirasi ters; batch 200; official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (seg 8); cudnn.benchmark=True (official). seed 0 = official fixed order; seed s>=1 = within-corruption permutation np.random.default_rng([s, official_corruption_index]).",
+ "experiment": "Round 2, card KT01: Tent-continual on the REVERSED corruption order (jpeg_compression -> gaussian_noise), seeds 1-3, unchanged within-corruption permutation; plus offline position/type decomposition.",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "preregistration": [
+  "preregistration/cards_original/KT01.md"
+ ],
+ "expectations_original": [
+  "preregistration/queues_original/tur2-KT01.beklenti.json"
+ ],
+ "queues_original": [
+  "preregistration/queues_original/tur2-KT01.jsonl"
+ ],
+ "offline_analysis": {
+  "command": "python varyantlar/KT01_ters/analiz.py",
+  "outputs": [
+   "sonuclar/KT01-ozet.json",
+   "sonuclar/KT01-kirilim.csv",
+   "sonuclar/H05-sonuc-ters.json"
+  ]
+ },
+ "deviation": "Pre-registered integrity threshold (prediction agreement with Tent-reset on the first corruption of the reversed stream >= 0.999) was not met: 0.9982 / 0.9989 / 0.9995; the runs were counted as valid (cuDNN nondeterminism; see README and Supp. S11).",
+ "queue_rows": [
+  {
+   "queue": "tur2-KT01",
+   "variant": "KT01_tentcont_ters_duman",
+   "seed": 1,
+   "stage": 1,
+   "time_limit_min": 8.0,
+   "label_original": "KT01 duman: tent continual ters (jpeg→pixelate→elastic)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "elastic_transform,pixelate,jpeg_compression",
+    "--bozulma-sirasi",
+    "ters"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-231530_KT01_tentcont_ters_duman_s1",
+     "variant": "KT01_tentcont_ters_duman",
+     "seed": 1,
+     "stage": 1,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "1",
+      "--bozulmalar",
+      "elastic_transform,pixelate,jpeg_compression",
+      "--bozulma-sirasi",
+      "ters"
+     ],
+     "recorded_wallclock_s": 162.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur2-KT01",
+   "variant": "KT01_tentcont_ters",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "KT01: tent continual TERS bozulma sırası (kontrol)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "1",
+    "--bozulma-sirasi",
+    "ters"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-231814_KT01_tentcont_ters_s1",
+     "variant": "KT01_tentcont_ters",
+     "seed": 1,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "1",
+      "--bozulma-sirasi",
+      "ters"
+     ],
+     "recorded_wallclock_s": 787.7,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur2-KT01",
+   "variant": "KT01_tentcont_ters",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "KT01: tent continual TERS bozulma sırası (kontrol)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "2",
+    "--bozulma-sirasi",
+    "ters"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-233123_KT01_tentcont_ters_s2",
+     "variant": "KT01_tentcont_ters",
+     "seed": 2,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "2",
+      "--bozulma-sirasi",
+      "ters"
+     ],
+     "recorded_wallclock_s": 781.6,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  },
+  {
+   "queue": "tur2-KT01",
+   "variant": "KT01_tentcont_ters",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "KT01: tent continual TERS bozulma sırası (kontrol)",
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "3",
+    "--bozulma-sirasi",
+    "ters"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261005-234426_KT01_tentcont_ters_s3",
+     "variant": "KT01_tentcont_ters",
+     "seed": 3,
+     "stage": 3,
+     "args": [
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--seed",
+      "3",
+      "--bozulma-sirasi",
+      "ters"
+     ],
+     "recorded_wallclock_s": 786.4,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos.py (sha256 ed8137e8…)"
+    }
+   ]
+  }
+ ]
+}

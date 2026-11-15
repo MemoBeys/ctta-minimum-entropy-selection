@@ -1,0 +1,16 @@
+{
+ "_aciklama": "ÖN-KAYIT (2026-10-04, koşumdan ÖNCE, şef). Teşhis: tent_cont s1 = 19.48, çıpa 20.7 (CoTTA T2, resmî sabit sıra). H1 (permütasyon protokol farkı) doğruysa resmî sıra (seed 0) çıpaya döner: [20.4, 21.0]. Seed 0 da ~19.5 verirse fark sırada değil, uygulama/sürümdedir (H2/H3).",
+ "metrik": "rep_mean_err",
+ "yon": "min",
+ "asama": {
+  "3": {
+   "aciklama": "Tek teşhis koşumu: tent_cont_resmi seed 0 (shuffle=False, CoTTA ile aynı akış)",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "min_kosum", "n": 1},
+    {"tur": "aralik", "varyant": "tent_cont_resmi", "alt": 20.4, "ust": 21.0, "kaynak": "Wang Q. vd. CVPR 2022 (CoTTA) Tablo 2 TENT-continual 20.7, resmî sıra; ±0.3 (literatur-cipa.md §3 Tent toleransı)"},
+    {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5}
+   ]
+  }
+ }
+}

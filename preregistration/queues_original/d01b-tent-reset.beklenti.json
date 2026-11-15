@@ -1,0 +1,5 @@
+{"_aciklama":"ÖN-KAYIT (2026-10-07, şef; Faz 1 boşluk G4: test tablosunda Tent-reset de n=7 olsun). K3 ile aynı protokol, seed 4–7. Aralık K3 tent reset val 18.73–18.86 ±0.3.",
+ "metrik":"val_mean_err","yon":"min",
+ "asama":{"3":{"aciklama":"TAM — tent reset, seed 4–7","kurallar":[{"tur":"sonlu"},{"tur":"min_kosum","n":4},
+   {"tur":"aralik","varyant":"tent","alt":18.4,"ust":19.2,"kaynak":"K3 tent reset val 18.79±0.07 (s1–s3)"},
+   {"tur":"ikincil_aralik","metrik":"tepe_bellek_gb","alt":0.1,"ust":3.5}]}}}

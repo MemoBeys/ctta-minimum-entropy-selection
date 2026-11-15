@@ -1,0 +1,28 @@
+# Full environment of the GPU runs (Python 3.10.12, CUDA 12.4 wheels), pinned from workspace/env/requirements.lock.
+# Install in two steps (see README, "Full reproduction"):
+#   pip install -r requirements.txt
+#   pip install --no-deps -r requirements-nodeps.txt
+# The second group is installed without dependencies, as in the original setup, because RobustBench@37bdaf4 pins
+# pandas~=1.5 (ABI-incompatible with numpy 2.x) and geotorch 0.4 requires torch>=2.6; none of these pins is on the
+# code path used here (load_model / load_cifar10c / clean_accuracy).
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1+cu124
+torchvision==0.20.1+cu124
+numpy==2.2.6
+scipy==1.15.3
+yacs==0.1.8
+PyYAML==6.0.3
+pandas==2.2.3
+requests==2.25.1
+urllib3==1.26.20
+chardet==4.0.0
+idna==2.10
+certifi==2026.7.22
+tqdm==4.56.2
+iopath==0.1.8
+portalocker==4.4.0
+pillow==12.3.0
+python-dateutil==2.9.0.post0
+pytz==2026.5
+tzdata==2026.5
+six==1.17.0

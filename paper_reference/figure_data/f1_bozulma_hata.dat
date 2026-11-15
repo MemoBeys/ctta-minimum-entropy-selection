@@ -1,0 +1,43 @@
+# bozulma basina ortalama hata [%], seed 1-7 ortalamasi; d_* = yontem - BN-norm [puan] (turetilmis); k = resmi akis konumu
+# uretici: figures/scripts/f1_bozulma_hata.py  kaynak: evidence/evidence.json
+# ev: VAL-BZ-norm-gaussian_noise, VAL-BZ-tent_cont-gaussian_noise, VAL-BZ-H05-gaussian_noise, VAL-BZD-tent_cont-gaussian_noise, VAL-BZD-H05-gaussian_noise, TST-BZ-norm-gaussian_noise
+# ev: TST-BZ-tent_cont-gaussian_noise, TST-BZ-H05-gaussian_noise, TST-BZD-tent_cont-gaussian_noise, TST-BZD-H05-gaussian_noise, VAL-BZ-norm-shot_noise, VAL-BZ-tent_cont-shot_noise
+# ev: VAL-BZ-H05-shot_noise, VAL-BZD-tent_cont-shot_noise, VAL-BZD-H05-shot_noise, TST-BZ-norm-shot_noise, TST-BZ-tent_cont-shot_noise, TST-BZ-H05-shot_noise
+# ev: TST-BZD-tent_cont-shot_noise, TST-BZD-H05-shot_noise, VAL-BZ-norm-impulse_noise, VAL-BZ-tent_cont-impulse_noise, VAL-BZ-H05-impulse_noise, VAL-BZD-tent_cont-impulse_noise
+# ev: VAL-BZD-H05-impulse_noise, TST-BZ-norm-impulse_noise, TST-BZ-tent_cont-impulse_noise, TST-BZ-H05-impulse_noise, TST-BZD-tent_cont-impulse_noise, TST-BZD-H05-impulse_noise
+# ev: VAL-BZ-norm-defocus_blur, VAL-BZ-tent_cont-defocus_blur, VAL-BZ-H05-defocus_blur, VAL-BZD-tent_cont-defocus_blur, VAL-BZD-H05-defocus_blur, TST-BZ-norm-defocus_blur
+# ev: TST-BZ-tent_cont-defocus_blur, TST-BZ-H05-defocus_blur, TST-BZD-tent_cont-defocus_blur, TST-BZD-H05-defocus_blur, VAL-BZ-norm-glass_blur, VAL-BZ-tent_cont-glass_blur
+# ev: VAL-BZ-H05-glass_blur, VAL-BZD-tent_cont-glass_blur, VAL-BZD-H05-glass_blur, TST-BZ-norm-glass_blur, TST-BZ-tent_cont-glass_blur, TST-BZ-H05-glass_blur
+# ev: TST-BZD-tent_cont-glass_blur, TST-BZD-H05-glass_blur, VAL-BZ-norm-motion_blur, VAL-BZ-tent_cont-motion_blur, VAL-BZ-H05-motion_blur, VAL-BZD-tent_cont-motion_blur
+# ev: VAL-BZD-H05-motion_blur, TST-BZ-norm-motion_blur, TST-BZ-tent_cont-motion_blur, TST-BZ-H05-motion_blur, TST-BZD-tent_cont-motion_blur, TST-BZD-H05-motion_blur
+# ev: VAL-BZ-norm-zoom_blur, VAL-BZ-tent_cont-zoom_blur, VAL-BZ-H05-zoom_blur, VAL-BZD-tent_cont-zoom_blur, VAL-BZD-H05-zoom_blur, TST-BZ-norm-zoom_blur
+# ev: TST-BZ-tent_cont-zoom_blur, TST-BZ-H05-zoom_blur, TST-BZD-tent_cont-zoom_blur, TST-BZD-H05-zoom_blur, VAL-BZ-norm-snow, VAL-BZ-tent_cont-snow
+# ev: VAL-BZ-H05-snow, VAL-BZD-tent_cont-snow, VAL-BZD-H05-snow, TST-BZ-norm-snow, TST-BZ-tent_cont-snow, TST-BZ-H05-snow
+# ev: TST-BZD-tent_cont-snow, TST-BZD-H05-snow, VAL-BZ-norm-frost, VAL-BZ-tent_cont-frost, VAL-BZ-H05-frost, VAL-BZD-tent_cont-frost
+# ev: VAL-BZD-H05-frost, TST-BZ-norm-frost, TST-BZ-tent_cont-frost, TST-BZ-H05-frost, TST-BZD-tent_cont-frost, TST-BZD-H05-frost
+# ev: VAL-BZ-norm-fog, VAL-BZ-tent_cont-fog, VAL-BZ-H05-fog, VAL-BZD-tent_cont-fog, VAL-BZD-H05-fog, TST-BZ-norm-fog
+# ev: TST-BZ-tent_cont-fog, TST-BZ-H05-fog, TST-BZD-tent_cont-fog, TST-BZD-H05-fog, VAL-BZ-norm-brightness, VAL-BZ-tent_cont-brightness
+# ev: VAL-BZ-H05-brightness, VAL-BZD-tent_cont-brightness, VAL-BZD-H05-brightness, TST-BZ-norm-brightness, TST-BZ-tent_cont-brightness, TST-BZ-H05-brightness
+# ev: TST-BZD-tent_cont-brightness, TST-BZD-H05-brightness, VAL-BZ-norm-contrast, VAL-BZ-tent_cont-contrast, VAL-BZ-H05-contrast, VAL-BZD-tent_cont-contrast
+# ev: VAL-BZD-H05-contrast, TST-BZ-norm-contrast, TST-BZ-tent_cont-contrast, TST-BZ-H05-contrast, TST-BZD-tent_cont-contrast, TST-BZD-H05-contrast
+# ev: VAL-BZ-norm-elastic_transform, VAL-BZ-tent_cont-elastic_transform, VAL-BZ-H05-elastic_transform, VAL-BZD-tent_cont-elastic_transform, VAL-BZD-H05-elastic_transform, TST-BZ-norm-elastic_transform
+# ev: TST-BZ-tent_cont-elastic_transform, TST-BZ-H05-elastic_transform, TST-BZD-tent_cont-elastic_transform, TST-BZD-H05-elastic_transform, VAL-BZ-norm-pixelate, VAL-BZ-tent_cont-pixelate
+# ev: VAL-BZ-H05-pixelate, VAL-BZD-tent_cont-pixelate, VAL-BZD-H05-pixelate, TST-BZ-norm-pixelate, TST-BZ-tent_cont-pixelate, TST-BZ-H05-pixelate
+# ev: TST-BZD-tent_cont-pixelate, TST-BZD-H05-pixelate, VAL-BZ-norm-jpeg_compression, VAL-BZ-tent_cont-jpeg_compression, VAL-BZ-H05-jpeg_compression, VAL-BZD-tent_cont-jpeg_compression
+# ev: VAL-BZD-H05-jpeg_compression, TST-BZ-norm-jpeg_compression, TST-BZ-tent_cont-jpeg_compression, TST-BZ-H05-jpeg_compression, TST-BZD-tent_cont-jpeg_compression, TST-BZD-H05-jpeg_compression
+k boz val_norm val_tc val_h05 val_d_tc val_d_h05 test_norm test_tc test_h05 test_d_tc test_d_h05
+0 gauss 27.7429 24.9857 25.7214 -2.7571 -2.0214 28.3393 25.0268 25.8750 -3.3125 -2.4643
+1 shot 26.5429 20.7000 21.9214 -5.8429 -4.6214 26.1446 20.0054 21.1464 -6.1393 -4.9982
+2 impul 37.9643 30.1000 31.0714 -7.8643 -6.8929 35.6982 28.6893 29.4625 -7.0089 -6.2357
+3 defoc 12.3143 13.4857 12.0500 1.1714 -0.2643 12.8054 13.6911 12.3446 0.8857 -0.4607
+4 glass 36.2571 33.0000 32.3000 -3.2571 -3.9571 34.7161 30.9250 30.7464 -3.7911 -3.9696
+5 motn 13.9929 15.8643 14.0286 1.8714 0.0357 13.9643 15.5625 13.9125 1.5982 -0.0518
+6 zoom 12.0786 13.6571 12.2357 1.5786 0.1571 12.0304 13.1911 11.8554 1.1607 -0.1750
+7 snow 17.3071 18.0071 16.6643 0.7000 -0.6429 17.4643 17.7375 16.8393 0.2732 -0.6250
+8 frost 17.4429 17.4929 16.2286 0.0500 -1.2143 17.7518 17.2679 16.4089 -0.4839 -1.3429
+9 fog 14.8857 17.1571 15.4929 2.2714 0.6071 15.1000 17.1571 15.5286 2.0571 0.4286
+10 brit 8.4429 11.2500 9.6071 2.8071 1.1643 8.3286 11.0625 9.5393 2.7339 1.2107
+11 contr 13.4071 17.1643 14.9214 3.7571 1.5143 13.0214 15.7732 13.8232 2.7518 0.8018
+12 elast 23.8286 24.8571 22.9429 1.0286 -0.8857 23.5179 24.2089 22.5804 0.6911 -0.9375
+13 pixel 19.8429 20.9714 19.2429 1.1286 -0.6000 19.6089 20.1179 18.5482 0.5089 -1.0607
+14 jpeg 27.7071 26.7786 25.5714 -0.9286 -2.1357 27.3804 25.1768 24.2679 -2.2036 -3.1125

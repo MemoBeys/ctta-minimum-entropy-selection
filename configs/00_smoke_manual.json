@@ -1,0 +1,197 @@
+{
+ "id": "00_smoke_manual",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--bozulma-sirasi ters] [--bn-log] --out RUN_DIR/metrics.json",
+ "protocol": "CIFAR-10-C severity 5, 15 corruptions, official order gaussian_noise -> jpeg_compression unless --bozulma-sirasi ters; batch 200; official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (seg 8); cudnn.benchmark=True (official). seed 0 = official fixed order; seed s>=1 = within-corruption permutation np.random.default_rng([s, official_corruption_index]).",
+ "experiment": "Manual smoke / identity runs (setup K3 and the BN-shift-logging identity check before round 1). Launched by hand, not from a queue; no pre-registration card (setup checks).",
+ "seeds": [
+  0,
+  1
+ ],
+ "runs": [
+  {
+   "recorded_run_id": "20261004-132144_duman_tent_1k_s0",
+   "variant": "duman_tent_1k",
+   "seed": 0,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "gaussian_noise",
+    "--n-ornek",
+    "1000"
+   ],
+   "recorded_wallclock_s": 13.4,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+  },
+  {
+   "recorded_run_id": "20261004-132217_duman_tent_gauss10k_s0",
+   "variant": "duman_tent_gauss10k",
+   "seed": 0,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "gaussian_noise"
+   ],
+   "recorded_wallclock_s": 59.1,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+  },
+  {
+   "recorded_run_id": "20261004-132330_duman_source_gauss_s0",
+   "variant": "duman_source_gauss",
+   "seed": 0,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "source",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "gaussian_noise"
+   ],
+   "recorded_wallclock_s": 25.9,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+  },
+  {
+   "recorded_run_id": "20261004-132357_duman_source_gauss_s1",
+   "variant": "duman_source_gauss",
+   "seed": 1,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "source",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "gaussian_noise"
+   ],
+   "recorded_wallclock_s": 25.8,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+  },
+  {
+   "recorded_run_id": "20261004-132424_duman_norm_reset_ilk2_s1",
+   "variant": "duman_norm_reset_ilk2",
+   "seed": 1,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:2"
+   ],
+   "recorded_wallclock_s": 49.2,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+  },
+  {
+   "recorded_run_id": "20261004-132515_duman_norm_continual_ilk2_s1",
+   "variant": "duman_norm_continual_ilk2",
+   "seed": 1,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "continual",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:2"
+   ],
+   "recorded_wallclock_s": 50.6,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.k3-oncesi (sha256 0a282e6d…)"
+  },
+  {
+   "recorded_run_id": "20261004-221056_bnlog_duman_tent_1k_s0",
+   "variant": "bnlog_duman_tent_1k",
+   "seed": 0,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "gaussian_noise",
+    "--n-ornek",
+    "1000",
+    "--bn-log"
+   ],
+   "recorded_wallclock_s": 13.1,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+  },
+  {
+   "recorded_run_id": "20261004-221110_bnlog_duman_norm_ilk2_s1",
+   "variant": "bnlog_duman_norm_ilk2",
+   "seed": 1,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "norm",
+    "--protokol",
+    "reset",
+    "--seed",
+    "1",
+    "--bozulmalar",
+    "ilk:2",
+    "--bn-log"
+   ],
+   "recorded_wallclock_s": 48.9,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+  },
+  {
+   "recorded_run_id": "20261004-221200_bnlog_duman_tentcont_ilk3_s0",
+   "variant": "bnlog_duman_tentcont_ilk3",
+   "seed": 0,
+   "stage": 1,
+   "args": [
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--seed",
+    "0",
+    "--bozulmalar",
+    "ilk:3",
+    "--bn-log"
+   ],
+   "recorded_wallclock_s": 166.2,
+   "rc": 0,
+   "valid": true,
+   "bridge_version": "workspace/scripts/history/rakip_kos.py.bnlog-sonrasi (sha256 6ed400db…)"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# Quick reproduction (CPU only): regenerates every table, figure-data file and reported statistic
+# from the recorded predictions. Python 3.10 (tested with 3.10.12). Versions as in the original environment.
+numpy==2.2.6
+scipy==1.15.3

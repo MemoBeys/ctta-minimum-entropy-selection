@@ -1,0 +1,13 @@
+[
+ {
+  "batch": 200,
+  "amp": false,
+  "OOM": true
+ },
+ {
+  "batch": 200,
+  "amp": true,
+  "tepe_GB": 1.99,
+  "adim_sn": 0.572
+ }
+]

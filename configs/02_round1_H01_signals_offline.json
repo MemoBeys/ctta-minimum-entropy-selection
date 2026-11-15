@@ -1,0 +1,28 @@
+{
+ "id": "02_round1_H01_signals_offline",
+ "type": "offline (CPU)",
+ "runner": "python scripts/rerun_original_analyses.py (all original offline analyses) or the command below inside a workspace",
+ "experiment": "Round 1, card H01: do batch-level label-free signals (S1 mean BN-norm entropy, ..., S5 prediction-marginal uniformity) separate corruptions where Tent-continual beats BN-norm? Gate AUROC >= 0.75. Card H02 (selector based on S5) was not run because S5 failed.",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "preregistration": [
+  "preregistration/cards_original/H01.md",
+  "preregistration/cards_original/H02.md"
+ ],
+ "inputs": [
+  "20261004-135241_norm_s1",
+  "20261004-143648_norm_s2",
+  "20261004-162923_norm_s3",
+  "20261004-141440_tent_cont_s1",
+  "20261004-161047_tent_cont_s2",
+  "20261004-164759_tent_cont_s3"
+ ],
+ "command": "python varyantlar/H01_sinyal/sinyal_olc.py --bootstrap 2000 --rng 0",
+ "outputs": [
+  "sonuclar/H01-sinyal.csv",
+  "sonuclar/H01-ozet.json"
+ ]
+}
