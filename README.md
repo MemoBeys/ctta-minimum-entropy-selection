@@ -39,7 +39,7 @@ detector failed their pre-registered thresholds. Section "Known limitations" bel
 
 ```
 README.md                    this file
-LICENSE                      MIT (draft; see "License")
+LICENSE                      MIT
 environment.yml              conda environment for the GPU runs
 requirements.txt             pinned GPU environment (+ requirements-nodeps.txt, installed with --no-deps)
 requirements-cpu.txt         numpy + scipy: everything the quick reproduction needs
@@ -298,10 +298,9 @@ outcome, dates) and the limits of the timing evidence.
 
 ## License
 
-The code in this repository is released under the MIT License **as a draft**; the final license choice is the
-authors'. CIFAR-10-C is distributed by its authors under CC BY 4.0 and is not included. The official Tent code is not
-included (it is cloned from its repository under its own license). The license of the Zenodo archive is set on its
-record.
+The code in this repository is released under the MIT License (see `LICENSE`). CIFAR-10-C is distributed by its authors under CC BY 4.0 and is not included. The official Tent code is not
+included (it is cloned from its repository under its own license). The Zenodo archive of recorded outputs is released
+under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
 
 ## Citation
 

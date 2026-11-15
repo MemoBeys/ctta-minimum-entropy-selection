@@ -63,6 +63,5 @@ then follow "Quick reproduction" in the code repository README (`<GITHUB_URL>`).
 
 ## License
 
-To be decided by the authors before publication (a Creative Commons Attribution 4.0 license is a common choice for
-research data). The predictions are derived from CIFAR-10-C (CC BY 4.0, Hendrycks & Dietterich 2019) and the
+Creative Commons Attribution 4.0 International (CC BY 4.0). The predictions are derived from CIFAR-10-C (CC BY 4.0, Hendrycks & Dietterich 2019) and the
 RobustBench `Standard` WRN-28-10 model.
