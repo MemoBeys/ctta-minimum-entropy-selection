@@ -1,0 +1,741 @@
+{
+ "id": "12_P01_cifar100c_pilot",
+ "type": "gpu",
+ "runner": "python scripts/run_queue.py configs/<this file>",
+ "bridge": "workspace/scripts/rakip_kos_c100.py --yontem {source,norm,tent} --protokol {reset,continual} --seed S [--bozulmalar ...] [--n-ornek N] [--ckpt-seg K] --out RUN_DIR/metrics.json",
+ "bridge_script": "workspace/scripts/rakip_kos_c100.py",
+ "protocol": "CIFAR-100-C severity 5, 15 corruptions in the official order gaussian_noise -> jpeg_compression, continual stream without resets (Tent-reset: reset at corruption boundaries); batch 200; RobustBench Hendrycks2020AugMix_ResNeXt (ResNeXt-29 32x4d, AugMix; CIFAR-100, corruptions threat model; model SHA-256 ce86bde2…3d78, recorded in every metrics.json); official Tent cfgs (Adam lr 1e-3, 1 step/batch, BN affine only); FP32 with gradient checkpointing for Tent (9 segments); cudnn.benchmark=True. seed s in {1,2,3} = within-corruption permutation as in the main study. Val/test split workspace/data/splits/c100c_s5_seed0.json (2,000/8,000; 20/80 per class; seed 0).",
+ "experiment": "P01: CIFAR-100-C pilot, pre-registered after the main protocol and before peer review (Supp. S13, Tables S8-S10). Source (seed 1, order-independent), BN-norm, Tent-continual, Tent-reset (informed reference); H05 applied offline to the logged outputs. Stage 1 = smoke, 2 = pre-flight (first 2 corruptions), 3 = full.",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "preregistration": [
+  "preregistration/cards_original/P01-cifar100c-pilot.md",
+  "preregistration/cards_original/P01-sonuc.md"
+ ],
+ "expectations_original": [
+  "preregistration/queues_original/p01-c100.beklenti.json"
+ ],
+ "queues_original": [
+  "preregistration/queues_original/p01-c100.jsonl"
+ ],
+ "decision_rule": "Reading rule on the test split with Delta_N(s) = e_H05(s) - e_BN(s) and Delta_T(s) = e_H05(s) - e_TC(s): \"generalizes\" if Delta_N < 0 and Delta_T < 0 in 3/3 seeds; \"partial\" if only one of the two holds in 3/3 seeds; \"does not generalize\" otherwise. Expectations E1-E4: Table S10. Gate before the test opening: 3-seed means BN-norm in [33, 38] and Tent-continual >= 45 (rep and val), all 10 full runs rc = 0.",
+ "offline_analysis": {
+  "command": [
+   "python varyantlar/P01_c100/p01_analiz.py kapi",
+   "python varyantlar/P01_c100/p01_analiz.py test --kilit-ac"
+  ],
+  "outputs": [
+   "sonuclar/P01-kapi.json",
+   "sonuclar/P01-test.json",
+   "sonuclar/P01-test.csv"
+  ],
+  "reproduction": "analysis/p01_cifar100c.py (called by analysis/paper_artifacts.py); scripts/rerun_original_analyses.py re-executes p01_analiz.py"
+ },
+ "note": "Rows with power_guard = true were launched through workspace/varyantlar/P01_c100/ac_kos.py, which starts a run only on mains power and stops it if the laptop switches to battery (it does not change the command or its output); scripts/run_queue.py does not use it. The test split was opened once, 2026-11-15T23:15:57+03:00 (preregistration/test-lock.log).",
+ "queue_rows": [
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_duman",
+   "seed": 1,
+   "stage": 1,
+   "time_limit_min": 5.0,
+   "label_original": "P01 duman: tent continual ckpt9, gaussian, ilk 1000",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--bozulmalar",
+    "gaussian_noise",
+    "--n-ornek",
+    "1000",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221344_c100_tent_duman_s1",
+     "variant": "c100_tent_duman",
+     "seed": 1,
+     "stage": 1,
+     "recorded_wallclock_s": 15.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--bozulmalar",
+      "gaussian_noise",
+      "--n-ornek",
+      "1000",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_source_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 8.0,
+   "label_original": "P01 ön-uçuş source ilk:2",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "source",
+    "--protokol",
+    "continual",
+    "--bozulmalar",
+    "ilk:2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221401_c100_source_onucus_s1",
+     "variant": "c100_source_onucus",
+     "seed": 1,
+     "stage": 2,
+     "recorded_wallclock_s": 25.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "source",
+      "--protokol",
+      "continual",
+      "--bozulmalar",
+      "ilk:2"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_norm_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 8.0,
+   "label_original": "P01 ön-uçuş norm continual ilk:2",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "norm",
+    "--protokol",
+    "continual",
+    "--bozulmalar",
+    "ilk:2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221427_c100_norm_onucus_s1",
+     "variant": "c100_norm_onucus",
+     "seed": 1,
+     "stage": 2,
+     "recorded_wallclock_s": 25.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "norm",
+      "--protokol",
+      "continual",
+      "--bozulmalar",
+      "ilk:2"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_norm_onucus",
+   "seed": 2,
+   "stage": 2,
+   "time_limit_min": 8.0,
+   "label_original": "P01 ön-uçuş norm continual ilk:2",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "2",
+    "--yontem",
+    "norm",
+    "--protokol",
+    "continual",
+    "--bozulmalar",
+    "ilk:2"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221453_c100_norm_onucus_s2",
+     "variant": "c100_norm_onucus",
+     "seed": 2,
+     "stage": 2,
+     "recorded_wallclock_s": 25.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "2",
+      "--yontem",
+      "norm",
+      "--protokol",
+      "continual",
+      "--bozulmalar",
+      "ilk:2"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_cont_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 10.0,
+   "label_original": "P01 ön-uçuş tent continual ckpt9 ilk:2",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--bozulmalar",
+    "ilk:2",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221520_c100_tent_cont_onucus_s1",
+     "variant": "c100_tent_cont_onucus",
+     "seed": 1,
+     "stage": 2,
+     "recorded_wallclock_s": 70.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--bozulmalar",
+      "ilk:2",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_cont_onucus",
+   "seed": 2,
+   "stage": 2,
+   "time_limit_min": 10.0,
+   "label_original": "P01 ön-uçuş tent continual ckpt9 ilk:2",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "2",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--bozulmalar",
+    "ilk:2",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221631_c100_tent_cont_onucus_s2",
+     "variant": "c100_tent_cont_onucus",
+     "seed": 2,
+     "stage": 2,
+     "recorded_wallclock_s": 70.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "2",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--bozulmalar",
+      "ilk:2",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_reset_onucus",
+   "seed": 1,
+   "stage": 2,
+   "time_limit_min": 10.0,
+   "label_original": "P01 ön-uçuş tent reset ckpt9 ilk:2",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--bozulmalar",
+    "ilk:2",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221742_c100_tent_reset_onucus_s1",
+     "variant": "c100_tent_reset_onucus",
+     "seed": 1,
+     "stage": 2,
+     "recorded_wallclock_s": 70.1,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--bozulmalar",
+      "ilk:2",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_source",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "P01 tam: Source",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "source",
+    "--protokol",
+    "continual"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-221854_c100_source_s1",
+     "variant": "c100_source",
+     "seed": 1,
+     "stage": 3,
+     "recorded_wallclock_s": 140.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "source",
+      "--protokol",
+      "continual"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_norm",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "P01 tam: BN-norm continual",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "norm",
+    "--protokol",
+    "continual"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-222116_c100_norm_s1",
+     "variant": "c100_norm",
+     "seed": 1,
+     "stage": 3,
+     "recorded_wallclock_s": 155.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "norm",
+      "--protokol",
+      "continual"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_norm",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "P01 tam: BN-norm continual",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "2",
+    "--yontem",
+    "norm",
+    "--protokol",
+    "continual"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-222353_c100_norm_s2",
+     "variant": "c100_norm",
+     "seed": 2,
+     "stage": 3,
+     "recorded_wallclock_s": 150.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "2",
+      "--yontem",
+      "norm",
+      "--protokol",
+      "continual"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_norm",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 20.0,
+   "label_original": "P01 tam: BN-norm continual",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "3",
+    "--yontem",
+    "norm",
+    "--protokol",
+    "continual"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-222625_c100_norm_s3",
+     "variant": "c100_norm",
+     "seed": 3,
+     "stage": 3,
+     "recorded_wallclock_s": 155.2,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "3",
+      "--yontem",
+      "norm",
+      "--protokol",
+      "continual"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_cont",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "P01 tam: Tent-continual ckpt9",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-222901_c100_tent_cont_s1",
+     "variant": "c100_tent_cont",
+     "seed": 1,
+     "stage": 3,
+     "recorded_wallclock_s": 460.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_cont",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "P01 tam: Tent-continual ckpt9",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "2",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-223643_c100_tent_cont_s2",
+     "variant": "c100_tent_cont",
+     "seed": 2,
+     "stage": 3,
+     "recorded_wallclock_s": 460.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "2",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_cont",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "P01 tam: Tent-continual ckpt9",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "3",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "continual",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-224426_c100_tent_cont_s3",
+     "variant": "c100_tent_cont",
+     "seed": 3,
+     "stage": 3,
+     "recorded_wallclock_s": 460.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "3",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "continual",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_reset",
+   "seed": 1,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "P01 tam: Tent-reset (bilgili referans) ckpt9",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "1",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-225208_c100_tent_reset_s1",
+     "variant": "c100_tent_reset",
+     "seed": 1,
+     "stage": 3,
+     "recorded_wallclock_s": 460.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "1",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_reset",
+   "seed": 2,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "P01 tam: Tent-reset (bilgili referans) ckpt9",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "2",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-225950_c100_tent_reset_s2",
+     "variant": "c100_tent_reset",
+     "seed": 2,
+     "stage": 3,
+     "recorded_wallclock_s": 465.6,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "2",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "p01-c100",
+   "variant": "c100_tent_reset",
+   "seed": 3,
+   "stage": 3,
+   "time_limit_min": 30.0,
+   "label_original": "P01 tam: Tent-reset (bilgili referans) ckpt9",
+   "power_guard": true,
+   "args": [
+    "--seed",
+    "3",
+    "--yontem",
+    "tent",
+    "--protokol",
+    "reset",
+    "--ckpt-seg",
+    "9"
+   ],
+   "recorded": [
+    {
+     "recorded_run_id": "20261115-230738_c100_tent_reset_s3",
+     "variant": "c100_tent_reset",
+     "seed": 3,
+     "stage": 3,
+     "recorded_wallclock_s": 460.5,
+     "rc": 0,
+     "valid": true,
+     "bridge_version": "workspace/scripts/rakip_kos_c100.py (sha256 8705209f…)",
+     "args": [
+      "--seed",
+      "3",
+      "--yontem",
+      "tent",
+      "--protokol",
+      "reset",
+      "--ckpt-seg",
+      "9"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -6,15 +6,17 @@ No GPU. Inputs (read-only):
   * <TTA_WS>/runs/*/{preds_<c>.npy, metrics.json, config.json, .done, GECERSIZ.md}   (recorded predictions)
   * CIFAR-10-C labels (labels.npy, rows 40000:50000) and the val/test split
   * outputs/stats_audit_out.json, written by analysis/stats_audit.py (run that first)
+  * CIFAR-100-C labels (pilot P01; scripts/download_cifar100c.py --labels-only) and workspace/data/splits/c100c_s5_seed0.json
   * <TTA_WS>/sonuclar/{KT01-ozet.json, H03-ozet.json, H05-sonuc.json}: outputs of the original offline analysis
     scripts (workspace/varyantlar/...), used for Kendall's W, the reversed-stream AUROC of signal S1, the boundary-
     detection counts and the float16 sensitivity. scripts/rerun_original_analyses.sh regenerates these files from the
     recorded runs and checks them against the archived copies.
 
 Outputs (default <repo>/outputs, override with --out-dir):
-  tables/*.md                       Markdown versions of Tables 1-2 (main) and S1-S7 (supplement)
+  tables/*.md                       Markdown versions of Tables 1-2 (main) and S1-S10 (supplement; S8-S10 = CIFAR-100-C
+                                    pilot, computed by analysis/p01_cifar100c.py)
   figure_data/*.dat                 pgfplots data files with the same names/columns as the manuscript sources
-                                    (Fig. 1 chart: f0_hero_*.dat; Figs. 2-3, S1-S3: f1-f4_*.dat)
+                                    (Fig. 1 chart: f0_hero_*.dat; Figs. 2, S1-S4: f1-f4_*.dat)
   figure_tex/f0_grafik_A.tex        TikZ of the Fig. 1 chart (same code as the manuscript's f0_hero.py);
                                     f0_grafik_A_render.tex is the same with the data path used by figures/paper_figures.tex
   paper_numbers.json                flat {key: value} map at full precision, consumed by scripts/verify_paper_numbers.py
@@ -401,6 +403,8 @@ LOG = {}
 for d in all_runs(WS):
     rid = Path(d).name
     cfg = json.loads((Path(d) / "config.json").read_text())
+    if cfg.get("kuyruk") == "p01-c100":   # CIFAR-100-C pilot: not part of the main study's log (Supp. S13; P01.runs.*)
+        continue
     st = stage(rid, cfg)
     e = LOG.setdefault(st, {"valid": 0, "full": 0, "sec": 0.0, "invalid": 0})
     if (Path(d) / "GECERSIZ.md").exists():
@@ -644,6 +648,11 @@ e4 = {m: err(m, "test", [4])[0] for m in ("N", "T", "H05")}
 put("FIG1.caption.iii_corruptions_seed4",
     [max(cs, key=lambda c: e4["H05"][CORRUPTIONS.index(c)] - min(e4["N"][CORRUPTIONS.index(c)], e4["T"][CORRUPTIONS.index(c)]))
      for cs in GROUPS.values()])
+
+# ============================================================================ CIFAR-100-C pilot (P01): Supp. S13, Tables S8-S10
+import p01_cifar100c  # noqa: E402
+
+TABLES.update(p01_cifar100c.build(WS, put, md_table, f2))
 
 # ============================================================================ write
 (OUT / "tables" / "ALL_TABLES.md").write_text(

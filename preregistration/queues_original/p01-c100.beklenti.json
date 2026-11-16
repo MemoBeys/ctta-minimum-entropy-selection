@@ -1,0 +1,50 @@
+{
+  "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-11-15): P01 kartı (makale_workspace/surekli-tta-router/onkayit/P01-cifar100c-pilot.md, ff3ad36) ve kuyruk p01-c100'ün HERHANGİ bir koşumundan ÖNCE yazıldı; koşum sonrası DEĞİŞTİRİLMEZ. Metrik rep_mean_err = koşulan bozulmaların tam 10.000 görüntülük şiddet-5 akışı üzerindeki hata yüzdelerinin ortalaması (%, düşük iyi). Varyantlar: aşama 1 'c100_tent_duman'; aşama 2 'c100_<v>_onucus' (ilk 2 bozulma, tam 10.000); aşama 3 'c100_source' (s1), 'c100_norm' (continual), 'c100_tent_cont' (continual), 'c100_tent_reset' (reset/bozulma), seed {1,2,3} = bozulma içi permütasyon default_rng([seed, bozulma_idx]).",
+  "_kaynak_notu": "Kartta yazılı çıpalar: CoTTA (Wang vd., CVPR 2022) Tablo 4, aynı model ve Tent ayarı: BN Stats Adapt ort. 35.4, gaussian 42.1, shot 40.7; TENT-continual ort. 60.9, gaussian 37.2, shot 35.8, jpeg 90.4. Source bozulma değerleri (gaussian 73.0, shot 68.0; ort. 46.4) kartta YOK, yürütücünün CoTTA Tablo 4 hatırlamasıdır; bu yüzden source için yalnız geniş bir sağlama aralığı kullanılır (sıkı çıpa değil).",
+  "_E1_kapi_isletimi": "Kart E1 (BN-norm ∈ [33,38], Tent-continual ≥ 45) test hatası için yazılmıştır; test açılmadan ÖNCE aynı eşikler 3 seed ortalaması rep_mean_err (tam akış) VE val_mean_err (split val) üzerinde sınanır (varyantlar/P01_c100/p01_analiz.py kapi). İkisinden biri tutmazsa test açılmaz, durulur ve raporlanır. Aşağıdaki aşama-3 'aralik' kuralları bunun rep kısmıdır.",
+  "_kural_notu": "kosum.py --kural: nan_kes, min_adim 50, ust_sinir val_mean_err_kismi 99.0 (100 sınıfta şans düzeyi; Tent-continual çöküşü beklendiği için CIFAR-10'daki 85 yerine), sabit_sn 300, ilerleme_zorunlu_sn 300. Güç: her satır varyantlar/P01_c100/ac_kos.py ile sarılır (AC yoksa rc=90).",
+  "metrik": "rep_mean_err",
+  "yon": "min",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — tent continual, ckpt seg 9, yalnız gaussian_noise, akışın ilk 1.000 görüntüsü, seed 1. Kod yolu (veri, model, checkpointing, preds, val/test ayrımı, progress) çalışıyor mu.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 20.0, "ust": 80.0, "kaynak": "sağlama aralığı: CoTTA T4 gaussian-5 BN 42.1 / TENT 37.2 (kart); 1.000'lik önek ve 5 Tent adımı için çıpa yok; üst sınır ≈ source gaussian 73.0 (CoTTA T4, hatırlama) + pay"},
+        {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5, "kaynak": "ön ölçüm 2026-11-15: tent seg 9 batch 200, 10.000 görüntü GPU'da, tepe 2.84 GB; kart 3.68 GB kullanılabilir"},
+        {"tur": "min_kosum", "n": 1}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — ilk 2 bozulma resmî sırada (gaussian_noise, shot_noise), her biri TAM 10.000 görüntü. c100_source_onucus {1}; c100_norm_onucus {1,2}; c100_tent_cont_onucus {1,2}; c100_tent_reset_onucus {1}. Süre ve tepe bellek ölçülür.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "varyant": "c100_norm_onucus", "alt": 40.4, "ust": 42.4, "kaynak": "kart/CoTTA T4 BN Stats Adapt gaussian 42.1, shot 40.7 → 41.40; ±1.0 (2-bozulma ortalaması, permütasyon + yazılım sürümü payı)"},
+        {"tur": "aralik", "varyant": "c100_tent_cont_onucus", "alt": 35.0, "ust": 38.0, "kaynak": "kart/CoTTA T4 TENT-continual gaussian 37.2, shot 35.8 → 36.50; ±1.5 (Tent'in seed std'si BN'den büyük)"},
+        {"tur": "aralik", "varyant": "c100_source_onucus", "alt": 66.0, "ust": 75.0, "kaynak": "sağlama: CoTTA T4 Source gaussian 73.0, shot 68.0 → 70.5 (yürütücü hatırlaması, kartta yok) — geniş aralık"},
+        {"tur": "yon_vs", "varyant": "c100_norm_onucus", "referans": "c100_source_onucus", "beklenen": "+", "en_az": 15.0, "kaynak": "CoTTA T4: BN 41.4 vs Source ~70.5"},
+        {"tur": "yon_vs", "varyant": "c100_tent_cont_onucus", "referans": "c100_norm_onucus", "beklenen": "+", "en_az": 2.0, "kaynak": "kart: Tent yalnız gaussian (37.2 vs 42.1) ve shot (35.8 vs 40.7) bozulmalarında BN'den iyi; 2-bozulma farkı 4.9"},
+        {"tur": "yon_vs", "varyant": "c100_tent_reset_onucus", "referans": "c100_norm_onucus", "beklenen": "+", "en_az": 1.0, "kaynak": "gaussian'da tent_reset = tent_cont (aynı taze başlangıç, 37.2 vs 42.1); Tent devrede değilse BN'ye eşit çıkar"},
+        {"tur": "sure_orani", "referans": "c100_source_onucus", "en_cok": 6.0, "kaynak": "ön ölçüm 2026-11-15: tent seg 9 0.59 s/adım, source 0.166 s/batch (oran ≈3.6 üst sınır; yükleme ortak); 6.0 CPU düşüşü / yanlış yol yakalayıcı"},
+        {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5, "kaynak": "ön ölçüm: tent seg 9 2.84 GB, source 1.72, norm 1.75"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 600}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — 15 bozulma × 10.000 görüntü, şiddet 5, resmî sıra. c100_source s1; c100_norm, c100_tent_cont (continual), c100_tent_reset (reset/bozulma) × s{1,2,3}. Son aşama: kurallar elle beklenti_kontrol.py --asama 3 ve p01_analiz.py kapi ile sınanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "kollar_farkli"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "aralik", "varyant": "c100_norm", "alt": 33.0, "ust": 38.0, "kaynak": "kart E1 (CoTTA T4 BN Stats Adapt 35.4)"},
+        {"tur": "aralik", "varyant": "c100_tent_cont", "alt": 45.0, "ust": 100.0, "kaynak": "kart E1 (CoTTA T4 TENT-continual 60.9; ≥ 45)"},
+        {"tur": "yon_vs", "varyant": "c100_norm", "referans": "c100_source", "beklenen": "+", "en_az": 5.0, "kaynak": "CoTTA T4: BN 35.4 vs Source 46.4 (hatırlama); sağlama"},
+        {"tur": "ikincil_aralik", "metrik": "tepe_bellek_gb", "alt": 0.1, "ust": 3.5, "kaynak": "ön ölçüm"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 3600},
+        {"tur": "min_kosum", "n": 10}
+      ]
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+ "zaman": "2026-11-15T22:13:00+03:00",
+ "kaynak": "Zenodo 10.5281/zenodo.3555552, https://zenodo.org/records/3555552/files/CIFAR-100-C.tar",
+ "tar": "data/indirme_c100c/CIFAR-100-C.tar",
+ "tar_boyut": 2918473216,
+ "tar_md5": "11f0ed0f1191edbf9fa23466ae6021d3",
+ "tar_md5_resmi": "11f0ed0f1191edbf9fa23466ae6021d3",
+ "tar_md5_eslesti": true,
+ "tar_sha256": "30ee6543a1bfd049fa33834b7c1ada301e7064b7fbe8fc38340eb8b62ced4b33",
+ "tar_uyeler": [
+  "CIFAR-100-C/README.txt",
+  "CIFAR-100-C/brightness.npy",
+  "CIFAR-100-C/contrast.npy",
+  "CIFAR-100-C/defocus_blur.npy",
+  "CIFAR-100-C/elastic_transform.npy",
+  "CIFAR-100-C/fog.npy",
+  "CIFAR-100-C/frost.npy",
+  "CIFAR-100-C/gaussian_blur.npy",
+  "CIFAR-100-C/gaussian_noise.npy",
+  "CIFAR-100-C/glass_blur.npy",
+  "CIFAR-100-C/impulse_noise.npy",
+  "CIFAR-100-C/jpeg_compression.npy",
+  "CIFAR-100-C/labels.npy",
+  "CIFAR-100-C/motion_blur.npy",
+  "CIFAR-100-C/pixelate.npy",
+  "CIFAR-100-C/saturate.npy",
+  "CIFAR-100-C/shot_noise.npy",
+  "CIFAR-100-C/snow.npy",
+  "CIFAR-100-C/spatter.npy",
+  "CIFAR-100-C/speckle_noise.npy",
+  "CIFAR-100-C/zoom_blur.npy"
+ ],
+ "npy": {
+  "brightness.npy": {
+   "sha256": "5a81b1cb9365e6ce853fca57740a4156c6b724e97d95b0673df3820ee2056ab9",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "contrast.npy": {
+   "sha256": "a838439f52a70006cf20825ef78c59b25574ff77689a97f69056df50e272dddb",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "defocus_blur.npy": {
+   "sha256": "134ab1cb3765e4551b7ee121f099c8dafb88c096f45deee5bee98e96a16c0d61",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "elastic_transform.npy": {
+   "sha256": "690437cd574582378fbd57b25923b87d39f7069166e7a319beec6e5b612e2aab",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "fog.npy": {
+   "sha256": "0a8c65f809028fd7867271988932477e3efb7d781a367927f28674076389bc20",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "frost.npy": {
+   "sha256": "9ca999b14435f20b60412cdf9c4d054bad563d656d80cf71795f0a9a3d2271d2",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "gaussian_blur.npy": {
+   "sha256": "3b86a720346874b218f2f06a3527b56039a4b9a55c624ea021d9efc78ab01a59",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "gaussian_noise.npy": {
+   "sha256": "776391036473e944144809983ce9cb0c7831593e84a1be7cf29ccc72f194a120",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "glass_blur.npy": {
+   "sha256": "4c612859c74e1cf1751763eddaaf55e742650f4f9c67b8321faf47e524707d5b",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "impulse_noise.npy": {
+   "sha256": "7dcf455178224fb63c956d2f2bd50c1da71c57671ac7f7238610752f91a23e84",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "jpeg_compression.npy": {
+   "sha256": "97d3e7fa79f231b4423901965a8f7a992e22831e99735e7cd3bb8bdfbd3ab892",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "labels.npy": {
+   "sha256": "9185b22b619b6334e3d9864aec5dcb9eb0db8710da91245c0afbe6d4e7db9431",
+   "shape": [
+    50000
+   ],
+   "dtype": "uint8"
+  },
+  "motion_blur.npy": {
+   "sha256": "cb2d7dc6dcbabf3f0ac198397186846ec57985a6c4f4dab10999f17835555233",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "pixelate.npy": {
+   "sha256": "4fa41f887ffeccc2ab0c3c235345c8dfd8e19d0fcb3cd104d5a274d5ba4d337d",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "saturate.npy": {
+   "sha256": "8212ef47526c11d851f74eff306948e77dbca72b0229b8ba4d9890f40bf72c27",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "shot_noise.npy": {
+   "sha256": "4d661214412045f79fdbc8a5095506e8682a883bcb61693dc17b48a9f7d7a51b",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "snow.npy": {
+   "sha256": "359b96dc23af57c3210fefbd37a007576e8190ac492881920d475517e0ee5647",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "spatter.npy": {
+   "sha256": "73053d163a221d61f7c2840a11bad9ee001e256af5ce737a4a69e6551f2b7c1b",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "speckle_noise.npy": {
+   "sha256": "a2b4023cd3126fe90c2fca620f27314fcb1b82c88d16344c3a82345db27221ba",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "zoom_blur.npy": {
+   "sha256": "f0c746dec1c23438fa4e22a90e18eed7b6b96b71fd35776cad709b163bef0a56",
+   "shape": [
+    50000,
+    32,
+    32,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "labels_siddet_ayni": true,
+ "split": {
+  "file": "data/splits/c100c_s5_seed0.json",
+  "sha256": "583c74ab281e090a62c4a6da0cb7d257286b79852bf2fd0594be0848a915cdfc",
+  "n_val": 2000,
+  "n_test": 8000,
+  "val_sinif_basina": 20,
+  "test_sinif_basina": 80
+ }
+}

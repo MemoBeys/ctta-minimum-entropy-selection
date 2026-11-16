@@ -4,6 +4,8 @@
 
 For every row it creates  <runs-root>/<YYYYMMDD-HHMMSS>_<variant>_s<seed>/  and runs
     python -W ignore workspace/scripts/rakip_kos.py <args> --out <run_dir>/metrics.json
+(the CIFAR-100-C pilot config 12_P01_cifar100c_pilot.json names its own bridge, workspace/scripts/rakip_kos_c100.py,
+ in the field "bridge_script"; it needs CIFAR-100-C in workspace/data/CIFAR-100-C: python scripts/download_cifar100c.py)
 writing the same bookkeeping files as the original queue runner, so that the original analysis scripts (which select
 runs by config.json fields and a .done stamp) work on the new runs:
     config.json  {"run_id", "varyant", "seed", "kuyruk", "asama", "komut", "cwd", "baslangic"}
@@ -42,6 +44,8 @@ A = ap.parse_args()
 cfg = json.loads(Path(A.config).read_text(encoding="utf-8"))
 if cfg.get("type") != "gpu":
     sys.exit(f"{A.config} is not a GPU config (type={cfg.get('type')!r}); offline analyses: see README")
+if cfg.get("bridge_script"):
+    BRIDGE = REPO / cfg["bridge_script"]
 rows = cfg.get("queue_rows") or [{"queue": None, "variant": r["variant"], "seed": r["seed"], "stage": r["stage"],
                                   "time_limit_min": None, "args": r["args"]} for r in cfg["runs"]]
 seen, todo = set(), []

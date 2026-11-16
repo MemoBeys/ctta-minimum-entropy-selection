@@ -2,8 +2,9 @@
 
 | File | Role |
 |---|---|
-| `stats_audit.py` | Independent re-computation of every reported statistic from the recorded per-sample predictions (Tables 1, 2, S3, S5, S7, text numbers, AUROCs, γ/β regression, McNemar/Mantel-Haenszel, bootstrap CIs). The original audit script of the paper with only its path block parametrized (see its header). Output: `outputs/stats_audit_out.json`. Deterministic: on the recorded runs its output is identical to the archived `recorded_analysis/stats_audit_out.json` (apart from the `_meta` block). |
+| `stats_audit.py` | Independent re-computation of every reported statistic from the recorded per-sample predictions (Tables 1, 2, S3, S5, S7, text numbers, AUROCs, γ/β regression, McNemar/Mantel-Haenszel, bootstrap CIs). The original audit script of the paper with only its path block parametrized (see its header). Output: `outputs/stats_audit_out.json`. Deterministic: on the recorded runs its output is identical to the archived `recorded_analysis/stats_audit_out.json` (apart from the `_meta` block, the line-number fields `satir` of the text comparison, which are null without `TTA_TEX`, and the CIFAR-100-C pilot keys `p01_cifar100c` / `degerler.p01.*`, which the manuscript workspace's audit gained later through a call to its pilot module; here they are recomputed by `p01_cifar100c.py`, which checks them against the archived values). |
 | `paper_artifacts.py` | Builds all tables (Markdown, `outputs/tables/`) and the pgfplots figure-data files (`outputs/figure_data/`) of the paper, and the flat number map `outputs/paper_numbers.json`, from the recorded predictions plus `stats_audit_out.json` and three archived result files (see its docstring). Written for the public repository. |
+| `p01_cifar100c.py` | CIFAR-100-C pilot (record P01; Supp. S13, Tables S8–S10, pilot sentences of the Abstract and Discussion) from the recorded pilot predictions, the CIFAR-100-C labels and the pilot split; called by `paper_artifacts.py` (numbers `P01.*`). Independent of the original pilot script `workspace/varyantlar/P01_c100/p01_analiz.py`. |
 | `common.py` | Paths, corruption order, run selection, and reference implementations of the selectors: `h05_select` (H05), `a01a_select` (rate-matched random), `a01b_select` (max-probability), `position_only_select`. |
 | `paper_pipeline_original/` | The scripts that produced the manuscript's tables and figure data inside the authors' manuscript workspace (provenance; Turkish identifiers; only path lines changed, marked `public-repo`). See below. |
 
@@ -13,7 +14,7 @@
   (every number with its source file) from the result files in `sonuclar/` and from internal working notes.
 - `evidence/scripts/build_tables.py`: LaTeX tables from the ledger (Turkish draft; the English manuscript tables were
   derived from these and edited by hand afterwards).
-- `figures/scripts/f1_…f4_*.py` (+ `_ortak.py`): the pgfplots data files of Figs. 2, 3, S1–S3, read from the ledger.
+- `figures/scripts/f1_…f4_*.py` (+ `_ortak.py`): the pgfplots data files of Figs. 2, S1–S4 (Fig. S4 was Fig. 3 of the main text in earlier versions), read from the ledger.
 - `figures/scripts/f0_hero.py`, `f0_ornek_cek.py`, `figures/gorsel_secim_kurali.md`: Fig. 1 of the current manuscript
   version (summary chart and example images from seed 4, test split) with the sampling rule written before drawing
   (Turkish, verbatim). `f0_ornek_cek.py` needs the CIFAR-10-C images; commands in the main README. The chart part is

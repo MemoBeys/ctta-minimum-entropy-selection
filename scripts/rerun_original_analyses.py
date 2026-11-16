@@ -7,8 +7,9 @@ The original scripts locate their workspace from their own file location, so thi
   <work>/scripts, <work>/varyantlar   copies of <repo>/workspace/{scripts,varyantlar} (byte-identical)
   <work>/runs                          symlink to <TTA_WS>/runs (read only; the scripts never write there)
   <work>/data/CIFAR-10-C/labels.npy    symlink to the labels file; <work>/data/splits copied from the repository
+  <work>/data/CIFAR-100-C/labels.npy   symlink to the CIFAR-100-C labels (pilot P01; env TTA_LABELS_C100)
   <work>/hipotezler                    copy of <repo>/preregistration/cards_original (sec_offline.py hashes H05.md)
-  <work>/sonuclar                      empty; the scripts write their results here
+  <work>/sonuclar, <work>/gunluk       empty; the scripts write their results (and the test-lock log) here
 and runs, in the original order:
   H01  varyantlar/H01_sinyal/sinyal_olc.py              -> H01-sinyal.csv, H01-ozet.json
   H05  varyantlar/H05_ornek_minent/sec_offline.py       -> H05-sonuc.json, H05-sonuc.csv
@@ -20,6 +21,9 @@ and runs, in the original order:
   K5   varyantlar/D01_dogrulama/analiz.py test --kilit-ac -> K5-test.json  (the single test evaluation, re-executed)
   R01  varyantlar/R01_hakem/analiz.py                   -> R01-hakem-val.json
   K3.5 scripts/hata_kirilim.py                          -> hata-kirilim.csv
+  P01  varyantlar/P01_c100/p01_analiz.py kapi           -> P01-kapi.json  (CIFAR-100-C pilot: replication gate)
+  P01t varyantlar/P01_c100/p01_analiz.py test --kilit-ac -> P01-test.json, P01-test.csv (the pilot's single test
+       evaluation, re-executed; the script SHA-256 is the one recorded in preregistration/test-lock.log)
 Comparison: numbers within 1e-9 (relative 1e-9 for large values); script SHA-256 fields must match (the copies in
 workspace/ are byte-identical to the scripts that wrote the archive). Timestamps, durations and
 absolute paths (reduced to run-directory names) are ignored. Exit status 1 on any difference.
@@ -47,7 +51,8 @@ A = ap.parse_args()
 
 WS = Path(A.ws).expanduser().resolve()
 LABELS = Path(os.environ.get("TTA_LABELS", WS / "data" / "CIFAR-10-C" / "labels.npy"))
-for p in (WS / "runs", WS / "sonuclar", LABELS):
+LABELS100 = Path(os.environ.get("TTA_LABELS_C100", WS / "data" / "CIFAR-100-C" / "labels.npy"))
+for p in (WS / "runs", WS / "sonuclar", LABELS, LABELS100):
     if not p.exists():
         sys.exit(f"missing {p} (extract the recorded-outputs archive and fetch the labels first; see README)")
 WORK = Path(A.work).resolve() if A.work else Path(tempfile.mkdtemp(prefix="ctta_rerun_"))
@@ -58,11 +63,14 @@ shutil.copytree(REPO / "workspace" / "scripts", WORK / "scripts")
 shutil.copytree(REPO / "workspace" / "varyantlar", WORK / "varyantlar")
 (WORK / "data" / "CIFAR-10-C").mkdir(parents=True)
 (WORK / "data" / "CIFAR-10-C" / "labels.npy").symlink_to(LABELS)
+(WORK / "data" / "CIFAR-100-C").mkdir(parents=True)
+(WORK / "data" / "CIFAR-100-C" / "labels.npy").symlink_to(LABELS100)
 shutil.copytree(REPO / "workspace" / "data" / "splits", WORK / "data" / "splits")
 # sec_offline.py records the SHA-256 of the H05 card it implements -> provide the verbatim cards
 shutil.copytree(REPO / "preregistration" / "cards_original", WORK / "hipotezler")
 (WORK / "runs").symlink_to(WS / "runs", target_is_directory=True)
 (WORK / "sonuclar").mkdir()
+(WORK / "gunluk").mkdir(exist_ok=True)
 
 STEPS = [("H01", ["varyantlar/H01_sinyal/sinyal_olc.py"]),
          ("H05", ["varyantlar/H05_ornek_minent/sec_offline.py"]),
@@ -71,7 +79,9 @@ STEPS = [("H01", ["varyantlar/H01_sinyal/sinyal_olc.py"]),
          ("D01", ["varyantlar/D01_dogrulama/analiz.py", "val"]),
          ("K5", ["varyantlar/D01_dogrulama/analiz.py", "test", "--kilit-ac"]),
          ("R01", ["varyantlar/R01_hakem/analiz.py"]),
-         ("K3.5", ["scripts/hata_kirilim.py"])]
+         ("K3.5", ["scripts/hata_kirilim.py"]),
+         ("P01", ["varyantlar/P01_c100/p01_analiz.py", "kapi"]),
+         ("P01t", ["varyantlar/P01_c100/p01_analiz.py", "test", "--kilit-ac"])]
 for name, cmd in STEPS:
     print(f"[rerun] {name}: python {' '.join(cmd)}", flush=True)
     r = subprocess.run([sys.executable, "-W", "ignore", *cmd], cwd=WORK, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -136,7 +146,7 @@ def load_csv(p):
 
 FILES = ["H01-sinyal.csv", "H01-ozet.json", "H05-sonuc.json", "H05-sonuc.csv", "H03-sinyal.csv", "H03-ozet.json",
          "H03-olaylar.csv", "KT01-ozet.json", "KT01-kirilim.csv", "H05-sonuc-ters.json", "D01-val.json", "K5-test.json",
-         "R01-hakem-val.json", "hata-kirilim.csv"]
+         "R01-hakem-val.json", "hata-kirilim.csv", "P01-kapi.json", "P01-test.json", "P01-test.csv"]
 total = 0
 for fn in FILES:
     arch, new = WS / "sonuclar" / fn, WORK / "sonuclar" / fn

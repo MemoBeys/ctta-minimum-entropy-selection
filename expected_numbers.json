@@ -1,5 +1,5 @@
 {
- "_about": "Numbers typed by hand from the submitted manuscript (main_en.tex) and supplement (supplementary.tex). 'printed' is the string as it appears in the paper; the verifier accepts a computed value when the printed value is a correct rounding of it at the printed precision (|computed - printed| <= half a unit in the last printed digit, plus 1e-9 for exact ties). Ids follow the keys of outputs/paper_numbers.json. Signs follow the key definition (first term minus second term); the 'where' field says where the number is printed. Numbers that are pre-registered thresholds, literature values, or the daily budget counter are not computed and not listed.",
+ "_about": "Numbers typed by hand from the submitted manuscript (main_en.tex) and supplement (supplementary.tex). 'printed' is the string as it appears in the paper; the verifier accepts a computed value when the printed value is a correct rounding of it at the printed precision (|computed - printed| <= half a unit in the last printed digit, plus 1e-9 for exact ties). Ids follow the keys of outputs/paper_numbers.json. Signs follow the key definition (first term minus second term); the 'where' field says where the number is printed. Numbers that are pre-registered thresholds, literature values, or the daily budget counter are not computed and not listed. The P01.* entries (CIFAR-100-C pilot: Supp. S13, Tables S8-S10, and the pilot sentences of the Abstract and Discussion) were transcribed from the same sources (table cells and quoted text, ASCII minus) and are produced by analysis/p01_cifar100c.py.",
  "figure_data_reference_dir": "paper_reference/figure_data",
  "figure_tex_reference_dir": "paper_reference/figure_tex",
  "numbers": [
@@ -2199,6 +2199,758 @@
     "shot_noise"
    ],
    "where": "Fig. 1 caption ((iii) drawn from shot, glass, brightness, contrast)"
+  },
+  {
+   "id": "P01.test.SRC.mean",
+   "printed": "46.64",
+   "where": "Table S8 (supp), Source, seed 1"
+  },
+  {
+   "id": "P01.test.SRC.mean",
+   "printed": "46.64",
+   "where": "Table S8 (supp), Source, seed 2"
+  },
+  {
+   "id": "P01.test.SRC.mean",
+   "printed": "46.64",
+   "where": "Table S8 (supp), Source, seed 3"
+  },
+  {
+   "id": "P01.test.SRC.mean",
+   "printed": "46.64",
+   "where": "Table S8 (supp), Source, mean"
+  },
+  {
+   "id": "P01.test.N.s1",
+   "printed": "35.57",
+   "where": "Table S8 (supp), BN-norm, seed 1"
+  },
+  {
+   "id": "P01.test.N.s2",
+   "printed": "35.61",
+   "where": "Table S8 (supp), BN-norm, seed 2"
+  },
+  {
+   "id": "P01.test.N.s3",
+   "printed": "35.54",
+   "where": "Table S8 (supp), BN-norm, seed 3"
+  },
+  {
+   "id": "P01.test.N.mean",
+   "printed": "35.57",
+   "where": "Table S8 (supp), BN-norm, mean"
+  },
+  {
+   "id": "P01.test.N.std",
+   "printed": "0.04",
+   "where": "Table S8 (supp), BN-norm, std"
+  },
+  {
+   "id": "P01.test.T.s1",
+   "printed": "63.69",
+   "where": "Table S8 (supp), Tent-continual, seed 1"
+  },
+  {
+   "id": "P01.test.T.s2",
+   "printed": "62.36",
+   "where": "Table S8 (supp), Tent-continual, seed 2"
+  },
+  {
+   "id": "P01.test.T.s3",
+   "printed": "62.71",
+   "where": "Table S8 (supp), Tent-continual, seed 3"
+  },
+  {
+   "id": "P01.test.T.mean",
+   "printed": "62.92",
+   "where": "Table S8 (supp), Tent-continual, mean"
+  },
+  {
+   "id": "P01.test.T.std",
+   "printed": "0.69",
+   "where": "Table S8 (supp), Tent-continual, std"
+  },
+  {
+   "id": "P01.test.TR.s1",
+   "printed": "31.62",
+   "where": "Table S8 (supp), Tent-reset, seed 1"
+  },
+  {
+   "id": "P01.test.TR.s2",
+   "printed": "31.59",
+   "where": "Table S8 (supp), Tent-reset, seed 2"
+  },
+  {
+   "id": "P01.test.TR.s3",
+   "printed": "31.44",
+   "where": "Table S8 (supp), Tent-reset, seed 3"
+  },
+  {
+   "id": "P01.test.TR.mean",
+   "printed": "31.55",
+   "where": "Table S8 (supp), Tent-reset, mean"
+  },
+  {
+   "id": "P01.test.TR.std",
+   "printed": "0.10",
+   "where": "Table S8 (supp), Tent-reset, std"
+  },
+  {
+   "id": "P01.test.H05.s1",
+   "printed": "57.46",
+   "where": "Table S8 (supp), H05, seed 1"
+  },
+  {
+   "id": "P01.test.H05.s2",
+   "printed": "56.54",
+   "where": "Table S8 (supp), H05, seed 2"
+  },
+  {
+   "id": "P01.test.H05.s3",
+   "printed": "56.96",
+   "where": "Table S8 (supp), H05, seed 3"
+  },
+  {
+   "id": "P01.test.H05.mean",
+   "printed": "56.99",
+   "where": "Table S8 (supp), H05, mean"
+  },
+  {
+   "id": "P01.test.H05.std",
+   "printed": "0.46",
+   "where": "Table S8 (supp), H05, std"
+  },
+  {
+   "id": "P01.test.delta_N.s1",
+   "printed": "+21.89",
+   "where": "Table S8 (supp), Delta_N, seed 1"
+  },
+  {
+   "id": "P01.test.delta_N.s2",
+   "printed": "+20.93",
+   "where": "Table S8 (supp), Delta_N, seed 2"
+  },
+  {
+   "id": "P01.test.delta_N.s3",
+   "printed": "+21.42",
+   "where": "Table S8 (supp), Delta_N, seed 3"
+  },
+  {
+   "id": "P01.test.delta_N.mean",
+   "printed": "+21.41",
+   "where": "Table S8 (supp), Delta_N, mean"
+  },
+  {
+   "id": "P01.test.delta_N.std",
+   "printed": "0.48",
+   "where": "Table S8 (supp), Delta_N, std"
+  },
+  {
+   "id": "P01.test.delta_T.s1",
+   "printed": "-6.23",
+   "where": "Table S8 (supp), Delta_T, seed 1"
+  },
+  {
+   "id": "P01.test.delta_T.s2",
+   "printed": "-5.82",
+   "where": "Table S8 (supp), Delta_T, seed 2"
+  },
+  {
+   "id": "P01.test.delta_T.s3",
+   "printed": "-5.76",
+   "where": "Table S8 (supp), Delta_T, seed 3"
+  },
+  {
+   "id": "P01.test.delta_T.mean",
+   "printed": "-5.93",
+   "where": "Table S8 (supp), Delta_T, mean"
+  },
+  {
+   "id": "P01.test.delta_T.std",
+   "printed": "0.26",
+   "where": "Table S8 (supp), Delta_T, std"
+  },
+  {
+   "id": "P01.test.tent_sel.s1",
+   "printed": "81.32",
+   "where": "Table S8 (supp), H05 selects Tent, seed 1"
+  },
+  {
+   "id": "P01.test.tent_sel.s2",
+   "printed": "81.18",
+   "where": "Table S8 (supp), H05 selects Tent, seed 2"
+  },
+  {
+   "id": "P01.test.tent_sel.s3",
+   "printed": "81.35",
+   "where": "Table S8 (supp), H05 selects Tent, seed 3"
+  },
+  {
+   "id": "P01.test.tent_sel.mean",
+   "printed": "81.28",
+   "where": "Table S8 (supp), H05 selects Tent, mean"
+  },
+  {
+   "id": "P01.test.disagree.s1",
+   "printed": "60.58",
+   "where": "Table S8 (supp), Disagreement, seed 1"
+  },
+  {
+   "id": "P01.test.disagree.s2",
+   "printed": "59.10",
+   "where": "Table S8 (supp), Disagreement, seed 2"
+  },
+  {
+   "id": "P01.test.disagree.s3",
+   "printed": "59.34",
+   "where": "Table S8 (supp), Disagreement, seed 3"
+  },
+  {
+   "id": "P01.test.disagree.mean",
+   "printed": "59.68",
+   "where": "Table S8 (supp), Disagreement, mean"
+  },
+  {
+   "id": "P01.test.corr.gaussian_noise.N",
+   "printed": "42.25",
+   "where": "Table S9 (supp), k=0 Gaussian noise, N"
+  },
+  {
+   "id": "P01.test.corr.gaussian_noise.T",
+   "printed": "37.65",
+   "where": "Table S9 (supp), k=0 Gaussian noise, T"
+  },
+  {
+   "id": "P01.test.corr.gaussian_noise.H05",
+   "printed": "37.56",
+   "where": "Table S9 (supp), k=0 Gaussian noise, H05"
+  },
+  {
+   "id": "P01.test.corr.gaussian_noise.sel",
+   "printed": "79.3",
+   "where": "Table S9 (supp), k=0 Gaussian noise, sel"
+  },
+  {
+   "id": "P01.test.corr.shot_noise.N",
+   "printed": "40.60",
+   "where": "Table S9 (supp), k=1 Shot noise, N"
+  },
+  {
+   "id": "P01.test.corr.shot_noise.T",
+   "printed": "36.31",
+   "where": "Table S9 (supp), k=1 Shot noise, T"
+  },
+  {
+   "id": "P01.test.corr.shot_noise.H05",
+   "printed": "35.57",
+   "where": "Table S9 (supp), k=1 Shot noise, H05"
+  },
+  {
+   "id": "P01.test.corr.shot_noise.sel",
+   "printed": "83.4",
+   "where": "Table S9 (supp), k=1 Shot noise, sel"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.N",
+   "printed": "43.34",
+   "where": "Table S9 (supp), k=2 Impulse noise, N"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.T",
+   "printed": "41.75",
+   "where": "Table S9 (supp), k=2 Impulse noise, T"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.H05",
+   "printed": "39.97",
+   "where": "Table S9 (supp), k=2 Impulse noise, H05"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.sel",
+   "printed": "85.5",
+   "where": "Table S9 (supp), k=2 Impulse noise, sel"
+  },
+  {
+   "id": "P01.test.corr.defocus_blur.N",
+   "printed": "27.74",
+   "where": "Table S9 (supp), k=3 Defocus blur, N"
+  },
+  {
+   "id": "P01.test.corr.defocus_blur.T",
+   "printed": "37.37",
+   "where": "Table S9 (supp), k=3 Defocus blur, T"
+  },
+  {
+   "id": "P01.test.corr.defocus_blur.H05",
+   "printed": "32.90",
+   "where": "Table S9 (supp), k=3 Defocus blur, H05"
+  },
+  {
+   "id": "P01.test.corr.defocus_blur.sel",
+   "printed": "71.1",
+   "where": "Table S9 (supp), k=3 Defocus blur, sel"
+  },
+  {
+   "id": "P01.test.corr.glass_blur.N",
+   "printed": "41.95",
+   "where": "Table S9 (supp), k=4 Glass blur, N"
+  },
+  {
+   "id": "P01.test.corr.glass_blur.T",
+   "printed": "51.89",
+   "where": "Table S9 (supp), k=4 Glass blur, T"
+  },
+  {
+   "id": "P01.test.corr.glass_blur.H05",
+   "printed": "47.85",
+   "where": "Table S9 (supp), k=4 Glass blur, H05"
+  },
+  {
+   "id": "P01.test.corr.glass_blur.sel",
+   "printed": "79.8",
+   "where": "Table S9 (supp), k=4 Glass blur, sel"
+  },
+  {
+   "id": "P01.test.corr.motion_blur.N",
+   "printed": "29.81",
+   "where": "Table S9 (supp), k=5 Motion blur, N"
+  },
+  {
+   "id": "P01.test.corr.motion_blur.T",
+   "printed": "49.53",
+   "where": "Table S9 (supp), k=5 Motion blur, T"
+  },
+  {
+   "id": "P01.test.corr.motion_blur.H05",
+   "printed": "42.15",
+   "where": "Table S9 (supp), k=5 Motion blur, H05"
+  },
+  {
+   "id": "P01.test.corr.motion_blur.sel",
+   "printed": "71.3",
+   "where": "Table S9 (supp), k=5 Motion blur, sel"
+  },
+  {
+   "id": "P01.test.corr.zoom_blur.N",
+   "printed": "28.08",
+   "where": "Table S9 (supp), k=6 Zoom blur, N"
+  },
+  {
+   "id": "P01.test.corr.zoom_blur.T",
+   "printed": "50.80",
+   "where": "Table S9 (supp), k=6 Zoom blur, T"
+  },
+  {
+   "id": "P01.test.corr.zoom_blur.H05",
+   "printed": "43.27",
+   "where": "Table S9 (supp), k=6 Zoom blur, H05"
+  },
+  {
+   "id": "P01.test.corr.zoom_blur.sel",
+   "printed": "73.6",
+   "where": "Table S9 (supp), k=6 Zoom blur, sel"
+  },
+  {
+   "id": "P01.test.corr.snow.N",
+   "printed": "35.29",
+   "where": "Table S9 (supp), k=7 Snow, N"
+  },
+  {
+   "id": "P01.test.corr.snow.T",
+   "printed": "61.88",
+   "where": "Table S9 (supp), k=7 Snow, T"
+  },
+  {
+   "id": "P01.test.corr.snow.H05",
+   "printed": "54.52",
+   "where": "Table S9 (supp), k=7 Snow, H05"
+  },
+  {
+   "id": "P01.test.corr.snow.sel",
+   "printed": "77.7",
+   "where": "Table S9 (supp), k=7 Snow, sel"
+  },
+  {
+   "id": "P01.test.corr.frost.N",
+   "printed": "35.13",
+   "where": "Table S9 (supp), k=8 Frost, N"
+  },
+  {
+   "id": "P01.test.corr.frost.T",
+   "printed": "67.64",
+   "where": "Table S9 (supp), k=8 Frost, T"
+  },
+  {
+   "id": "P01.test.corr.frost.H05",
+   "printed": "59.87",
+   "where": "Table S9 (supp), k=8 Frost, H05"
+  },
+  {
+   "id": "P01.test.corr.frost.sel",
+   "printed": "79.6",
+   "where": "Table S9 (supp), k=8 Frost, sel"
+  },
+  {
+   "id": "P01.test.corr.fog.N",
+   "printed": "41.88",
+   "where": "Table S9 (supp), k=9 Fog, N"
+  },
+  {
+   "id": "P01.test.corr.fog.T",
+   "printed": "74.23",
+   "where": "Table S9 (supp), k=9 Fog, T"
+  },
+  {
+   "id": "P01.test.corr.fog.H05",
+   "printed": "68.32",
+   "where": "Table S9 (supp), k=9 Fog, H05"
+  },
+  {
+   "id": "P01.test.corr.fog.sel",
+   "printed": "85.8",
+   "where": "Table S9 (supp), k=9 Fog, sel"
+  },
+  {
+   "id": "P01.test.corr.brightness.N",
+   "printed": "26.71",
+   "where": "Table S9 (supp), k=10 Brightness, N"
+  },
+  {
+   "id": "P01.test.corr.brightness.T",
+   "printed": "74.29",
+   "where": "Table S9 (supp), k=10 Brightness, T"
+  },
+  {
+   "id": "P01.test.corr.brightness.H05",
+   "printed": "63.08",
+   "where": "Table S9 (supp), k=10 Brightness, H05"
+  },
+  {
+   "id": "P01.test.corr.brightness.sel",
+   "printed": "77.6",
+   "where": "Table S9 (supp), k=10 Brightness, sel"
+  },
+  {
+   "id": "P01.test.corr.contrast.N",
+   "printed": "30.18",
+   "where": "Table S9 (supp), k=11 Contrast, N"
+  },
+  {
+   "id": "P01.test.corr.contrast.T",
+   "printed": "86.23",
+   "where": "Table S9 (supp), k=11 Contrast, T"
+  },
+  {
+   "id": "P01.test.corr.contrast.H05",
+   "printed": "77.64",
+   "where": "Table S9 (supp), k=11 Contrast, H05"
+  },
+  {
+   "id": "P01.test.corr.contrast.sel",
+   "printed": "85.8",
+   "where": "Table S9 (supp), k=11 Contrast, sel"
+  },
+  {
+   "id": "P01.test.corr.elastic_transform.N",
+   "printed": "35.89",
+   "where": "Table S9 (supp), k=12 Elastic transform, N"
+  },
+  {
+   "id": "P01.test.corr.elastic_transform.T",
+   "printed": "89.53",
+   "where": "Table S9 (supp), k=12 Elastic transform, T"
+  },
+  {
+   "id": "P01.test.corr.elastic_transform.H05",
+   "printed": "81.73",
+   "where": "Table S9 (supp), k=12 Elastic transform, H05"
+  },
+  {
+   "id": "P01.test.corr.elastic_transform.sel",
+   "printed": "88.1",
+   "where": "Table S9 (supp), k=12 Elastic transform, sel"
+  },
+  {
+   "id": "P01.test.corr.pixelate.N",
+   "printed": "33.29",
+   "where": "Table S9 (supp), k=13 Pixelate, N"
+  },
+  {
+   "id": "P01.test.corr.pixelate.T",
+   "printed": "90.90",
+   "where": "Table S9 (supp), k=13 Pixelate, T"
+  },
+  {
+   "id": "P01.test.corr.pixelate.H05",
+   "printed": "82.30",
+   "where": "Table S9 (supp), k=13 Pixelate, H05"
+  },
+  {
+   "id": "P01.test.corr.pixelate.sel",
+   "printed": "88.1",
+   "where": "Table S9 (supp), k=13 Pixelate, sel"
+  },
+  {
+   "id": "P01.test.corr.jpeg_compression.N",
+   "printed": "41.46",
+   "where": "Table S9 (supp), k=14 JPEG compression, N"
+  },
+  {
+   "id": "P01.test.corr.jpeg_compression.T",
+   "printed": "93.81",
+   "where": "Table S9 (supp), k=14 JPEG compression, T"
+  },
+  {
+   "id": "P01.test.corr.jpeg_compression.H05",
+   "printed": "88.07",
+   "where": "Table S9 (supp), k=14 JPEG compression, H05"
+  },
+  {
+   "id": "P01.test.corr.jpeg_compression.sel",
+   "printed": "92.5",
+   "where": "Table S9 (supp), k=14 JPEG compression, sel"
+  },
+  {
+   "id": "P01.test.N.mean",
+   "printed": "35.57",
+   "where": "Table S10 (supp), E1 measured"
+  },
+  {
+   "id": "P01.test.T.mean",
+   "printed": "62.92",
+   "where": "Table S10 (supp), E1 measured"
+  },
+  {
+   "id": "P01.test.delta_N.pos",
+   "printed": "3",
+   "where": "Table S10 (supp), E2 3/3"
+  },
+  {
+   "id": "P01.test.delta_N.mean",
+   "printed": "21.41",
+   "where": "Table S10 (supp), E2 +21.41"
+  },
+  {
+   "id": "P01.test.delta_T.neg",
+   "printed": "3",
+   "where": "Table S10 (supp), E3 3/3"
+  },
+  {
+   "id": "P01.test.delta_T.mean",
+   "printed": "-5.93",
+   "where": "Table S10 (supp), E3"
+  },
+  {
+   "id": "P01.test.tent_sel_last5_pooled.s1",
+   "printed": "86.57",
+   "where": "Table S10 (supp), E4 seed 1"
+  },
+  {
+   "id": "P01.test.tent_sel_last5_pooled.s2",
+   "printed": "86.28",
+   "where": "Table S10 (supp), E4 seed 2"
+  },
+  {
+   "id": "P01.test.tent_sel_last5_pooled.s3",
+   "printed": "86.37",
+   "where": "Table S10 (supp), E4 seed 3"
+  },
+  {
+   "id": "P01.rep.SRC",
+   "printed": "46.44",
+   "where": "Supp. S13 Replication (full stream)"
+  },
+  {
+   "id": "P01.rep.N",
+   "printed": "35.42",
+   "where": "Supp. S13 Replication (full stream)"
+  },
+  {
+   "id": "P01.rep.T",
+   "printed": "62.75",
+   "where": "Supp. S13 Replication (full stream)"
+  },
+  {
+   "id": "P01.test.delta_T.mean",
+   "printed": "-5.93",
+   "where": "Supp. S13 Result"
+  },
+  {
+   "id": "P01.test.delta_T.min",
+   "printed": "-6.23",
+   "where": "Supp. S13 Result, range"
+  },
+  {
+   "id": "P01.test.delta_T.max",
+   "printed": "-5.76",
+   "where": "Supp. S13 Result, range"
+  },
+  {
+   "id": "P01.test.delta_N.mean",
+   "printed": "21.41",
+   "where": "Supp. S13 Result"
+  },
+  {
+   "id": "P01.test.delta_N.min",
+   "printed": "20.93",
+   "where": "Supp. S13 Result, range"
+  },
+  {
+   "id": "P01.test.delta_N.max",
+   "printed": "21.89",
+   "where": "Supp. S13 Result, range"
+  },
+  {
+   "id": "P01.test.corr.jpeg_compression.T",
+   "printed": "93.81",
+   "where": "Supp. S13 Result (jpeg compression)"
+  },
+  {
+   "id": "P01.test.tent_sel.mean",
+   "printed": "81.3",
+   "where": "Supp. S13 Result (selection rate)"
+  },
+  {
+   "id": "P01.test.corr.jpeg_compression.sel",
+   "printed": "92.5",
+   "where": "Supp. S13 Result (last corruption)"
+  },
+  {
+   "id": "P01.test.tent_sel_last5_pooled.min",
+   "printed": "86.3",
+   "where": "Supp. S13 Result (86.3--86.6)"
+  },
+  {
+   "id": "P01.test.tent_sel_last5_pooled.max",
+   "printed": "86.6",
+   "where": "Supp. S13 Result (86.3--86.6)"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.H05",
+   "printed": "39.97",
+   "where": "Supp. S13 Exploratory"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.N",
+   "printed": "43.34",
+   "where": "Supp. S13 Exploratory"
+  },
+  {
+   "id": "P01.test.corr.impulse_noise.T",
+   "printed": "41.75",
+   "where": "Supp. S13 Exploratory"
+  },
+  {
+   "id": "P01.runs.total",
+   "printed": "17",
+   "where": "Supp. S13 Replication (all 17 runs)"
+  },
+  {
+   "id": "P01.runs.smoke",
+   "printed": "1",
+   "where": "Supp. S13 Replication (one smoke)"
+  },
+  {
+   "id": "P01.runs.preflight",
+   "printed": "6",
+   "where": "Supp. S13 Replication (six preflight)"
+  },
+  {
+   "id": "P01.runs.full",
+   "printed": "10",
+   "where": "Supp. S13 Replication (ten full)"
+  },
+  {
+   "id": "P01.runs.rc_nonzero",
+   "printed": "0",
+   "where": "Supp. S13 Replication (finished without error)"
+  },
+  {
+   "id": "P01.runs.invalid",
+   "printed": "0",
+   "where": "Supp. S13 Replication (no run was invalidated)"
+  },
+  {
+   "id": "P01.split.val",
+   "printed": "2000",
+   "where": "Supp. S13 Setup (2,000/8,000)"
+  },
+  {
+   "id": "P01.split.test",
+   "printed": "8000",
+   "where": "Supp. S13 Setup (2,000/8,000)"
+  },
+  {
+   "id": "P01.split.val_per_class",
+   "printed": [
+    20
+   ],
+   "where": "Supp. S13 Setup (20 validation images per class)"
+  },
+  {
+   "id": "P01.split.test_per_class",
+   "printed": [
+    80
+   ],
+   "where": "Supp. S13 Setup (80 test images per class)"
+  },
+  {
+   "id": "P01.tent_better_than_bn",
+   "printed": [
+    "gaussian_noise",
+    "shot_noise",
+    "impulse_noise"
+   ],
+   "where": "Supp. S13 Result (Tent-continual better than BN-norm only on the three noise corruptions)"
+  },
+  {
+   "id": "P01.exploratory.h05_below_both",
+   "printed": [
+    "gaussian_noise",
+    "shot_noise",
+    "impulse_noise"
+   ],
+   "where": "Supp. S13 Exploratory (first three corruptions)"
+  },
+  {
+   "id": "P01.test.T.mean",
+   "printed": "62.92",
+   "where": "Discussion (pilot)"
+  },
+  {
+   "id": "P01.test.N.mean",
+   "printed": "35.57",
+   "where": "Discussion (pilot)"
+  },
+  {
+   "id": "P01.test.H05.mean",
+   "printed": "56.99",
+   "where": "Discussion (pilot)"
+  },
+  {
+   "id": "P01.test.delta_T.mean",
+   "printed": "-5.93",
+   "where": "Discussion (pilot: 5.93 pp better than Tent-continual)"
+  },
+  {
+   "id": "P01.test.delta_N.mean",
+   "printed": "21.41",
+   "where": "Discussion (pilot: 21.41 pp worse than BN-norm)"
+  },
+  {
+   "id": "P01.test.delta_N.pos",
+   "printed": "3",
+   "where": "Discussion (pilot: in all three seeds)"
+  },
+  {
+   "id": "P01.test.tent_sel.mean",
+   "printed": "81.3",
+   "where": "Discussion (pilot: 81.3% of the test samples)"
+  },
+  {
+   "id": "P01.test.delta_N.mean",
+   "printed": "21.41",
+   "where": "Abstract (pilot: 21.41 pp worse than BN-norm)"
   }
  ]
 }

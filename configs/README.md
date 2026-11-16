@@ -18,6 +18,7 @@ recorded run(s) it produced (run id, wall-clock seconds, exit code, validity, br
 | `09_K5_test_opening_offline.json` | CPU | Single test opening (K5) | 1–7 |
 | `10_R01_posthoc_val_offline.json` | CPU | Post-hoc val analyses after the test opening (reset protocol, within-seed oracle) | 1–7 |
 | `11_stats_audit_offline.json` | CPU | Independent statistics audit, tables/figures, verification | 1–7 |
+| `12_P01_cifar100c_pilot.json` | GPU + CPU | P01 CIFAR-100-C pilot (registered after the main protocol; Supp. S13): Source, BN-norm, Tent-continual, Tent-reset with the CIFAR-100-C bridge `rakip_kos_c100.py`; replication gate and single test opening | 1–3 |
 
 GPU configs run with `python scripts/run_queue.py configs/<file>` (see the main README for time estimates). The
 "seed" is the within-corruption permutation of the stream (seed 0 = official fixed order), not a model-training seed.

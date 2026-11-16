@@ -3,11 +3,11 @@
 Every hypothesis of the study was written down as a "card" (Turkish *kart*) with its expected effect and its decision
 thresholds before the corresponding runs or analyses. This folder keeps those records **verbatim, in the original
 Turkish**; they are not translated or edited so that they remain the exact documents that were used. This README is an
-English index and glossary. The paper summarizes the records in Supplementary Sections S3 and S11 (Tables S4 and S6).
+English index and glossary. The paper summarizes the records in Supplementary Sections S3 and S11 (Tables S4 and S6) and, for the CIFAR-100-C pilot P01, in Section S13 (Table S10).
 
 | Path | Content |
 |---|---|
-| `cards_original/*.md` | The 10 hypothesis cards, byte-identical to the originals (`cards_original.sha256`). |
+| `cards_original/*.md` | The 10 hypothesis cards of the main study, the card of the CIFAR-100-C pilot (`P01-cifar100c-pilot.md`) and its result note written after the pilot's test opening (`P01-sonuc.md`), byte-identical to the originals (`cards_original.sha256`). |
 | `queues_original/*.jsonl` | Run queues: one JSON line per GPU run (variant, seed, stage, time limit, command). |
 | `queues_original/*.beklenti.json` | Expectation files (*beklenti* = expectation): pre-registered acceptance ranges that the queue runner checked automatically per stage. |
 | `queues_original/SANITIZATION.json` | Original SHA-256 and modification time of every queue/expectation file; the only change is that the absolute workspace path inside commands was replaced by `<WS_D>`. |
@@ -42,12 +42,19 @@ run and before the test split was opened.
 | **KT01** (`KT01.md`) | Reversed corruption order: does Tent-continual's gain/loss come from stream position or corruption type? Control/measurement. | Ranges: Tent-continual reversed val ∈ [19.80, 21.80]; γ (position) ∈ [0.10, 0.40]; β (type) ∈ [0.50, 1.50]; 4–7 corruptions with Tent-continual < BN-norm; AUROC S1 ∈ [0.50, 0.90]; position-only Δ_n ∈ [−0.50, 0.00]; oracle Δ_n ∈ [−1.20, −0.30]; position-independent share ∈ [0, 0.90]; H1a ρ ≥ 0.40; Kendall W ≥ 0.60. Integrity: agreement with Tent-reset on the first reversed corruption ≥ 0.999. | Tent-continual reversed, seeds 1–3 (GPU, config `05_round2_KT01_reversed_order`). | γ 0.37 and ρ 0.86 inside; β 1.83 and W 0.30 outside; integrity 0.9982 / 0.9989 / 0.9995 below 0.999 — runs counted as valid (blocks run twice with identical settings agree at 0.9985; attributed to cuDNN nondeterminism). | 2026-10-05; 2026-10-05 23:10 | runs 2026-10-05 23:15–23:57 |
 | **D01** (`D01-H05-dogrulama.md`) | Independent validation of the frozen H05 rule on fresh seeds 4–7. | **VALIDATED: mean Δ ≤ −0.30 and 4/4 seeds Δ < 0**; NOT VALIDATED: mean Δ > −0.15 or ≥ 2/4 seeds Δ > 0; otherwise PARTIAL. Secondary (n = 7): paired t and Wilcoxon tests. Red flag: H05 < corruption-level oracle − 0.3 or Δ_s < −2.5 in any seed. Test split stays locked. | BN-norm and Tent-continual seeds 4–7; Tent-reset seeds 4–7 (D01b) (configs `06_…`, `07_…`). | **VALIDATED**: Δ = −1.53 pp (4/4); no red flag (smallest H05 − within-seed oracle −0.18). | 2026-10-07; 2026-10-07 18:39:54 | runs 2026-10-07 18:39:58–20:46 |
 | **A01** (`A01-H05-ablasyon.md`) | Ablations of H05: A01a rate-matched random selection (information control), A01b maximum-softmax-probability selection, A01c fixed controls (position-only, oracles). | A01a: "entropy ranking necessary" if mean(A01a − H05) ≥ 0.30 pp and ≥ 6/7 seeds positive; otherwise "gain comes from the selection rate". A01b: reported only, cannot replace H05. Evaluated on val (after D01) and on test at the same single opening. | Seeds 1–7 (config `08_A01_ablations_offline`). | A01a: 1.15 pp (val), 1.02 pp (test), 7/7 → **entropy ranking necessary**. A01b: −0.07 pp (reported). | 2026-10-07 18:50; 2026-10-07 18:50 | val 2026-10-07 19:54; test 20:47 |
+| **P01** (`P01-cifar100c-pilot.md`; result `P01-sonuc.md`) | CIFAR-100-C pilot: does H05 beat both BN-norm and Tent-continual with 100 classes and another BN model (RobustBench `Hendrycks2020AugMix_ResNeXt`, the CIFAR-100-C model of CoTTA)? Severity 5, continual stream, seeds 1–3; registered after the main protocol and before peer review; descriptive (n = 3, no p values). | Reading rule on test: "generalizes" if Δ_N < 0 and Δ_T < 0 in 3/3 seeds; "partial" if only one holds in 3/3 seeds; otherwise "does not generalize". Expectations E1 (BN-norm ∈ [33, 38], Tent-continual ≥ 45), E2 (Δ_N > 0 in 3/3, mean ∈ [+5, +25]), E3 (Δ_T < 0 in 3/3), E4 (Tent selection rate > 90 % in the last five corruptions, pooled). Replication gate before the test opening. | Source, BN-norm, Tent-continual, Tent-reset (GPU, config `12_P01_cifar100c_pilot`; 17 runs, all rc = 0). | **Partial**: Δ_N = +21.41 pp (3/3 positive), Δ_T = −5.93 pp (3/3 negative); E1–E3 met, E4 not met (86.57 / 86.28 / 86.37 %). | card committed 2026-11-15 16:53 (before the data download) | runs 2026-11-15 22:13–23:15; test opening 23:15:57 |
 
 Test opening (K5): `test-lock.log` records that the test split was opened once, on 2026-10-07T20:47:18+03:00, with
 `varyantlar/D01_dogrulama/analiz.py` (SHA-256 `2ba22429…`, byte-identical to `workspace/varyantlar/D01_dogrulama/analiz.py`
 in this repository), writing `sonuclar/K5-test.json` (SHA-256 `fb77022e…` before archiving; see the Zenodo
 README for why the archived copy has a different hash). Analyses added after the opening (R01, the statistics audit,
 the complementary analyses of Supp. S12) are non-pre-registered and are labeled so in the paper.
+
+Pilot test opening (P01): `test-lock.log` records a second, separate opening on 2026-11-15T23:15:57+03:00 for the
+CIFAR-100-C pilot only, with `varyantlar/P01_c100/p01_analiz.py` (SHA-256 `5985df7e…aef7`, byte-identical to
+`workspace/varyantlar/P01_c100/p01_analiz.py`), writing `sonuclar/P01-test.json` (SHA-256 `28e6ae21…f814`; archived
+unchanged). The pilot's runs, data and split are disjoint from the main study; nothing of the main study was
+changed or re-opened. Analyses of the pilot that are not in its card are labeled exploratory in the paper.
 
 ## Glossary of internal terms
 
@@ -58,6 +65,7 @@ the complementary analyses of Supp. S12) are non-pre-registered and are labeled 
 | A01, A01a, A01b, A01c | Ablation card of H05: rate-matched random selection (a), max-probability selection (b), fixed controls (c). |
 | D01, D01b | Independent validation of H05 on fresh seeds 4–7; D01b adds Tent-reset runs on seeds 4–7. |
 | KT01 (K-TERS) | Control with the reversed corruption order (*ters* = reversed). |
+| P01 | CIFAR-100-C pilot, registered after the main protocol and before peer review (Supp. S13). *sonuç* = result; *kısmi* = partial (reading rule); *genelleşir / genelleşmez* = generalizes / does not generalize. Run variants `c100_*`; *ac_kos* = mains-power guard used to launch the pilot runs. |
 | R01 | Non-pre-registered val-only analyses added after the test opening, during an internal review round (*hakem* = reviewer). |
 | K1 … K5 | Workflow stages: K1 environment and budget, K2 data, K3 baseline setup and replication, K3.5 error analysis, K4 hypothesis rounds (K4a writing cards, K4b running them), K5 single test opening and final decision. (In the paper's problem definition K1–K3 instead denote the label-free, source-free and oracle-free constraints; Supp. "Reading guide".) |
 | tur (round) | One batch of cards run together (round 1: H01–H04; round 2: H05, KT01, H03c, H04b). |
