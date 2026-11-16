@@ -123,7 +123,7 @@ python scripts/download_cifar100c.py                   # full data (2.9 GB), nee
 
 Regenerates every table, every figure-data file and every reported statistic of the paper and supplement from the
 recorded per-sample predictions, and checks them against the numbers printed in the paper. Download
-`ctta-h05-recorded-outputs-v1.tar.gz` (31 MB) from Zenodo (`<ZENODO_DOI>`), then, from the repository root, with the
+`ctta-h05-recorded-outputs-v1.tar.gz` (40 MiB) from Zenodo (`<ZENODO_DOI>`), then, from the repository root, with the
 virtual environment above activated:
 
 ```bash
