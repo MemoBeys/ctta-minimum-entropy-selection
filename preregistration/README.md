@@ -82,4 +82,4 @@ changed or re-opened. Analyses of the pilot that are not in its card are labeled
 | konum-yalnız (position-only) | Control that reports Tent-continual for the first three corruptions and BN-norm afterwards. |
 | bozulma-oracle / örnek-oracle | Corruption-level oracle / sample-level oracle (labeled bounds). |
 | K, K_s | Contribution of stream positions 3–14 to Δ(H05 − BN-norm), mean / per seed. |
-| şef ("chief") | Role label of the experiment-orchestration step in the authors' LLM-assisted workflow (see the paper's statement on AI tools); decisions marked *kullanıcı kararı* ("user decision") were taken by the authors. |
+| şef ("chief") | Role label of the experiment-orchestration step in the authors' workflow, which was supported by LLM-based tools (see the paper's statement on AI tools); decisions marked *kullanıcı kararı* ("user decision") were taken by the authors. |
