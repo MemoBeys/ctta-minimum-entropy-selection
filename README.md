@@ -67,6 +67,7 @@ scripts/
   download_cifar10c.py       CIFAR-10-C from Zenodo 10.5281/zenodo.2535967 with SHA-256 checks (--labels-only, --verify-only)
   download_cifar100c.py      CIFAR-100-C (pilot) from Zenodo 10.5281/zenodo.3555552, same interface
   verify_paper_numbers.py    compares regenerated numbers and figure data with the paper; exit code 1 on mismatch
+  compare_tables_with_paper.py  cell-by-cell comparison of outputs/tables/*.md with the LaTeX tables of the manuscript
   rerun_original_analyses.py re-runs the original offline analysis scripts and diffs them with the archived results
   setup_tent.sh              clones the official Tent code at e9e926a (unmodified) and fetches the model checkpoint
   run_queue.py               runs the GPU rows of a config through the Tent bridge
@@ -140,6 +141,13 @@ python scripts/verify_paper_numbers.py
 Expected end of the output: `numbers: 583/583 match the paper at printed precision`,
 `figure-data files: 8/8 match the manuscript's pgfplots data`, `figure TikZ files: 1/1 byte-identical to the
 manuscript's`, `ALL CHECKS PASSED`.
+With the manuscript sources at hand, the regenerated tables can also be compared cell by cell with the LaTeX tables
+(rows, columns and every printed number; expected end: `tables identical: 12/12`):
+
+```bash
+python scripts/compare_tables_with_paper.py --main path/to/main_en.tex --supp path/to/supplementary.tex
+```
+
 `stats_audit.py` also prints "uyuşmayan 2": its built-in comparison uses two values of an earlier Turkish draft that
 were later corrected in the manuscript (see the header of `analysis/stats_audit.py`); the verifier is the comparison
 against the submitted text.
@@ -211,9 +219,11 @@ the listed numbers and all other numbers of the row (see `expected_numbers.json`
 Not regenerated (not computed from runs): literature values and acceptance ranges (fixed before the runs), the
 pre-registered thresholds, the daily budget counter in the Table S1 footnote, and the model's parameter count.
 
-Note on rounding: the verifier accepts a printed value when it is a correct rounding of the computed value. One
-value is an exact tie: the Spearman correlation over the 15 corruption means in Supp. S9 is exactly 0.925 (printed
-0.93); in binary floating point it is 0.92499999…
+Note on rounding: the verifier accepts a printed value when it is a correct rounding of the computed value. The
+tables (`outputs/tables/*.md`) use the rule of the manuscript's table builder, Python's float formatting of the computed
+value (`f"{x:.2f}"`). Two values are exact decimal ties: in Table S3 (test, official order) H05 − position-only is
+exactly −11/40 = −0.275 pp (float −0.27499999…, printed −0.27), and the Spearman correlation over the 15 corruption
+means in Supp. S9 is exactly 0.925 (float 0.92499999…; printed 0.93 in the text).
 
 ## Full reproduction (GPU)
 

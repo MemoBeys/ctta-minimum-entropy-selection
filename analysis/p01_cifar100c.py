@@ -163,6 +163,12 @@ def _check_recorded(ws, o):
     return n
 
 
+PRETTY = {"gaussian_noise": "Gaussian noise", "shot_noise": "Shot noise", "impulse_noise": "Impulse noise",
+          "defocus_blur": "Defocus blur", "glass_blur": "Glass blur", "motion_blur": "Motion blur", "zoom_blur": "Zoom blur",
+          "snow": "Snow", "frost": "Frost", "fog": "Fog", "brightness": "Brightness", "contrast": "Contrast",
+          "elastic_transform": "Elastic transform", "pixelate": "Pixelate", "jpeg_compression": "JPEG compression"}
+
+
 def build(ws, put, md_table, f2):
     """Compute, register P01.* numbers with put(), return the Markdown tables S8-S10."""
     o = compute(ws)
@@ -205,7 +211,7 @@ def build(ws, put, md_table, f2):
         return ("+" if x > 0 else "") + f2(x)
     rows8 = [["Source"] + [f2(T["SRC"]["mean"])] * 4, row("BN-norm", "N"), row("Tent-continual", "T"),
              row("Tent-reset (informed)", "TR"), row("H05", "H05")]
-    for name, k in (("Delta_N = H05 - BN-norm", "delta_N"), ("Delta_T = H05 - Tent-continual", "delta_T")):
+    for name, k in (("Δ_N", "delta_N"), ("Δ_T", "delta_T")):
         v = T[k]
         rows8.append([name] + [sgn(x) for x in v["seeds"]] + [f"{sgn(v['mean'])} ({f2(v['std'])})"])
     rows8.append(row("H05 selects Tent [%]", "tent_sel", std=False))
@@ -213,24 +219,29 @@ def build(ws, put, md_table, f2):
     tables = {"tableS8_c100_pilot": md_table(
         "Table S8 (supp, tab:c100) -- CIFAR-100-C pilot: mean test error over 15 corruptions [%] (8,000 images each)",
         ["", "Seed 1", "Seed 2", "Seed 3", "Mean (std)"], rows8,
-        [f"Reading rule (pre-registered): {o['reading']}. Source is one order-independent run. "
+        [f"Δ_N = H05 − BN-norm, Δ_T = H05 − Tent-continual [pp]. Reading rule (pre-registered): {o['reading']}. "
+         f"Source is one order-independent run. "
          f"Full-stream replication (10,000 images): Source {f2(o['rep']['SRC'])}, BN-norm {f2(o['rep']['N'])}, "
          f"Tent-continual {f2(o['rep']['T'])}, Tent-reset {f2(o['rep']['TR'])}."])}
-    rows9 = [[k, c, f2(T["corr"][c]["N"]), f2(T["corr"][c]["T"]), f2(T["corr"][c]["H05"]), f"{T['corr'][c]['sel']:.1f}"]
+    rows9 = [[k, PRETTY[c], f2(T["corr"][c]["N"]), f2(T["corr"][c]["T"]), f2(T["corr"][c]["H05"]), f"{T['corr'][c]['sel']:.1f}"]
              for k, c in enumerate(CORRUPTIONS)]
     tables["tableS9_c100_per_corruption"] = md_table(
         "Table S9 (supp, tab:c100boz) -- CIFAR-100-C pilot: per-corruption test error [%] and H05 Tent-selection rate (seeds 1-3)",
         ["k", "Corruption", "BN-norm", "Tent-continual", "H05", "Selects Tent [%]"], rows9,
         [f"Exploratory (not pre-registered): H05 below both single strategies on {', '.join(o['exploratory_h05_below_both'])}."])
     E = o["expectations"]
-    rows10 = [["E1", "BN-norm in [33, 38]; Tent-continual >= 45", f"{f2(T['N']['mean'])}; {f2(T['T']['mean'])}", E["E1"]],
-              ["E2", "Delta_N > 0 in 3/3 seeds, mean in [+5, +25]", f"{T['delta_N']['pos']}/3; {sgn(T['delta_N']['mean'])}", E["E2"]],
-              ["E3", "Delta_T < 0 in 3/3 seeds", f"{T['delta_T']['neg']}/3; {sgn(T['delta_T']['mean'])}", E["E3"]],
+    def met(b):
+        return "met" if b else "not met"
+    rows10 = [["E1", "BN-norm ∈ [33, 38]; Tent-continual ≥ 45 (replication check)",
+               f"{f2(T['N']['mean'])}; {f2(T['T']['mean'])}", met(E["E1"])],
+              ["E2", "Δ_N > 0 in 3/3 seeds, mean in [+5, +25] pp", f"{T['delta_N']['pos']}/3; {sgn(T['delta_N']['mean'])}",
+               met(E["E2"])],
+              ["E3", "Δ_T < 0 in 3/3 seeds", f"{T['delta_T']['neg']}/3; {sgn(T['delta_T']['mean'])}", met(E["E3"])],
               ["E4", "Tent selection rate > 90% in the last five corruptions (pooled)",
-               ", ".join(f2(x) for x in T["tent_sel_last5_pooled"]["seeds"]), E["E4"]]]
+               ", ".join(f2(x) for x in T["tent_sel_last5_pooled"]["seeds"]), met(E["E4"])]]
     tables["tableS10_c100_preregistered"] = md_table(
         "Table S10 (supp, tab:c100onkayit) -- CIFAR-100-C pilot: pre-registered expectations and test measurements",
-        ["", "Expectation", "Measured (test)", "Met"], rows10,
+        ["", "Expectation", "Measured (test)", "Status"], rows10,
         [f"Runs of queue {QUEUE}: {o['runs']['total']} ({o['runs']['smoke']} smoke, {o['runs']['preflight']} pre-flight, "
          f"{o['runs']['full']} full), invalid {o['runs']['invalid']}, non-zero exit {o['runs']['rc_nonzero']}, "
          f"{o['runs']['sec'] / 3600:.2f} GPU-h."

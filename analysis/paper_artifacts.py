@@ -127,7 +127,12 @@ def _half_up(x, nd):
 
 
 def f2(x):
-    return _half_up(x, 2)
+    """Two decimals as printed in the manuscript's tables: Python's float formatting of the computed value (the rule of
+    the manuscript's table builder, paper_pipeline_original/evidence/scripts/build_tables.py::num), '-0.00' -> '0.00'.
+    It differs from half-up rounding only at exact decimal ties: Table S3, test, official order, H05 - position-only
+    is exactly -11/40 = -0.275 pp (float -0.27499999...), printed -0.27."""
+    s = f"{float(x):.2f}"
+    return s[1:] if s.startswith("-") and float(s) == 0 else s
 
 
 def pfmt(p):
@@ -160,7 +165,7 @@ TABLES = {}
 t1_rows = []
 for key, name, label in [("SRC", "Source", "Source (no adaptation)"), ("N", "BN-norm", "BN-norm (reference)"),
                          ("T", "Tent-continual", "Tent-continual"), ("H05", "H05", "H05 minimum-entropy"),
-                         ("TR", "Tent-reset", "Tent-reset [boundaries]"), ("CO", None, "Corruption-level oracle (within-seed, val)"),
+                         ("TR", "Tent-reset", "Tent-reset [boundaries]"), ("CO", None, "Corruption-level oracle"),
                          ("KON", "Konum-yalniz", "Position-only [position]"), ("OO", "Ornek-oracle", "Sample-level oracle [labels]")]:
     if key == "CO":
         v = T3["Bozulma-oracle seed-ici (val)"]["val"]
@@ -179,16 +184,23 @@ TABLES["table1_main"] = md_table(
     "Table 1 (main, tab:ana) -- mean error [%] in the continual stream, seed mean ± std (n=7; Source n=3)",
     ["Method", "Val [%]", "Test [%]"], t1_rows,
     [f"Tent-continual test vs BN-norm: nominal p_t = {pfmt(tcbn['p_t'])}, {tcbn['k_neg']}/7 seeds (non-pre-registered).",
-     "Corruption-level oracle: within-seed, labeled, val only."])
+     "Corruption-level oracle: within-seed, labeled, val only (computed after the test split was opened).",
+     "Source: independent of the permutation; seeds 1-3 only."])
 
 # ============================================================================ Table 2 (main) and Table S5 (supp): tab:istatistik
 FAM5 = HOLM["B_onerilen_bolme_basina_5_altkume_haric (p_t)"]
-CMP = [("H05-BN", "H05 − BN-norm"), ("H05-BN(s4-7)", "H05 − BN-norm (fresh seeds 4–7)"), ("H05-TC", "H05 − Tent-continual"),
-       ("H05-KON", "H05 − position-only"), ("A01a-H05", "A01a random (rate-matched) − H05"), ("A01b-H05", "A01b MSP − H05")]
-rows_s5 = []
+# (key, label in main Table 2, label in Table S5)
+CMP = [("H05-BN", "H05 − BN-norm", "H05 − BN-norm"),
+       ("H05-BN(s4-7)", "H05 − BN-norm (fresh seeds 4–7)", "H05 − BN-norm (seeds 4–7)"),
+       ("H05-TC", "H05 − Tent-continual", "H05 − Tent-continual"),
+       ("H05-KON", "H05 − position-only", "H05 − position-only"),
+       ("A01a-H05", "A01a random (rate-matched) − H05", "A01a random − H05"),
+       ("A01b-H05", "A01b MSP − H05", "A01b maxp − H05")]
+rows_s5, rows_t2 = [], []
 for sp in ("val", "test"):
     rows_s5.append([f"**{sp}**"] + [""] * 8)
-    for key, label in CMP:
+    rows_t2.append([f"**{sp}**"] + [""] * 6)
+    for key, label_t2, label in CMP:
         r = T4[sp][key]
         n = r["n"]
         holm = FAM5.get(f"{sp}|{key}")
@@ -198,18 +210,23 @@ for sp in ("val", "test"):
             put(f"T2.{sp}.{key}.{fld}", val)
         if holm is not None:
             put(f"T2.{sp}.{key}.p_holm", holm)
-        tie = f" ({r['n_esit_sifir']} tie)" if r["n_esit_sifir"] else ""
-        rows_s5.append([label, n, f"{f2(r['delta'])} ± {f2(r['sd'])}", f"[{f2(r['GA95_t'][0])}, {f2(r['GA95_t'][1])}]",
-                        f"{r['k_neg']}/{n}{tie}", f2(r["cohen_dz"]) if n == 7 else "--", pfmt(r["p_t"]), pfmt(r["p_W_kesin"]),
-                        pfmt(holm) if holm is not None else "--"])
+        tie = "§" if r["n_esit_sifir"] else ""   # § = one seed with an exactly zero difference (dropped in p_W)
+        cells = [n, f"{f2(r['delta'])} ± {f2(r['sd'])}", f"[{f2(r['GA95_t'][0])}, {f2(r['GA95_t'][1])}]",
+                 f"{r['k_neg']}/{n}{tie}", f2(r["cohen_dz"]) if n == 7 else "--", pfmt(r["p_t"]), pfmt(r["p_W_kesin"]),
+                 pfmt(holm) if holm is not None else "--"]
+        rows_s5.append([label] + cells)
+        if sp == "test" or key in ("H05-BN", "H05-BN(s4-7)"):   # main Table 2: test family + the two val H05 − BN-norm rows
+            rows_t2.append([label_t2] + cells[:5] + cells[7:])
 put("TXT.holm_both_splits.test.H05-KON", HOLM["D_iki_bolme_tek_aile_10_altkume_haric (p_t)"]["test|H05-KON"])
-hdr = ["Comparison [pp]", "n", "Δ ± sd", "95% CI", "Δ<0", "d_z", "p_t", "p_W", "p_Holm"]
 TABLES["table2_main_and_S5"] = md_table(
-    "Table 2 (main) / Table S5 (supp), tab:istatistik -- seed-paired differences (first − second term, pp)", hdr, rows_s5,
+    "Table 2 (main, tab:istatistik) -- seed-paired differences (first − second term, pp)",
+    ["Comparison", "n", "Δ ± sd", "95% CI", "Δ<0", "d_z", "p_Holm"], rows_t2,
     ["p_Holm: Holm over the five pre-registered n=7 comparisons per split (fresh-seed rows excluded, read with the D01 rule).",
-     f"Both splits as one family: test H05 − position-only p_Holm = {pfmt(NUM['TXT.holm_both_splits.test.H05-KON'])}.",
-     "p_W: exact two-sided Wilcoxon signed-rank test, zero differences dropped. Main-text Table 2 shows the test rows "
-     "plus the two val H05 − BN-norm rows, without p_t/p_W."])
+     f"Both splits as one family: test H05 − position-only p_Holm = {pfmt(NUM['TXT.holm_both_splits.test.H05-KON'])}."]) + "\n" + md_table(
+    "Table S5 (supp, tab:istatistik) -- seed-paired differences and tests, both splits", ["Comparison [pp]", "n", "Δ ± std",
+                                                                                         "95% CI", "Δ<0", "d_z", "p_t", "p_W", "p_Holm"], rows_s5,
+    ["p_W: exact two-sided Wilcoxon signed-rank test, zero differences dropped. § In one seed the difference is exactly zero "
+     "(dropped in the Wilcoxon test).", "p_Holm: as in Table 2; seeds 4–7 rows are outside the family (D01 rule)."])
 
 # ============================================================================ text numbers (main Sections 4-5, supp S6-S8)
 for sp in ("val", "test"):
@@ -260,7 +277,7 @@ f16 = H05R["resmi"]["tablo"]
 put("TXT.f16.flip_delta_mean_abs", abs(f16["f16_flip_delta"]["ort"])); put("TXT.f16.upper_bound_mean", f16["f16_ust_sinir_abs"]["ort"])
 
 # ============================================================================ Table S7 (supp): tab:ek-tamamlayici
-rows_s7 = []
+rows_s7, mcn_detail = [], []
 for key, label in [("H05-BN", "H05 − BN"), ("H05-TC", "H05 − TC"), ("H05-KON", "H05 − position"), ("TC-BN", "TC − BN")]:
     od, bd = EK6[key]["test"]["ornek_duzeyi"], EK6[key]["test"]["bozulma_duzeyi"]
     seeds = od["seed"]
@@ -275,15 +292,24 @@ for key, label in [("H05-BN", "H05 − BN"), ("H05-TC", "H05 − TC"), ("H05-KON
     put(f"S7.{key}.OR_MH", od["tum_105_tabaka"]["OR_MH"])
     put(f"S7.{key}.k_neg_of_15", bd["k_neg"]); put(f"S7.{key}.wilcoxon_p_corr", bd["wilcoxon_kesin_p"])
     b = bd["bootstrap_GA95"]
-    rows_s7.append([label, f2(NUM[f"S7.{key}.delta"]),
-                    "; ".join(f"s{s}: p={pfmt(psig[s])}{'' if favors_first[s] else ' (opposite)'}" for s in S7),
+    sig = [s for s in S7 if psig[s] < 0.01]
+    opp = [s for s in S7 if not favors_first[s]]
+    if len(sig) == len(S7):
+        mcn = f"7/7 seeds; largest p={pfmt(max(psig.values()))}" + "".join(f"; seed {s} in the opposite direction" for s in opp)
+    else:
+        mcn = (f"{len(sig)}/7 seeds p<0.01"
+               + "".join(f" (seed {s} in the opposite direction, p={pfmt(psig[s])})" for s in sig if s in opp)
+               + "".join(f"; seed {s} p={pfmt(psig[s])}{' (opposite direction)' if s in opp else ''}" for s in S7 if s not in sig))
+    mcn_detail.append(f"{label}: " + "; ".join(f"s{s} p={pfmt(psig[s])}{'' if favors_first[s] else ' (opposite)'}" for s in S7))
+    rows_s7.append([label, f2(NUM[f"S7.{key}.delta"]), mcn,
                     f2(od["tum_105_tabaka"]["OR_MH"]), f"{bd['k_neg']}/15; {pfmt(bd['wilcoxon_kesin_p'])}",
                     f"[{f2(b['capraz_seed_x_bozulma'][0])}, {f2(b['capraz_seed_x_bozulma'][1])}]",
                     f"[{f2(b['yalniz_seed'][0])}, {f2(b['yalniz_seed'][1])}]"])
 TABLES["tableS7_complementary"] = md_table(
     "Table S7 (supp, tab:ek-tamamlayici) -- non-pre-registered complementary analyses (test, 7 seeds, 15 corruptions)",
-    ["Comparison", "Δ", "McNemar (exact) per seed", "OR_MH", "k/15; p_W", "CI s×c", "CI s"], rows_s7,
-    ["Image-level p values treat samples as independent (anti-conservative; descriptive only). B = 20,000."])
+    ["Comparison", "Δ", "McNemar, per seed", "OR_MH", "k/15; p_W", "CI s×c", "CI s"], rows_s7,
+    ["Image-level p values treat samples as independent (anti-conservative; descriptive only). B = 20,000.",
+     "McNemar (exact) p by seed -- " + " | ".join(mcn_detail)])
 
 # ============================================================================ Table S3 (supp): KT01 official vs reversed (seeds 1-3)
 rows_s3 = []
@@ -321,7 +347,7 @@ put("S3.TC_beats_BN.official", VAL["kt.tcwin_res"]); put("S3.TC_beats_BN.reverse
 put("TXT.kt.gauss.official", VAL["kt.gauss_res"]); put("TXT.kt.gauss.reversed", VAL["kt.gauss_ters"])
 put("TXT.kt.pixel.official", VAL["kt.pix_res"]); put("TXT.kt.pixel.reversed", VAL["kt.pix_ters"])
 put("TXT.kt.position_only_rev_minus_BN.val", VAL["kt.val.KtN"]); put("TXT.kt.oracle_share_rev.val", VAL["kt.pay_ters"])
-rows_s3 += [["γ (position) [pp/position]", f"{f2(GB['gamma'])} [{f2(ci['gamma'][0])}, {f2(ci['gamma'][1])}]", "", "--", "--"],
+rows_s3 += [["γ (position)", f"{f2(GB['gamma'])} [{f2(ci['gamma'][0])}, {f2(ci['gamma'][1])}]", "", "--", "--"],
             ["β (corruption type)", f"{f2(GB['beta'])} [{f2(ci['beta'][0])}, {f2(ci['beta'][1])}]", "", "--", "--"],
             ["α [pp]; R²", f"{f2(GB['alpha'])}; {f2(GB['R2'])}", "", "--", "--"],
             ["Kendall W", f2(KT01["iv"]["kendall_W_resmi"]), f2(KT01["iv"]["kendall_W_ters"]), "--", "--"],
@@ -329,7 +355,8 @@ rows_s3 += [["γ (position) [pp/position]", f"{f2(GB['gamma'])} [{f2(ci['gamma']
 TABLES["tableS3_kt01"] = md_table(
     "Table S3 (supp, tab:kt01) -- official vs reversed corruption order, seeds 1-3", ["Measure", "Val official",
                                                                                        "Val reversed", "Test official", "Test reversed"],
-    rows_s3, ["γ/β/α: regression of Eq. (S1) on 30 points; CI: 2,000 bootstrap replicates over corruptions (percentile)."])
+    rows_s3, ["γ [pp/position], β, α: regression of Eq. (S1) on 30 points; CI: 2,000 bootstrap replicates over corruptions "
+             "(percentile)."])
 
 # ============================================================================ Table S4 (supp): failed signals
 B0 = AUC["B0.havuz"]
@@ -345,14 +372,23 @@ put("S4.rho_Bson_S1.batch", SP8["tartisma_rho_Bson_S1"]["batch_2250"])
 put("S4.rho_Bson_S1.corruption_means", SP8["tartisma_rho_Bson_S1"]["bozulma_ortalamasi_15"])
 TABLES["tableS4_failed_signals"] = md_table(
     "Table S4 (supp, tab:basarisiz) -- failed and unrun hypothesis cards (val, seeds 1-3)",
-    ["Card", "Measured", "Gate (pre-registered)"],
-    [["H01", f"AUROC S1 {f2(NUM['S4.auroc.S1'])} (reversed order {f2(NUM['S4.auroc.S1.reversed'])}), S5 {f2(NUM['S4.auroc.S5'])}", "≥ 0.75"],
-     ["H03-A", f"AUROC B0 {f2(B0['AUROC'])} [{f2(B0['GA95_15_bozulma_kume'][0])}, {f2(B0['GA95_15_bozulma_kume'][1])}] "
-               f"(45-cluster CI [{f2(B0['GA95_45_kume'][0])}, {f2(B0['GA95_45_kume'][1])}]); Bdeep k3-14 {f2(NUM['S4.auroc.Bdeep.k3_14'])}", "≥ 0.65"],
-     ["H03-B", f"boundary detection {bd['TP']}/{bd['N_sinir']}; between groups {bd['TP_arasi']}/{bd['N_arasi']}; FP {bd['FP']}", "21/42, 7/9"],
-     ["H02, H04, H03c, H04b", "not run (gate / scope; see preregistration/README.md)", "--"]],
-    [f"Spearman rho(Bson, S1) = {f2(NUM['S4.rho_Bson_S1.batch'])} (batch level), "
-     f"{f2(NUM['S4.rho_Bson_S1.corruption_means'])} (15 corruption means). Boundary counts from sonuclar/H03-ozet.json."])
+    ["Card", "Measured (pre-registered gate)"],
+    [["H01", f"AUROC S1 {f2(NUM['S4.auroc.S1'])} (reversed order {f2(NUM['S4.auroc.S1.reversed'])}), "
+             f"S5 {f2(NUM['S4.auroc.S5'])} (gate ≥0.75)"],
+     ["H02", "not run (S5 gate)"],
+     ["H03-A", f"AUROC B0 {f2(B0['AUROC'])} [{f2(B0['GA95_15_bozulma_kume'][0])}, {f2(B0['GA95_15_bozulma_kume'][1])}]; "
+               f"Bdeep k3–14 {f2(NUM['S4.auroc.Bdeep.k3_14'])} (gate ≥0.65)"],
+     ["H03-B", f"boundary detection {bd['TP']}/{bd['N_sinir']}; between groups {bd['TP_arasi']}/{bd['N_arasi']} "
+               f"(gate 21/42, 7/9); FP {bd['FP']}"],
+     ["H04", "not run (H03-B gate)"],
+     ["H03c", "not run (requires source data)"],
+     ["H04b", "not run (H03c prerequisite)"]],
+    ["Gates are pre-registered (card text; see preregistration/README.md); the type, decision and lesson columns of the "
+     "paper are descriptive.",
+     f"B0 CI over the 45 corruption-seed sets: [{f2(B0['GA95_45_kume'][0])}, {f2(B0['GA95_45_kume'][1])}].",
+     # 0.925 is an exact tie (see README, note on rounding); the supplement's text prints it half-up as 0.93
+     f"Spearman rho(Bson, S1) = {_half_up(NUM['S4.rho_Bson_S1.batch'], 2)} (batch level), "
+     f"{_half_up(NUM['S4.rho_Bson_S1.corruption_means'], 2)} (15 corruption means). Boundary counts from sonuclar/H03-ozet.json."])
 
 # ============================================================================ Table S2 (supp): replication (full 10,000 images)
 def rep_err(run_dir):
@@ -418,6 +454,8 @@ for st in ["K1-K3 smoke", "K3 replication", "Round 1", "Round 2", "D01 + A01"]:
     put(f"S1.{st}.runs", e["valid"]); put(f"S1.{st}.full", e["full"]); put(f"S1.{st}.gpu_h", e["sec"] / 3600)
     put(f"S1.{st}.invalid", e["invalid"])
     rows_s1.append([st, f"{e['valid']} ({e['full']})", f"{e['sec'] / 3600:.2f}", e["invalid"]])
+# K5 (single test unlock) was an offline analysis of the recorded predictions: no stamped runs, no GPU time
+rows_s1.append(["K5 test", "--", "--", 0])
 tot = {k: sum(LOG[s][k] for s in LOG) for k in ("valid", "full", "sec", "invalid")}
 put("S1.total.runs", tot["valid"]); put("S1.total.full", tot["full"]); put("S1.total.gpu_h", tot["sec"] / 3600)
 put("S1.total.invalid", tot["invalid"])
@@ -458,27 +496,38 @@ put("S6.KT01.position_only_rev_dn", VAL["kt.val.KtN"]); put("S6.KT01.oracle_rev_
 put("S6.KT01.H05_rev_delta", VAL["kt.val.HtN"]); put("S6.KT01.H05_rev_neg", VAL["kt.val.HtN.kneg"])
 within = np.minimum(err("N", "val", S7), err("T", "val", S7)).mean(1)
 put("S6.D01.min_H05_minus_within_seed_oracle", float((err("H05", "val", S7).mean(1) - within).min()))
+# rule texts: the pre-registered expectations/rules as worded in the supplement (constants, fixed before the runs)
 rows_s6 = [
-    ["H05", "Expected effect Δ(H05 − BN-norm, s1-3) ∈ [−1.00, 0.30]", f2(dH.mean())],
+    ["H05", "Expected effect: Δ (H05 − BN-norm, seeds 1–3) ∈ [−1.00, 0.30]", f2(dH.mean())],
     ["H05", "KEEP: mean Δ ≤ −0.30, 3/3 seeds Δ<0, mean K ≤ 0.10", f"{f2(dH.mean())}; {int((dH < 0).sum())}/3; K = {f2(Ks.mean())}"],
-    ["H05", "'Implausibly good' threshold Δ < −1.27", f"seeds 1-7: {f2(T4['val']['H05-BN']['delta'])}; seeds 4-7: {f2(T4['val']['H05-BN(s4-7)']['delta'])}"],
+    ["H05", "'Implausibly good' threshold: Δ < −1.27 ⇒ REVIEW",
+     f"seeds 1–7: {f2(T4['val']['H05-BN']['delta'])}; seeds 4–7: {f2(T4['val']['H05-BN(s4-7)']['delta'])}"],
     ["H05", "'Position-dissociated gain' label: 3/3 seeds K_s ≤ −0.10", " / ".join(f2(v) for v in Ks)],
-    ["H05", "Expectation: H05 worse than position-only (s1-3)", f"{f2(dK.mean())} ({int((dK < 0).sum())}/3 Δ<0)"],
-    ["KT01", "Tent-continual reversed val ∈ [19.80, 21.80]", f2(VAL["kt.val.Tters.ort"])],
-    ["KT01", "Integrity: jpeg agreement with Tent-reset ≥ 0.999", " / ".join(f"{v:.4f}" for v in agree)],
-    ["KT01", "γ ∈ [0.10, 0.40]; β ∈ [0.50, 1.50]", f"{f2(GB['gamma'])}; {f2(GB['beta'])}"],
-    ["KT01", "TC < BN-norm reversed: 4-7 corruptions", int(VAL["kt.tcwin_ters"])],
-    ["KT01", "AUROC (S1) reversed ∈ [0.50, 0.90]", f2(KT01["ii"]["havuz"])],
-    ["KT01", "Position-only reversed Δ_n ∈ [−0.50, 0.00]", f2(VAL["kt.val.KtN"])],
-    ["KT01", "Corruption-level oracle reversed Δ_n ∈ [−1.20, −0.30]", f2(KT01["iii"]["oracle_ters_dn"])],
-    ["KT01", "Position-independent share (reversed) ∈ [0.00, 0.90]", f2(VAL["kt.pay_ters"])],
-    ["KT01", "H1a: rho(seed std, reversed position) ≥ 0.40", f2(GB["rho_seedstd_kters"])],
-    ["KT01", "Kendall W (reversed) ≥ 0.60", f2(KT01["iv"]["kendall_W_ters"])],
-    ["KT01", "Additional H05 condition: mean Δ > 0 reversed ⇒ REVIEW", f"{f2(VAL['kt.val.HtN'])} ({int(VAL['kt.val.HtN.kneg'])}/3 Δ<0)"],
-    ["D01", "VALIDATED: seeds 4-7 mean Δ ≤ −0.30 and 4/4", f"{f2(T4['val']['H05-BN(s4-7)']['delta'])} ({T4['val']['H05-BN(s4-7)']['k_neg']}/4)"],
-    ["D01", "Red flag: H05 < corruption-level oracle − 0.30", f"smallest difference {f2(NUM['S6.D01.min_H05_minus_within_seed_oracle'])}"],
-    ["A01a", "mean(A01a − H05) ≥ 0.30 and ≥ 6/7 positive", f"{f2(T4['val']['A01a-H05']['delta'])} ({T4['val']['A01a-H05']['k_pos']}/7)"],
-    ["A01b", "reported only", f"{f2(T4['val']['A01b-H05']['delta'])} ({T4['val']['A01b-H05']['k_neg']}/7 Δ<0, {T4['val']['A01b-H05']['n_esit_sifir']} tied)"],
+    ["H05", "Expectation: H05 worse than the position-only control (seeds 1–3)", f"{f2(dK.mean())} ({int((dK < 0).sum())}/3 Δ<0)"],
+    ["H05", "Ablation (c): two-model online smoke test (time, memory)", "not run"],
+    ["KT01", "Tent-continual, reversed stream, val [%] ∈ [19.80, 21.80]", f2(VAL["kt.val.Tters.ort"])],
+    ["KT01", "Integrity: prediction agreement with Tent-reset on the first corruption of the reversed stream "
+             "(jpeg compression) ≥0.999", " / ".join(f"{v:.4f}" for v in agree)],
+    ["KT01", "γ (position) ∈ [0.10, 0.40]", f2(GB["gamma"])],
+    ["KT01", "β (corruption type) ∈ [0.50, 1.50]", f2(GB["beta"])],
+    ["KT01", "Tent-continual < BN-norm in the reversed stream: 4–7 corruptions", int(VAL["kt.tcwin_ters"])],
+    ["KT01", "AUROC (S1), reversed stream ∈ [0.50, 0.90]", f2(KT01["ii"]["havuz"])],
+    ["KT01", "Position-only, reversed, Δ_n ∈ [−0.50, 0.00]", f2(VAL["kt.val.KtN"])],
+    ["KT01", "Corruption-level oracle, reversed, Δ_n ∈ [−1.20, −0.30]", f2(KT01["iii"]["oracle_ters_dn"])],
+    ["KT01", "Position-independent share (reversed) ∈ [0.00, 0.90]; if ≥0.30, the share in the official order is "
+             "order-specific", f2(VAL["kt.pay_ters"])],
+    ["KT01", "H1a: ρ(seed std, reversed position) ≥0.40 and both std conditions", f2(GB["rho_seedstd_kters"])],
+    ["KT01", "Kendall W (reversed) ≥0.60", f2(KT01["iv"]["kendall_W_ters"])],
+    ["KT01", "Additional H05 condition: mean Δ>0 in the reversed stream ⇒ REVIEW",
+     f"{f2(VAL['kt.val.HtN'])} ({int(VAL['kt.val.HtN.kneg'])}/3 Δ<0)"],
+    ["D01", "VALIDATED: seeds 4–7 mean Δ ≤ −0.30 and 4/4 seeds Δ<0",
+     f"{f2(T4['val']['H05-BN(s4-7)']['delta'])} ({T4['val']['H05-BN(s4-7)']['k_neg']}/4)"],
+    ["D01", "Red flag: in any seed, H05 < corruption-level oracle − 0.30 (seed-matched, val)",
+     f"smallest difference {f2(NUM['S6.D01.min_H05_minus_within_seed_oracle'])}"],
+    ["A01a", "mean (A01a − H05) ≥0.30 and ≥6/7 seeds positive",
+     f"{f2(T4['val']['A01a-H05']['delta'])} ({T4['val']['A01a-H05']['k_pos']}/7)"],
+    ["A01b", "maxp selector is only reported; the main method is unchanged",
+     f"{f2(T4['val']['A01b-H05']['delta'])} ({T4['val']['A01b-H05']['k_neg']}/7 Δ<0, {T4['val']['A01b-H05']['n_esit_sifir']} tied)"],
 ]
 put("S6.A01a.pos_seeds", T4["val"]["A01a-H05"]["k_pos"])
 TABLES["tableS6_preregistered"] = md_table(
