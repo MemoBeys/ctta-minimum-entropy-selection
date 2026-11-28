@@ -358,7 +358,7 @@ TABLES["tableS3_kt01"] = md_table(
     rows_s3, ["γ [pp/position], β, α: regression of Eq. (S1) on 30 points; CI: 2,000 bootstrap replicates over corruptions "
              "(percentile)."])
 
-# ============================================================================ Table S4 (supp): failed signals
+# ============================================================================ Table S4 (supp): candidate label-free signals
 B0 = AUC["B0.havuz"]
 for k_, v in [("S1", AUC["S1.havuz"]["AUROC"]), ("S5", AUC["S5.havuz"]["AUROC"]), ("B0", B0["AUROC"]),
               ("B0.ci15.lo", B0["GA95_15_bozulma_kume"][0]), ("B0.ci15.hi", B0["GA95_15_bozulma_kume"][1]),

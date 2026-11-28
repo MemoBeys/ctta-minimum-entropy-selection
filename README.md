@@ -207,7 +207,7 @@ the listed numbers and all other numbers of the row (see `expected_numbers.json`
 | Fig. S3 (supp) | H05 Tent-selection rate per corruption | `outputs/figure_data/f4_secim_orani.dat` | gaussian 73.9 %, brightness 91.5 %, snow–pixelate 87.6–91.5 % |
 | Fig. S4 (supp) | KT01: Tent-continual − BN-norm by position, both orders | `outputs/figure_data/f3_kt01_konum.dat`, `f3_kt01_bag.dat` | gaussian −2.52 (k = 0) / +1.45 (k = 14 reversed); pixelate +1.92 / −3.35; γ = 0.37 [0.25, 0.49], β = 1.83 [1.37, 2.27] |
 | Table S3 (supp) | KT01 official vs reversed | `outputs/tables/tableS3_kt01.md` | H05 − BN-norm val −1.04 / −1.25, test −1.34 / −1.40 (3/3); H05 − position-only −0.03 / −0.67 (val); α 0.93, R² 0.80; Kendall W 0.82 / 0.30; Tent-continual < BN-norm 5/15 / 6/15 |
-| Table S4 (supp) | Failed signals | `outputs/tables/tableS4_failed_signals.md` | AUROC S1 0.94 (reversed 0.83), S5 0.57, B0 0.28 [0.08, 0.55], Bdeep 0.57; boundaries 12/42, between groups 5/9, FP 0 |
+| Table S4 (supp) | Candidate label-free signals | `outputs/tables/tableS4_failed_signals.md` | AUROC S1 0.94 (reversed 0.83), S5 0.57, B0 0.28 [0.08, 0.55], Bdeep 0.57; boundaries 12/42, between groups 5/9, FP 0 |
 | Table S5 (supp) | Full statistics, both splits | `outputs/tables/table2_main_and_S5.md` | val H05 − BN-norm −1.32 [−1.89, −0.74], p_t 0.0013, p_W 0.016, p_Holm 0.0040; A01b val 6/7 (1 tie), p_W 0.031; both splits as one family: 0.059; Shapiro p = 0.018 |
 | Table S6 (supp) | Pre-registered expectations, measured | `outputs/tables/tableS6_preregistered.md` | H05 −1.04, K −0.18, K_s −0.71 / −0.35 / 0.51; KT01 integrity 0.9982 / 0.9989 / 0.9995 (threshold ≥ 0.999), twice-run block 0.9985; D01 −1.53 (4/4), smallest H05 − oracle −0.18; A01a 1.15 (7/7) |
 | Table S7 (supp) | Complementary analyses (test) | `outputs/tables/tableS7_complementary.md` | McNemar largest p 4.1e-16 / 4.1e-30 / 5.9e-6; OR_MH 1.45 / 1.76 / 1.12 / 1.13; k/15 12 / 12 / 9 / 6; CI s×c H05 − position-only [−1.29, 0.30] |
@@ -358,4 +358,4 @@ Please cite the paper (BibTeX above) and, when using the recorded outputs, the Z
 
 ## Contact
 
-Corresponding author: Mehmet YIGIT, Ostim Technical University (`<CONTACT_EMAIL>`).
+For questions, please open an issue on the GitHub repository.
