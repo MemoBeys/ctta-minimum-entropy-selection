@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and the archive of recorded outputs."
+title: "Code for: Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent"
+authors:
+  - family-names: "YIGIT"
+    given-names: "Mehmet"
+    affiliation: "Ostim Technical University"
+    orcid: "https://orcid.org/0009-0007-1138-6171"
+  - family-names: "ASIL"
+    given-names: "Ufuk"
+    affiliation: "Ostim Technical University"
+    orcid: "https://orcid.org/0000-0001-6769-2097"
+license: MIT
+repository-code: "<GITHUB_URL>"
+preferred-citation:
+  type: article
+  title: "Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent"
+  authors:
+    - family-names: "YIGIT"
+      given-names: "Mehmet"
+    - family-names: "ASIL"
+      given-names: "Ufuk"
+  journal: "Signal, Image and Video Processing"
+  year: 2026
+  notes: "Under review"

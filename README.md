@@ -2,7 +2,7 @@
 
 Code, configurations, pre-registration records and reproduction scripts for
 
-> Mehmet YİĞİT and Ufuk ASIL. **Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
+> Mehmet YIGIT and Ufuk ASIL. **Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
 > Adaptation: BN-norm and Continual Tent.** *Signal, Image and Video Processing*, under review, 2026.
 > DOI: `<PAPER_DOI>`
 
@@ -12,7 +12,7 @@ Recorded run outputs (predictions of every run): Zenodo, DOI `<ZENODO_DOI>`. Rep
 @article{yigit2026minentropy,
   title   = {Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation:
              {BN}-norm and Continual {Tent}},
-  author  = {Yi{\u{g}}it, Mehmet and Asil, Ufuk},
+  author  = {YIGIT, Mehmet and ASIL, Ufuk},
   journal = {Signal, Image and Video Processing},
   year    = {2026},
   note    = {Under review},
@@ -348,4 +348,4 @@ Please cite the paper (BibTeX above) and, when using the recorded outputs, the Z
 
 ## Contact
 
-Corresponding author: Mehmet YİĞİT, Ostim Technical University (`<CONTACT_EMAIL>`).
+Corresponding author: Mehmet YIGIT, Ostim Technical University (`<CONTACT_EMAIL>`).

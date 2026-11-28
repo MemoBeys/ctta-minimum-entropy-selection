@@ -2,7 +2,7 @@
 
 Recorded outputs of every GPU run behind the paper
 
-> Mehmet YİĞİT and Ufuk ASIL, *Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
+> Mehmet YIGIT and Ufuk ASIL, *Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
 > Adaptation: BN-norm and Continual Tent*. Under review at Signal, Image and Video Processing. DOI: `<PAPER_DOI>`.
 
 - Code, documentation and reproduction instructions: `<GITHUB_URL>`
