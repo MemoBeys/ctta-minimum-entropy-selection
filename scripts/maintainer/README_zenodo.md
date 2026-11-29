@@ -5,7 +5,7 @@ Recorded outputs of every GPU run behind the paper
 > Mehmet YIGIT and Ufuk ASIL, *Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
 > Adaptation: BN-norm and Continual Tent*. Under review at Signal, Image and Video Processing. DOI: `<PAPER_DOI>`.
 
-- Code, documentation and reproduction instructions: `<GITHUB_URL>`
+- Code, documentation and reproduction instructions: `https://github.com/MemoBeys/ctta-minimum-entropy-selection`
 - This archive: `<ZENODO_DOI>`
 
 All tables and figure data of the paper can be regenerated from this archive on a CPU in a few minutes. The only
@@ -63,7 +63,7 @@ Files not archived: process files (`.heartbeat`, `.pid`), internal working notes
 ```bash
 sha256sum -c MANIFEST.sha256        # every line must report OK
 ```
-then follow "Quick reproduction" in the code repository README (`<GITHUB_URL>`).
+then follow "Quick reproduction" in the code repository README (`https://github.com/MemoBeys/ctta-minimum-entropy-selection`).
 
 ## License
 

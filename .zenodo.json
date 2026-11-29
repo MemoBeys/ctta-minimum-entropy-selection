@@ -15,10 +15,10 @@
    "orcid": "0000-0001-6769-2097"
   }
  ],
- "description": "Per-sample predictions and run outputs of every run of the study (CIFAR-10-C main protocol and CIFAR-100-C pilot). Code: <GITHUB_URL>.",
+ "description": "Per-sample predictions and run outputs of every run of the study (CIFAR-10-C main protocol and CIFAR-100-C pilot). Code: https://github.com/MemoBeys/ctta-minimum-entropy-selection.",
  "related_identifiers": [
   {
-   "identifier": "<GITHUB_URL>",
+   "identifier": "https://github.com/MemoBeys/ctta-minimum-entropy-selection",
    "relation": "isSupplementedBy"
   }
  ],

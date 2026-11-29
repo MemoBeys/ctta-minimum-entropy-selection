@@ -11,7 +11,7 @@ authors:
     affiliation: "Ostim Technical University"
     orcid: "https://orcid.org/0000-0001-6769-2097"
 license: MIT
-repository-code: "<GITHUB_URL>"
+repository-code: "https://github.com/MemoBeys/ctta-minimum-entropy-selection"
 preferred-citation:
   type: article
   title: "Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent"
