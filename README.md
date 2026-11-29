@@ -4,9 +4,8 @@ Code, configurations, pre-registration records and reproduction scripts for
 
 > Mehmet YIGIT and Ufuk ASIL. **Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
 > Adaptation: BN-norm and Continual Tent.** *Signal, Image and Video Processing*, under review, 2026.
-> DOI: `<PAPER_DOI>`
 
-Recorded run outputs (predictions of every run): Zenodo, DOI `<ZENODO_DOI>`.
+Recorded run outputs (predictions of every run): Zenodo, https://doi.org/10.5281/zenodo.24655128.
 Repository: https://github.com/MemoBeys/ctta-minimum-entropy-selection
 
 <p align="center">
@@ -285,7 +284,7 @@ python scripts/download_cifar100c.py                   # full data (2.9 GB), nee
 
 Regenerates every table, every figure-data file and every reported statistic of the paper and supplement from the
 recorded per-sample predictions, and checks them against the numbers printed in the paper. Download
-`ctta-h05-recorded-outputs-v1.tar.gz` (40 MiB) from Zenodo (`<ZENODO_DOI>`), then, from the repository root, with the
+`ctta-h05-recorded-outputs-v1.tar.gz` (40 MiB) from Zenodo (https://doi.org/10.5281/zenodo.24655128), then, from the repository root, with the
 virtual environment above activated:
 
 ```bash
@@ -523,12 +522,11 @@ under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
   author  = {YIGIT, Mehmet and ASIL, Ufuk},
   journal = {Signal, Image and Video Processing},
   year    = {2026},
-  note    = {Under review},
-  doi     = {<PAPER_DOI>}
+  note    = {Under review}
 }
 ```
 
-When using the recorded outputs, please also cite the Zenodo record (`<ZENODO_DOI>`). See also `CITATION.cff`.
+When using the recorded outputs, please also cite the Zenodo record (https://doi.org/10.5281/zenodo.24655128). See also `CITATION.cff`.
 
 ## Contact
 

@@ -3,7 +3,7 @@
 """fetch_recorded_outputs.py -- download (or take a local copy of) the Zenodo archive of recorded run outputs,
 extract it safely and verify every file against its MANIFEST.sha256.
 
-Archive: ctta-h05-recorded-outputs-v1.tar.gz, Zenodo DOI <ZENODO_DOI> (placeholder until the record is published).
+Archive: ctta-h05-recorded-outputs-v1.tar.gz, Zenodo DOI 10.5281/zenodo.24655128 (downloaded by default).
 After extraction <dest> contains runs/, sonuclar/, recorded_analysis/, README_zenodo.md, SANITIZATION.json and
 MANIFEST.sha256 (the archive's top-level folder is stripped).
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 NAME = "ctta-h05-recorded-outputs-v1"
-ZENODO_URL = "<ZENODO_FILE_URL>"   # to be filled in when the Zenodo record (<ZENODO_DOI>) is published
+ZENODO_URL = "https://zenodo.org/records/24655128/files/ctta-h05-recorded-outputs-v1.tar.gz?download=1"   # Zenodo record 10.5281/zenodo.24655128
 
 
 def sha256(p):
