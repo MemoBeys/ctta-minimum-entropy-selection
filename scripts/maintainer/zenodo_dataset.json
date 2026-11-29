@@ -1,0 +1,33 @@
+{
+ "title": "Recorded run outputs for: Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent",
+ "upload_type": "dataset",
+ "license": "cc-by-4.0",
+ "access_right": "open",
+ "creators": [
+  {
+   "name": "YIGIT, Mehmet",
+   "affiliation": "Ostim Technical University",
+   "orcid": "0009-0007-1138-6171"
+  },
+  {
+   "name": "ASIL, Ufuk",
+   "affiliation": "Ostim Technical University",
+   "orcid": "0000-0001-6769-2097"
+  }
+ ],
+ "description": "Per-sample predictions and run outputs of every run of the study (CIFAR-10-C main protocol and CIFAR-100-C pilot). Code: https://github.com/MemoBeys/ctta-minimum-entropy-selection.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/MemoBeys/ctta-minimum-entropy-selection",
+   "relation": "isSupplementedBy"
+  }
+ ],
+ "keywords": [
+  "continual test-time adaptation",
+  "entropy",
+  "dynamic classifier selection",
+  "CIFAR-10-C",
+  "CIFAR-100-C",
+  "pre-registration"
+ ]
+}

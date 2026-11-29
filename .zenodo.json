@@ -1,7 +1,7 @@
 {
- "title": "Recorded run outputs for: Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent",
- "upload_type": "dataset",
- "license": "cc-by-4.0",
+ "title": "ctta-minimum-entropy-selection: code for 'Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent'",
+ "upload_type": "software",
+ "license": "mit",
  "access_right": "open",
  "creators": [
   {
@@ -15,19 +15,16 @@
    "orcid": "0000-0001-6769-2097"
   }
  ],
- "description": "Per-sample predictions and run outputs of every run of the study (CIFAR-10-C main protocol and CIFAR-100-C pilot). Code: https://github.com/MemoBeys/ctta-minimum-entropy-selection.",
- "related_identifiers": [
-  {
-   "identifier": "https://github.com/MemoBeys/ctta-minimum-entropy-selection",
-   "relation": "isSupplementedBy"
-  }
- ],
+ "description": "Code, configurations, pre-registration records and reproduction scripts for the paper 'Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent' (M. YIGIT and U. ASIL). The study applies the sample-level minimum-entropy rule known from dynamic classifier selection to two test-time adaptation strategies that share one model (BN-norm and continual Tent) on continual CIFAR-10-C, under a pre-registered protocol, with a CIFAR-100-C pilot. The repository regenerates every table, figure-data file and reported statistic from the recorded predictions (archived separately on Zenodo) without a GPU, and contains the scripts for the full GPU reproduction. The official Tent code and the datasets are not included.",
  "keywords": [
   "continual test-time adaptation",
+  "test-time adaptation",
   "entropy",
   "dynamic classifier selection",
+  "distribution shift",
   "CIFAR-10-C",
   "CIFAR-100-C",
-  "pre-registration"
+  "pre-registration",
+  "reproducibility"
  ]
 }
