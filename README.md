@@ -1,10 +1,13 @@
 # Gains and Limits of Minimum-Entropy Selection — continual test-time adaptation with BN-norm and Tent
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655858.svg)](https://doi.org/10.5281/zenodo.24655858)
+
 Code, configurations, pre-registration records and reproduction scripts for
 
 > Mehmet YIGIT and Ufuk ASIL. **Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
 > Adaptation: BN-norm and Continual Tent.** *Signal, Image and Video Processing*, under review, 2026.
 
+Code archive (Zenodo, all versions): https://doi.org/10.5281/zenodo.24655858 (v1.0.0: https://doi.org/10.5281/zenodo.24655859).
 Recorded run outputs (predictions of every run): Zenodo, https://doi.org/10.5281/zenodo.24655128.
 Repository: https://github.com/MemoBeys/ctta-minimum-entropy-selection
 
@@ -526,7 +529,9 @@ under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
 }
 ```
 
-When using the recorded outputs, please also cite the Zenodo record (https://doi.org/10.5281/zenodo.24655128). See also `CITATION.cff`.
+To cite the code itself, use its Zenodo record: https://doi.org/10.5281/zenodo.24655858 (all versions) or
+https://doi.org/10.5281/zenodo.24655859 (v1.0.0, the version used in the paper). When using the recorded outputs,
+please also cite their Zenodo record (https://doi.org/10.5281/zenodo.24655128). See also `CITATION.cff`.
 
 ## Contact
 

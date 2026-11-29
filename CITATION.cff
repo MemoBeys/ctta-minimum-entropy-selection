@@ -10,8 +10,21 @@ authors:
     given-names: "Ufuk"
     affiliation: "Ostim Technical University"
     orcid: "https://orcid.org/0000-0001-6769-2097"
+version: "1.0.0"
+date-released: "2026-11-29"
+doi: "10.5281/zenodo.24655858"
 license: MIT
 repository-code: "https://github.com/MemoBeys/ctta-minimum-entropy-selection"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24655858"
+    description: "Code archive on Zenodo (concept DOI, all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24655859"
+    description: "Code archive on Zenodo, version 1.0.0 (the version used in the paper)"
+  - type: doi
+    value: "10.5281/zenodo.24655128"
+    description: "Recorded run outputs (dataset) on Zenodo"
 preferred-citation:
   type: article
   title: "Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation: BN-norm and Continual Tent"
