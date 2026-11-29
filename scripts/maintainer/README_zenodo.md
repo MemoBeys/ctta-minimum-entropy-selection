@@ -3,10 +3,10 @@
 Recorded outputs of every GPU run behind the paper
 
 > Mehmet YIGIT and Ufuk ASIL, *Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time
-> Adaptation: BN-norm and Continual Tent*. Under review at Signal, Image and Video Processing. DOI: `<PAPER_DOI>`.
+> Adaptation: BN-norm and Continual Tent*. Under review at Signal, Image and Video Processing.
 
 - Code, documentation and reproduction instructions: `https://github.com/MemoBeys/ctta-minimum-entropy-selection`
-- This archive: `<ZENODO_DOI>`
+- This archive: https://doi.org/10.5281/zenodo.24655128
 
 All tables and figure data of the paper can be regenerated from this archive on a CPU in a few minutes. The only
 other inputs are the CIFAR-10-C label file and, for the CIFAR-100-C pilot (record P01; Supplementary Section S13,
