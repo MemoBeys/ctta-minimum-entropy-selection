@@ -1,4 +1,4 @@
-# Sample-level minimum-entropy selection in continual test-time adaptation (BN-norm and continual Tent)
+# Gains and Limits of Minimum-Entropy Selection — continual test-time adaptation with BN-norm and Tent
 
 Code, configurations, pre-registration records and reproduction scripts for
 
@@ -6,38 +6,198 @@ Code, configurations, pre-registration records and reproduction scripts for
 > Adaptation: BN-norm and Continual Tent.** *Signal, Image and Video Processing*, under review, 2026.
 > DOI: `<PAPER_DOI>`
 
-Recorded run outputs (predictions of every run): Zenodo, DOI `<ZENODO_DOI>`. Repository: `<GITHUB_URL>`.
+Recorded run outputs (predictions of every run): Zenodo, DOI `<ZENODO_DOI>`.
+Repository: https://github.com/MemoBeys/ctta-minimum-entropy-selection
 
-```bibtex
-@article{yigit2026minentropy,
-  title   = {Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation:
-             {BN}-norm and Continual {Tent}},
-  author  = {YIGIT, Mehmet and ASIL, Ufuk},
-  journal = {Signal, Image and Video Processing},
-  year    = {2026},
-  note    = {Under review},
-  doi     = {<PAPER_DOI>}
-}
-```
+<p align="center">
+  <img src="docs/figures/fig1_overview.png" width="100%"
+       alt="Top: one CIFAR-10-C test image per corruption group and category along the continual stream, with the predictions and entropies of BN-norm and Tent-continual and the one H05 reports. Bottom: seven-seed test error of Source, BN-norm, Tent-continual and H05, with Tent-reset and the sample-level oracle as gray dashed informed references.">
+</p>
+
+**Figure 1.** Continual CIFAR-10-C stream and main result. <i>Top:</i> one test image per corruption group and category (i)–(iii), with its corruption, true label, and the prediction and entropy of BN-norm (○) and Tent-continual (△), the one H05 reports marked ✓ (correct) or ✗ (wrong); <i>bottom:</i> seven-seed test error per method with informed references (gray dashed). Example images: CIFAR-10-C (Hendrycks & Dietterich, CC BY 4.0), drawn under the sampling rule
+written before drawing (see "Quick reproduction").
+
 
 ## Summary
 
-The study measures what a known rule from dynamic classifier selection achieves when it is applied, per test sample,
-to the outputs of two off-the-shelf test-time adaptation strategies that share one model: BN-norm (test-batch
-batch-normalization statistics) and continual Tent. The rule (record H05) reports Tent-continual's prediction when
-its entropy is strictly lower than BN-norm's and BN-norm's prediction otherwise; it uses no labels, source data,
-corruption identity or stream position, and it does not feed back into adaptation. On continual CIFAR-10-C
-(severity 5, RobustBench WRN-28-10, official Tent code) the rule was fixed after exploration seeds 1–3, validated on
-fresh seeds 4–7 and evaluated on a test split opened once. Seven-seed test error is 18.86 %, 1.53 and 0.85
-percentage points below BN-norm and Tent-continual; rate-matched random selection is 1.02 pp worse than the rule,
-the boundary-aware Tent-reset (18.52 %) remains numerically ahead, part of the gain cannot be separated from the
-beginning of the stream, and the selector is worse calibrated than BN-norm. A reversed-order stream decomposes
-Tent-continual's loss into position and corruption-type components; three label-free signals and a boundary
-detector failed their pre-registered thresholds. A pilot registered after the main protocol (record P01; continual
-CIFAR-100-C, severity 5, RobustBench AugMix ResNeXt-29, seeds 1–3) found the limit of the rule: Tent-continual
-collapses there (test error 62.92 % versus 35.57 % for BN-norm), and the rule (56.99 %) is 5.93 pp better than
-Tent-continual but 21.41 pp worse than BN-norm in all three seeds (pre-registered reading: "partial"). Section
-"Known limitations" below lists the scope of these results.
+No test-time adaptation (TTA) strategy is best on every distribution shift. This study measures what a known rule from
+dynamic classifier selection achieves when it is applied, per test sample, to two off-the-shelf strategies that share one
+model:
+
+- **BN-norm:** batch normalization with test-batch statistics;
+- **Tent-continual:** Tent adapting continually, without resets.
+
+The rule (record **H05**) reports Tent-continual's prediction when its entropy is strictly lower than BN-norm's, and
+BN-norm's prediction otherwise. It uses no labels, source data, corruption identity or stream position, and it does not
+feed back into adaptation. On continual CIFAR-10-C (severity 5, RobustBench WRN-28-10, official Tent code) the rule was
+fixed after exploration seeds 1–3, validated on fresh seeds 4–7 and evaluated on a test split opened once. The rule itself
+is known; the study measures its gains and limits under a pre-registered protocol.
+
+## Main results
+
+- **Lower error than both strategies it combines.** Seven-seed test error is 18.86%, 1.53 pp below BN-norm and 0.85 pp
+  below Tent-continual, in 7/7 seeds (95% CI [−1.96, −1.10] and [−1.11, −0.59]); on the fresh seeds 4–7 alone, 1.68 pp
+  below BN-norm (Tables 1–2).
+- **The entropy ranking matters, not the selection rate.** Rate-matched random selection (A01a) is 1.02 pp worse than H05
+  on test and better in no seed; selecting by max-probability (A01b) is 0.07 pp better than H05, consistent but small.
+- **Limit: Tent-reset stays ahead.** Tent-reset, which knows the corruption boundaries, reaches 18.52%: 0.55 pp better
+  than H05 on val and 0.33 pp better on test (inconclusive, nominal p<sub>t</sub> = 0.10; ahead in six of seven seeds).
+  H05 is also worse calibrated than BN-norm (val, seeds 1–3: ECE 17.95 vs 13.87).
+- **Limit: part of the gain comes from the start of the stream.** On test, positions k = 0–2 contribute −0.91 pp and
+  k = 3–14 contribute −0.62 pp; against the position-only control the test difference is −0.44 pp
+  (p<sub>Holm</sub> = 0.029 within the split, 0.059 with both splits as one family), so the gain in the official order
+  cannot be separated from the beginning of the stream. In the reversed order (n = 3, exploratory) H05 is still 1.40 pp
+  better than BN-norm on test.
+- **Limit: CIFAR-100-C pilot** (record P01, registered after the main protocol; AugMix ResNeXt-29, seeds 1–3).
+  Tent-continual collapses there (62.92% vs 35.57% for BN-norm); H05 (56.99%) is 5.93 pp better than Tent-continual but
+  21.41 pp worse than BN-norm in all three seeds (Table S8). The gain does not carry over when one member collapses.
+- **Label-free signals:** the three candidate signals tested before H05 (uniformity of the prediction marginal, BN-input
+  shift from the source statistics, corruption-boundary detection) did not pass their pre-registered thresholds; a
+  fourth, the mean entropy of the BN-norm output, passed but would need a labeled threshold to act as a selector
+  (Table S4).
+
+**Table 1.** Mean error [%] in the continual stream, seed mean ± std (n=7). <b>Bold</b>: better than BN-norm (p<sub>Holm</sub>&lt;0.05, Table 2); <sup>†</sup>non-pre-registered, not colored.
+
+| Method | Val [%] | Test [%] |
+|:---|:---:|:---:|
+| Source (no adaptation)<sup>a</sup> | 44.31±0.00<sup>†</sup> | 43.32±0.00<sup>†</sup> |
+| BN-norm (reference) | 20.65±0.06 | 20.39±0.02 |
+| Tent-continual | 20.36±0.95 | 19.71±0.73<sup>†</sup> |
+| H05 minimum-entropy | **19.33±0.63** | **18.86±0.48** |
+| *Oracle-informed controls (not comparisons)* | | |
+| Tent-reset [boundaries] | 18.78±0.06 | 18.52±0.07 |
+| Corruption-level oracle<sup>b</sup> | 19.17±0.31 | – |
+| Position-only [position] | 19.55±0.15 | 19.29±0.09 |
+| Sample-level oracle [labels] | 14.47±0.28 | 14.35±0.15 |
+
+<sub><sup>a</sup>Independent of the permutation; seeds 1–3 only. <sup>b</sup>Within-seed, labeled; computed on val only, after the test split was opened. <sup>†</sup>Tent-continual test: nominal p<sub>t</sub>=0.045, 6/7 seeds. Val 2,000 and test 8,000 images per corruption.</sub>
+
+## Figures
+
+**Figure 2.** Per-corruption test error difference, method − BN-norm, in the continual stream (seeds 1–7 mean, n=7). Below zero is better than BN-norm; dashed lines separate corruption groups; validation panel: Online Resource 1, Figure S2.
+
+<p align="center"><img src="docs/figures/fig2_per_corruption.png" width="60%" alt="Per-corruption test error difference to BN-norm for Tent-continual and H05 along the stream"></p>
+
+From Online Resource 1 (supplement):
+
+**Figure S1.** Per-method seed distribution: dots are mean errors of seeds 1–7 (n=7; vertical offset only for readability), diamonds and bars mean ± std. Left validation, right test; the two rows below the dashed line use oracle information.
+
+<p align="center"><img src="docs/figures/figS1_seed_distribution.png" width="85%" alt="Per-method distribution of the seven seed means on validation and test"></p>
+
+**Figure S2.** Per-corruption error difference, method − BN-norm, in the continual stream (seeds 1–7 mean, n=7, pp); top: validation, bottom: test. Below zero is better than BN-norm; dashed lines separate corruption groups.
+
+<p align="center"><img src="docs/figures/figS2_per_corruption_val_test.png" width="85%" alt="Per-corruption error difference to BN-norm on validation and test"></p>
+
+**Figure S3.** Fraction of samples for which H05 selects the Tent-continual prediction, per corruption (validation, mean over seeds 1–3, n=3; bars: seed min–max). Filled triangles: Tent-continual is better than BN-norm on that corruption (dashed line: overall mean).
+
+<p align="center"><img src="docs/figures/figS3_selection_rate.png" width="85%" alt="Fraction of samples for which H05 selects Tent-continual, per corruption"></p>
+
+**Figure S4.** Per-corruption validation error difference between Tent-continual and BN-norm (seeds 1–3, n=3; mean ± std) by stream position. Bottom axis: official order; top axis: reversed order; gray lines connect the two positions of each corruption.
+
+<p align="center"><img src="docs/figures/figS4_position_order.png" width="85%" alt="Tent-continual minus BN-norm per corruption in the official and reversed order"></p>
+
+Figures are rendered from the manuscript's TikZ/pgfplots sources; their data files are regenerated and checked by the
+quick reproduction below.
+
+## Tables
+
+Table 1 is shown above. All numbers below are those of the manuscript and its supplement; the quick reproduction
+regenerates and checks them. In coloured columns, **bold** = favourable and *italic* = unfavourable (blue/red in the
+paper).
+
+<details>
+<summary><b>Table 2.</b> Seed-paired differences (first − second term, pp); color: p<sub>Holm</sub>&lt;0.05 (seeds 4–7: D01 rule), <b>bold</b> favors the first, <i>italic</i> the second term. Full table with p<sub>t</sub> and p<sub>W</sub> for both splits: Online Resource 1, Table S5.</summary>
+
+| Comparison | n | Δ±sd | 95% CI | Δ&lt;0 | d<sub>z</sub> | p<sub>Holm</sub> |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| *Val (2,000/corruption); exploration seeds 1–3 and fresh seeds 4–7* | | | | | | |
+| H05 − BN-norm | 7 | **−1.32±0.62** | [−1.89, −0.74] | 7/7 | −2.13 | 0.0040 |
+| H05 − BN-norm (fresh seeds 4–7) | 4 | **−1.53±0.57** | [−2.43, −0.62] | 4/4 | – | – |
+| *Test (8,000/corruption); confirmatory family* | | | | | | |
+| H05 − BN-norm | 7 | **−1.53±0.47** | [−1.96, −1.10] | 7/7 | −3.28 | 5.1×10<sup>−4</sup> |
+| H05 − BN-norm (fresh seeds 4–7) | 4 | **−1.68±0.40** | [−2.32, −1.05] | 4/4 | – | – |
+| H05 − Tent-continual | 7 | **−0.85±0.28** | [−1.11, −0.59] | 7/7 | −3.03 | 6.0×10<sup>−4</sup> |
+| H05 − position-only | 7 | **−0.44±0.40** | [−0.81, −0.06] | 6/7 | −1.08 | 0.029 |
+| A01a random (rate-matched) − H05 | 7 | *1.02±0.20* | [0.84, 1.21] | 0/7 | 5.10 | 5.2×10<sup>−5</sup> |
+| A01b MSP − H05 | 7 | **−0.07±0.04** | [−0.11, −0.03] | 7/7 | −1.53 | 0.014 |
+
+<sub>p<sub>Holm</sub>: family of five comparisons per split; the seeds 4–7 rows are outside the family and read with the D01 rule. All seven test differences of H05 − BN-norm and H05 − Tent-continual share the same sign (exact permutation p=0.016). The test H05 − position-only difference has p<sub>Holm</sub>=0.059 if both splits form one family, and its CI includes zero when corruptions are treated as a random effect (Online Resource 1, Section S12).</sub>
+
+</details>
+
+<details>
+<summary><b>Table S2.</b> Replication: mean error [%] over 15×10,000 samples, seeds 1–3 and official order (s0). Color: <i>italic</i> = outside the literature acceptance range.</summary>
+
+| Method | Seeds 1–3 [%] | s1 / s2 / s3 [%] | Official s0 [%] | Literature [%] |
+|:---|:---:|:---:|:---:|:---:|
+| Source | 43.52 ± 0.00 | 43.52 / 43.52 / 43.52 | – | 43.5 |
+| BN-norm | 20.46 ± 0.02 | 20.45 / 20.44 / 20.48 | 20.44 | 20.4 |
+| Tent-reset | 18.60 ± 0.07 | 18.52 / 18.65 / 18.63 | 18.59 | 18.6 |
+| Tent-continual | *20.21 ± 1.00* | 19.48 / 19.80 / 21.36 | 20.46 | 20.7 |
+
+<sub>The literature column lists values reported with the same official code and model (taken from the literature). Acceptance ranges were fixed before the runs. The official s0 column is a single diagnostic run per method (n=1). Source is deterministic, so it was not run in the official order. The Tent-continual literature value comes from a single source and uses the official fixed order.</sub>
+
+</details>
+
+<details>
+<summary><b>Table S3.</b> KT01: official and reversed corruption order, seeds 1–3 (n=3, no significance test). Color reflects only the pre-registered decision rule: <b>bold</b> = H05 condition met.</summary>
+
+| Measure | Val<br>Official | Val<br>Reversed | Test<br>Official | Test<br>Reversed |
+|:---|:---:|:---:|:---:|:---:|
+| *Mean error [%], seeds 1–3* | | | | |
+| BN-norm | 20.68±0.03 | 20.68±0.03 | 20.40±0.02 | 20.40±0.02 |
+| Tent-continual | 20.86±1.15 | 20.60±0.67 | 20.05±0.97 | 19.86±0.59 |
+| H05 | 19.65±0.71 | 19.43±0.61 | 19.07±0.58 | 19.00±0.43 |
+| *Oracle-informed controls, seeds 1–3 (not comparisons)* | | | | |
+| Position-only [position + order] | 19.67±0.16 | 20.10±0.07 | 19.34±0.14 | 19.83±0.01 |
+| Corruption-level oracle [labeled] | 19.42±0.34 | 19.77±0.14 | – | – |
+| *Seed-paired difference [pp] (number of seeds with Δ&lt;0)* | | | | |
+| H05 − BN-norm | **−1.04 (3/3)** | **−1.25 (3/3)** | −1.34 (3/3) | −1.40 (3/3) |
+| H05 − position-only | −0.03 (2/3) | −0.67 (3/3) | −0.27 (2/3) | −0.83 (3/3) |
+| *Decomposition and accumulation (val, 30 points from the two orders)* | | | | |
+| γ (position) | 0.37 [0.25, 0.49] |  | – | – |
+| β (corruption type) | 1.83 [1.37, 2.27]<sup>‡</sup> |  | – | – |
+| α [pp]; R<sup>2</sup> | 0.93; 0.80 |  | – | – |
+| Kendall W | 0.82 | 0.30<sup>‡</sup> | – | – |
+| Tent-continual &lt; BN-norm | 5/15 | 6/15 | – | – |
+
+<sub>In parentheses: number of seeds with Δ&lt;0. Last row: number of corruptions on which Tent-continual is better than BN-norm; Kendall W: agreement of the seed rankings. Colored cells apply H05's pre-registered KEEP rule (official) and the additional reversed-stream condition (reversed) on validation; all other differences are uncolored. <sup>‡</sup>Outside the pre-registered expected range (Table S6). γ, β, α: regression of the per-corruption Tent-continual − BN-norm error difference on stream position and on the Tent-reset − BN-norm difference (γ in pp/position); square brackets: 2,000 bootstrap replicates over the 15 corruptions, percentile 95% CI. The corruption-level oracle was computed on validation only. BN-norm is stateless and is therefore identical in both orders.</sub>
+
+</details>
+
+<details>
+<summary><b>Table S4.</b> Failed and unrun hypothesis cards (validation, seeds 1–3). Color: <b>bold</b>/<i>italic</i> = measurement passing/failing the pre-registered gate.</summary>
+
+| Card | Type | Measured (pre-registered gate) | Decision | Lesson |
+|:---|:---:|:---:|:---:|:---:|
+| H01 | measurement | AUROC S1 **0.94** (reversed order 0.83), S5 *0.57* (gate ≥0.75) | REVIEW, closed | BN entropy separates corruption types but not cases within a corruption; threshold tuning is out of scope |
+| H02 | selector | not run (S5 gate) | *KILL* | Marginal uniformity does not identify the losing strategy |
+| H03-A | measurement | AUROC B0 *0.28 [0.08, 0.55]*; Bdeep k3–14 *0.57* (gate ≥0.65) | *NONE* | Layer-0 shift does not separate the target (point estimate in the opposite direction); deep-layer shift is weak mid-stream |
+| H03-B | measurement | boundary detection *12/42; between groups 5/9* (gate 21/42, 7/9); FP 0 | *FAILED* | The z-score rule of Niloy et al., adapted with the authors' parameters to the layer-0 source-KL series, misses most boundaries |
+| H04 | selector | not run (H03-B gate) | *KILL* | No reliable boundary signal for shift-detection-based reset |
+| H03c | measurement | not run (requires source data) | out of scope | Source-free setting preserved |
+| H04b | selector | not run (H03c prerequisite) | *KILL* | – |
+
+<sub>AUROC: ability of the batch signal to separate the target “Tent-continual is better than BN-norm on this corruption”. CI: bootstrap over the 15 corruption clusters; because the T2 target is identical across seeds for 13 of the 15 corruptions, the independent unit is the corruption (with the 45 corruption–seed sets, the B0 CI is [0.14, 0.44]); no CI was computed for the reversed order. FP: false positive. Cards were written before the runs; the gates are stated in the card text.</sub>
+
+</details>
+
+<details>
+<summary><b>Table S8.</b> CIFAR-100-C pilot: mean test error over 15 corruptions [%] (8,000 images per corruption, severity 5, official order; Δ<sub>N</sub> = H05 − BN-norm, Δ<sub>T</sub> = H05 − Tent-continual [pp]; Source: one order-independent run; Tent-reset: informed reference using boundaries). Color: <i>italic</i> = H05 worse than the single strategy.</summary>
+
+|  | Seed 1 | Seed 2 | Seed 3 | Mean (std) |
+|:---|:---:|:---:|:---:|:---:|
+| Source | 46.64 | 46.64 | 46.64 | 46.64 |
+| BN-norm | 35.57 | 35.61 | 35.54 | 35.57 (0.04) |
+| Tent-continual | 63.69 | 62.36 | 62.71 | 62.92 (0.69) |
+| Tent-reset (informed) | 31.62 | 31.59 | 31.44 | 31.55 (0.10) |
+| H05 | 57.46 | 56.54 | 56.96 | 56.99 (0.46) |
+| Δ<sub>N</sub> | *+21.89* | *+20.93* | *+21.42* | *+21.41* (0.48) |
+| Δ<sub>T</sub> | −6.23 | −5.82 | −5.76 | −5.93 (0.26) |
+| H05 selects Tent [%] | 81.32 | 81.18 | 81.35 | 81.28 |
+| Disagreement [%] | 60.58 | 59.10 | 59.34 | 59.68 |
+
+</details>
 
 ## Repository layout
 
@@ -56,7 +216,8 @@ analysis/
   paper_pipeline_original/   manuscript-workspace scripts (evidence ledger, LaTeX tables, figure data; provenance)
 configs/                     one JSON file per experiment (runs, seeds, arguments, recorded run ids and durations)
 figures/paper_figures.tex    the data figures (TikZ/pgfplots code from the manuscript) drawn from outputs/
-paper_reference/             the manuscript's own figure-data files and Fig. 1 chart TikZ (reference for the verifier)
+docs/figures/                the figures shown in this README (rendered from the manuscript)
+paper_reference/             the manuscript's own figure-data files and Figure 1 chart TikZ (reference for the verifier)
 preregistration/
   README.md                  English index of all cards, decision rules, outcomes, dates; glossary of internal terms
   cards_original/            the 10 hypothesis cards, the P01 pilot card and its result note, verbatim (Turkish) + SHA-256 list
@@ -156,7 +317,7 @@ Optional:
 
 ```bash
 python scripts/rerun_original_analyses.py      # re-run the original offline scripts (H01, H03, H05, KT01, D01, K5 test opening, R01, error breakdown, P01 gate and test opening); diff with the archive
-tectonic figures/paper_figures.tex             # draw Fig. 1 (chart panel), Fig. 2, Figs. S1-S4 from outputs/ (needs a TeX engine)
+tectonic figures/paper_figures.tex             # draw Figure 1 (chart panel), Figure 2, Figures S1–S4 from outputs/ (needs a TeX engine)
 ```
 
 The TeX run prints harmless "Missing character ... nullfont" warnings; they come from the manuscript's TikZ code
@@ -166,7 +327,7 @@ The TeX run prints harmless "Missing character ... nullfont" warnings; they come
 `outputs/stats_audit_out.json`, `outputs/paper_numbers.json`, `outputs/tables/*.md` (Tables 1–2, S1–S10), `outputs/figure_data/*.dat`,
 `outputs/figure_tex/f0_grafik_A.tex`.
 
-Fig. 1 image strip (optional; needs the full CIFAR-10-C images and Pillow). The twelve example images of Fig. 1 are
+Figure 1 image strip (optional; needs the full CIFAR-10-C images and Pillow). The twelve example images of Figure 1 are
 drawn from the recorded seed-4 predictions by the manuscript's own scripts, under the sampling rule
 `analysis/paper_pipeline_original/figures/gorsel_secim_kurali.md` (written before drawing; fixed draw seed 20261115):
 
@@ -184,7 +345,8 @@ python analysis/paper_pipeline_original/figures/scripts/f0_hero.py
 This writes the complete figure body (`$TTA_PAPER_WS/paper/figures/f0_hero_A.tex`, `f0_serit.tex`,
 `f0_grafik_A.tex`, `img/*.png`) as used by the manuscript. In our test these files, the sampled examples
 (`figures/data/f0_ornekler.json`) and the category rates were byte-identical to the manuscript's, and the twelve
-images were pixel-identical. The images are CIFAR-10-C crops and are therefore not distributed here.
+images were pixel-identical. The image files themselves are CIFAR-10-C crops and are not distributed separately; they
+appear only inside the rendered Figure 1 at the top of this README.
 
 ## Map: every table and figure → command → output → key numbers
 
@@ -195,17 +357,17 @@ the listed numbers and all other numbers of the row (see `expected_numbers.json`
 |---|---|---|---|
 | Table 1 (main) | Mean error, continual stream, n = 7 | `outputs/tables/table1_main.md` | test: H05 18.86 ± 0.48; BN-norm 20.39 ± 0.02; Tent-continual 19.71 ± 0.73; Tent-reset 18.52 ± 0.07; position-only 19.29 ± 0.09; sample oracle 14.35 ± 0.15; val corruption-level oracle 19.17 ± 0.31; Source 43.32 |
 | Table 2 (main) | Seed-paired differences, CI, d_z, Holm | `outputs/tables/table2_main_and_S5.md` | test H05 − BN-norm −1.53 ± 0.47 [−1.96, −1.10], 7/7, d_z −3.28, p_Holm 5.1e-4; H05 − Tent-continual −0.85 [−1.11, −0.59], p_Holm 6.0e-4; H05 − position-only −0.44 [−0.81, −0.06], p_Holm 0.029; A01a − H05 1.02 [0.84, 1.21]; A01b − H05 −0.07, p_Holm 0.014; fresh seeds 4–7: val −1.53, test −1.68 (4/4) |
-| Fig. 1 (main) | Stream examples (top) and seven-seed test error (bottom) | `outputs/figure_data/f0_hero_seed.dat`, `f0_hero_ozet.dat`, `outputs/figure_tex/f0_grafik_A.tex` (bottom panel); image strip: optional commands above | Source 43.32; BN-norm, Tent-continual, H05 per seed with 95 % CI; references 18.52 (Tent-reset), 14.35 (sample oracle); −1.53 / −0.85 pp, 7/7; caption: disagreement 15.1 %, categories (i) 1.96 %, (ii) 4.93 %, (iii) 4.51 %; (iii) corruptions shot, glass, brightness, contrast |
-| Fig. 2 (main) | Per-corruption test Δ vs BN-norm | `outputs/figure_data/f1_bozulma_hata.dat` (`test_d_*`) | noise group Tent-continual −3.31 to −7.01; impulse H05 −6.24; glass −3.97, frost −1.34, jpeg −3.11; fog +0.43, brightness +1.21, contrast +0.80 |
+| Figure 1 (main) | Stream examples (top) and seven-seed test error (bottom) | `outputs/figure_data/f0_hero_seed.dat`, `f0_hero_ozet.dat`, `outputs/figure_tex/f0_grafik_A.tex` (bottom panel); image strip: optional commands above | Source 43.32; BN-norm, Tent-continual, H05 per seed with 95 % CI; references 18.52 (Tent-reset), 14.35 (sample oracle); −1.53 / −0.85 pp, 7/7; caption: disagreement 15.1 %, categories (i) 1.96 %, (ii) 4.93 %, (iii) 4.51 %; (iii) corruptions shot, glass, brightness, contrast |
+| Figure 2 (main) | Per-corruption test Δ vs BN-norm | `outputs/figure_data/f1_bozulma_hata.dat` (`test_d_*`) | noise group Tent-continual −3.31 to −7.01; impulse H05 −6.24; glass −3.97, frost −1.34, jpeg −3.11; fog +0.43, brightness +1.21, contrast +0.80 |
 | Main text (Sec. 5) | Additional numbers | `outputs/paper_numbers.json` (`TXT.*`) | relative gains 7.5 % / 4.3 %; ECE 17.95 / 17.69 / 13.87; selection rate 73.9 → 91.5 %, ρ = 0.75, 13/14 (p = 0.002); disagreement 16.1 %; reset-protocol rule 19.25 ± 0.04; contributions k 0–2 / 3–14: −0.91 / −0.62 (test) |
 | Algorithm S1 (supp) | Online use of H05 | `analysis/common.py::h05_select`; `workspace/varyantlar/H05_ornek_minent/sec_offline.py::sec` | (no numbers) |
 | Table S1 (supp) | Experiment log | `outputs/tables/tableS1_experiment_log.md` | 52 valid runs (33 full), 6.08 GPU-h, 4 invalid; per stage 14/15/7/4/12 runs, 0.33/2.56/0.38/0.70/2.11 h |
 | Supp. S4 text | Hardware and runtime | `outputs/paper_numbers.json` (`HW.*`) | stream time BN-norm 352.5 s, Tent-continual 829.4 s; peak memory 2.72 / 3.26 GB (seeds 1–3) |
 | Table S2 (supp) | Replication, full 10,000 images | `outputs/tables/tableS2_replication.md` | Source 43.52; BN-norm 20.46 ± 0.02 (s0 20.44); Tent-reset 18.60 ± 0.07 (s0 18.59); Tent-continual 20.21 ± 1.00 (19.48 / 19.80 / 21.36; s0 20.46) |
-| Fig. S1 (supp) | Seed distribution per method | `outputs/figure_data/f2_seed_noktalar.dat`, `f2_seed_ozet.dat` | 7 methods × 7 seeds, val and test |
-| Fig. S2 (supp) | Per-corruption Δ, val and test | `outputs/figure_data/f1_bozulma_hata.dat` | as Fig. 2, plus `val_d_*` columns |
-| Fig. S3 (supp) | H05 Tent-selection rate per corruption | `outputs/figure_data/f4_secim_orani.dat` | gaussian 73.9 %, brightness 91.5 %, snow–pixelate 87.6–91.5 % |
-| Fig. S4 (supp) | KT01: Tent-continual − BN-norm by position, both orders | `outputs/figure_data/f3_kt01_konum.dat`, `f3_kt01_bag.dat` | gaussian −2.52 (k = 0) / +1.45 (k = 14 reversed); pixelate +1.92 / −3.35; γ = 0.37 [0.25, 0.49], β = 1.83 [1.37, 2.27] |
+| Figure S1 (supp) | Seed distribution per method | `outputs/figure_data/f2_seed_noktalar.dat`, `f2_seed_ozet.dat` | 7 methods × 7 seeds, val and test |
+| Figure S2 (supp) | Per-corruption Δ, val and test | `outputs/figure_data/f1_bozulma_hata.dat` | as Figure 2, plus `val_d_*` columns |
+| Figure S3 (supp) | H05 Tent-selection rate per corruption | `outputs/figure_data/f4_secim_orani.dat` | gaussian 73.9 %, brightness 91.5 %, snow–pixelate 87.6–91.5 % |
+| Figure S4 (supp) | KT01: Tent-continual − BN-norm by position, both orders | `outputs/figure_data/f3_kt01_konum.dat`, `f3_kt01_bag.dat` | gaussian −2.52 (k = 0) / +1.45 (k = 14 reversed); pixelate +1.92 / −3.35; γ = 0.37 [0.25, 0.49], β = 1.83 [1.37, 2.27] |
 | Table S3 (supp) | KT01 official vs reversed | `outputs/tables/tableS3_kt01.md` | H05 − BN-norm val −1.04 / −1.25, test −1.34 / −1.40 (3/3); H05 − position-only −0.03 / −0.67 (val); α 0.93, R² 0.80; Kendall W 0.82 / 0.30; Tent-continual < BN-norm 5/15 / 6/15 |
 | Table S4 (supp) | Candidate label-free signals | `outputs/tables/tableS4_failed_signals.md` | AUROC S1 0.94 (reversed 0.83), S5 0.57, B0 0.28 [0.08, 0.55], Bdeep 0.57; boundaries 12/42, between groups 5/9, FP 0 |
 | Table S5 (supp) | Full statistics, both splits | `outputs/tables/table2_main_and_S5.md` | val H05 − BN-norm −1.32 [−1.89, −0.74], p_t 0.0013, p_W 0.016, p_Holm 0.0040; A01b val 6/7 (1 tie), p_W 0.031; both splits as one family: 0.059; Shapiro p = 0.018 |
@@ -354,7 +516,19 @@ under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
 
 ## Citation
 
-Please cite the paper (BibTeX above) and, when using the recorded outputs, the Zenodo record (`<ZENODO_DOI>`).
+```bibtex
+@article{yigit2026minentropy,
+  title   = {Gains and Limits of Sample-Level Minimum-Entropy Selection in Continual Test-Time Adaptation:
+             {BN}-norm and Continual {Tent}},
+  author  = {YIGIT, Mehmet and ASIL, Ufuk},
+  journal = {Signal, Image and Video Processing},
+  year    = {2026},
+  note    = {Under review},
+  doi     = {<PAPER_DOI>}
+}
+```
+
+When using the recorded outputs, please also cite the Zenodo record (`<ZENODO_DOI>`). See also `CITATION.cff`.
 
 ## Contact
 
